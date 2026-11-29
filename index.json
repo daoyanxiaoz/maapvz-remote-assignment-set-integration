@@ -1,8 +1,8 @@
 {
   "schema": 2,
-  "updated": "2026-11-29T09:02:21Z",
+  "updated": "2026-11-29T12:57:08Z",
   "count": 30,
-  "version_count": 37,
+  "version_count": 38,
   "groups": [
     {
       "id": "g挂机阵",
@@ -11,8 +11,8 @@
       "icon": "",
       "order": 999,
       "count": 21,
-      "version_count": 26,
-      "updated": "2026-11-29T09:02:20Z",
+      "version_count": 27,
+      "updated": "2026-11-29T12:57:08Z",
       "jobs": [
         "g挂机阵/复兴珊瑚原大火龙果",
         "g挂机阵/蒸汽原大桑葚",
@@ -74,9 +74,22 @@
       "dir": "jobs/g挂机阵/复兴珊瑚原大火龙果",
       "code": "pvz_20261128_141057",
       "date": "2026-11-29",
-      "updated": "2026-11-29T09:02:20Z",
-      "version_count": 2,
+      "updated": "2026-11-29T12:57:08Z",
+      "version_count": 3,
       "versions": [
+        {
+          "label": "2026-11-29_2",
+          "date": "2026-11-29",
+          "file": "jobs/g挂机阵/复兴珊瑚原大火龙果/2026-11-29_2/复兴珊瑚原大火龙果.json",
+          "name": "复兴珊瑚原大火龙果",
+          "code": "pvz_20261128_141057",
+          "authors": [
+            "Origami Long Sword"
+          ],
+          "author": "Origami Long Sword",
+          "note": "加入喂豆间隔防boss破阵",
+          "size": 81325
+        },
         {
           "label": "2026-11-29",
           "date": "2026-11-29",
