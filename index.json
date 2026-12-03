@@ -1,8 +1,8 @@
 {
   "schema": 2,
-  "updated": "2026-12-03T06:02:07Z",
+  "updated": "2026-12-03T09:08:20Z",
   "count": 30,
-  "version_count": 40,
+  "version_count": 41,
   "groups": [
     {
       "id": "g挂机阵",
@@ -11,8 +11,8 @@
       "icon": "",
       "order": 999,
       "count": 21,
-      "version_count": 29,
-      "updated": "2026-12-03T06:02:05Z",
+      "version_count": 30,
+      "updated": "2026-12-03T09:08:18Z",
       "jobs": [
         "g挂机阵/宇宙挂机阵（复兴）",
         "g挂机阵/复兴珊瑚原大火龙果",
@@ -74,9 +74,22 @@
       "dir": "jobs/g挂机阵/宇宙挂机阵（复兴）",
       "code": "pvz_20261127_155440",
       "date": "2026-12-03",
-      "updated": "2026-12-03T06:02:05Z",
-      "version_count": 2,
+      "updated": "2026-12-03T09:08:18Z",
+      "version_count": 3,
       "versions": [
+        {
+          "label": "2026-12-03_2",
+          "date": "2026-12-03",
+          "file": "jobs/g挂机阵/宇宙挂机阵（复兴）/2026-12-03_2/宇宙挂机阵（复兴）.json",
+          "name": "宇宙挂机阵（复兴）",
+          "code": "pvz_20261127_155440",
+          "authors": [
+            "诺"
+          ],
+          "author": "诺",
+          "note": "",
+          "size": 411034
+        },
         {
           "label": "2026-12-03",
           "date": "2026-12-03",
