@@ -404,20 +404,32 @@
     return String(s == null ? "" : s).replace(/地宫世界/g, "地宫无尽");
   }
 
+  // 主世界：卡片顶部世界标签与「世界」筛选共用同一个口径。
+  // 老数据只有单一 worlds 而没有 world_primary 时，退回那唯一一项。
+  function primaryWorld(j) {
+    var p = normWorld(j && j.world_primary != null ? j.world_primary : "").trim();
+    if (!p && j && Array.isArray(j.worlds) && j.worlds.length === 1) {
+      p = normWorld(j.worlds[0]).trim();
+    }
+    return p;
+  }
+
+  function matchesWorld(j, w) {
+    if (!w) return false;
+    var p = primaryWorld(j);
+    if (w === "__none__") return !p;
+    if (!p) return false;
+    var key = normWorld(w);
+    return p === key || p.indexOf(key) !== -1 || key.indexOf(p) !== -1;
+  }
+
   function passFilters(j) {
     // 分组：目录名就是分组，单选
     if (fGroup && String(j.group) !== fGroup) return false;
-    // 世界：选了才过滤；「无」命中 worlds 为空的作业集
+    // 世界：选了才过滤，按「主世界」匹配（理由见 setupFilters 的注释）
     var ws = Object.keys(fWorlds);
     if (ws.length) {
-      var jw = Array.isArray(j.worlds) ? j.worlds.map(normWorld) : [];
-      var hit = ws.some(function (w) {
-        if (w === "__none__") return jw.length === 0;
-        var key = normWorld(w);
-        return jw.some(function (jw1) {
-          return jw1 === key || jw1.indexOf(key) !== -1 || key.indexOf(jw1) !== -1;
-        });
-      });
+      var hit = ws.some(function (w) { return matchesWorld(j, w); });
       if (!hit) return false;
     }
     // 植物：选中的每棵都要在作业集全量植物里
@@ -525,18 +537,36 @@
   }
 
   function setupFilters() {
-    // 世界 chips：固定世界名 + 末尾「无」（命中未标世界的作业集），点击多选。
-    // 匹配做包含兼容：作业集存简称「失落」能命中 chip「失落之城」，反之亦然；
-    // 「地宫无尽」与旧数据里的「地宫世界」视为同一个（见 normWorld）。
+    // 世界 chips，点击多选。
+    // 只列出真正被用作「主世界」的世界：作业集格式里 sub_worlds 恒定是「主世界之外的
+    // 其余全部世界」（导出时按全量世界列表补齐），因此 index.json 里 worlds 的并集
+    // 几乎人人都是 17 个世界 —— 按并集筛选，点任何世界都会命中 20+ 个作业集，等于没筛。
+    // 主世界（world_primary）才是唯一有区分度的世界信息，所以 chips 也随之按数据生成。
+    // 末尾「无」命中未标注主世界的作业集。
     var WORLDS = ["神秘埃及","海盗港湾","狂野西部","功夫世界","未来世界","黑暗时代",
                   "巨浪沙滩","冰河世界","天空之城","失落之城","摇滚年代","恐龙危机",
                   "摩登世界","蒸汽时代","复兴时代","童话世界","地宫无尽"];
     var box = document.getElementById("f-worlds");
     var chips = document.getElementById("world-chips");
-    WORLDS.concat(["无"]).forEach(function (w) {
+    var wcount = {};
+    var order = [];
+    jobs.forEach(function (j) {
+      var p = primaryWorld(j);
+      if (!p) { wcount.__none__ = (wcount.__none__ || 0) + 1; return; }
+      if (!Object.prototype.hasOwnProperty.call(wcount, p)) order.push(p);
+      wcount[p] = (wcount[p] || 0) + 1;
+    });
+    order.sort(function (a, b) {
+      var ia = WORLDS.indexOf(a), ib = WORLDS.indexOf(b);
+      return (ia < 0 ? WORLDS.length : ia) - (ib < 0 ? WORLDS.length : ib);
+    });
+    if (wcount.__none__) order.push("无");
+    order.forEach(function (w) {
       var key = w === "无" ? "__none__" : w;
       var c = el("button", "f-chip", w);
       c.type = "button";
+      c.title = (w === "无" ? "未标注主世界的作业集" : "主世界：" + w) +
+                "（共 " + wcount[key] + " 个作业集）";
       c.addEventListener("click", function () {
         if (fWorlds[key]) { delete fWorlds[key]; c.classList.remove("on"); }
         else { fWorlds[key] = 1; c.classList.add("on"); }
