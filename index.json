@@ -1,8 +1,8 @@
 {
   "schema": 2,
-  "updated": "2026-12-08T08:48:49Z",
+  "updated": "2026-12-08T15:10:46Z",
   "count": 32,
-  "version_count": 44,
+  "version_count": 45,
   "groups": [
     {
       "id": "g挂机阵",
@@ -11,8 +11,8 @@
       "icon": "",
       "order": 999,
       "count": 23,
-      "version_count": 33,
-      "updated": "2026-12-08T08:48:47Z",
+      "version_count": 34,
+      "updated": "2026-12-08T15:10:44Z",
       "jobs": [
         "g挂机阵/宇宙挂机阵（童话）",
         "g挂机阵/复兴珊瑚原大火龙果",
@@ -76,9 +76,22 @@
       "dir": "jobs/g挂机阵/宇宙挂机阵（童话）",
       "code": "pvz_20261206_131756",
       "date": "2026-12-08",
-      "updated": "2026-12-08T08:48:47Z",
-      "version_count": 1,
+      "updated": "2026-12-08T15:10:44Z",
+      "version_count": 2,
       "versions": [
+        {
+          "label": "2026-12-08_2",
+          "date": "2026-12-08",
+          "file": "jobs/g挂机阵/宇宙挂机阵（童话）/2026-12-08_2/宇宙挂机阵（童话）.json",
+          "name": "宇宙挂机阵（童话）",
+          "code": "pvz_20261206_131756",
+          "authors": [
+            "诺"
+          ],
+          "author": "诺",
+          "note": "更改原始豌豆射手的配置",
+          "size": 382380
+        },
         {
           "label": "2026-12-08",
           "date": "2026-12-08",
