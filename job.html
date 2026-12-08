@@ -90,6 +90,14 @@
 
 <div id="toast"></div>
 
+<!-- 单株「详细配置」弹窗（2026-12-08）：点任意植物卡片弹出；内容由 openPlantConfig() 填 -->
+<div id="pcfg-mask" class="pcfg-mask">
+  <div class="pcfg-panel" role="dialog" aria-modal="true" aria-label="植物详细配置">
+    <button id="pcfg-close" class="pcfg-close" type="button" aria-label="关闭">✕</button>
+    <div id="pcfg-body"></div>
+  </div>
+</div>
+
 <script>
 (function () {
   "use strict";
@@ -105,6 +113,20 @@
   var PENDANT_IMG = {}; // 挂件中文名 → 图标文件名（data/pendants.json）
   var ART_NOTES = {};   // 神器中文名 → {tier}（作业集 artifact_notes）
 
+  // ★ 2026-12-08 新增：植物备注的角标素材 + 详细属性口径（与编辑器 38-jobset-notes.js 对齐）
+  var GENE_IMG = "img/gene_coin.webp";         // 基因币（编辑器 static/gene_coin.webp 同图）
+  var COSTUME_IMG = "img/costume.png";         // 装扮图标（编辑器 static/costume.png 同图）
+  var RANK_IMG = function (n) { return "img/rank/IMAGE_UI_CARDS_ALMANAC_RANK_" + n + ".png"; };
+  // 详细属性五项：key 与编辑器 plant_notes.<植物>.stats 完全一致；不填 = 用游戏默认值
+  var STAT_DEFS = [
+    { key: "sun",      label: "阳光消耗" },
+    { key: "cooldown", label: "种植冷却", unit: "秒" },
+    { key: "hp",       label: "生命值" },
+    { key: "atk",      label: "攻击力" },
+    { key: "interval", label: "攻击间隔", unit: "秒" }
+  ];
+  var GENE_MAX = 10;
+
   // 世界关键词 → 世界立绘文件名（透明底）
   var WORLD_IMG = [
     ["埃及", "egypt"], ["海盗", "pirate"], ["西部", "cowboy"], ["功夫", "kongfu"],
@@ -114,6 +136,12 @@
     ["童话", "tale"], ["亚特兰蒂斯", "atlantis"], ["地宫", "mausoleum"], ["月球", "moon"]
   ];
   var COV_SHADES = ["#5da130", "#86bd50", "#4a8527", "#a5d176", "#3c7023", "#6fb03e"];
+
+  // ★ 2026-12-08：单株「详细配置」弹窗的上下文（render() 里赋值），
+  //   以及弹窗交互只绑一次的门闩。声明必须放在 plantCell 之前——
+  //   var 会被提升，但「提升后是 undefined」这件事别赌，写在前面最稳。
+  var JOB_CFG = null;        // { job, tables, globalMeta }
+  var CFG_UI_BOUND = false;
 
   // 世界统一口径：旧 worlds 数组 + 新 world（主世界全名）/ sub_worlds（副世界列表）
   // 语义去重：「失落」与「失落之城」视为同一个世界，留更全的名字
@@ -259,6 +287,35 @@
       return { name: String(nm), tier: (tier >= 1 && tier <= 5) ? tier : fb };
     }
     return null;
+  }
+
+  // —— 植物备注取值（2026-12-08 新增）——
+  // 备注字段全部是「有值才算」，所以这里都返回 null / 0 表示「没标」。
+  function tierOf(meta) {
+    var t = Number(meta && (meta.tier != null ? meta.tier : meta["阶数"]));
+    return (t >= 1 && t <= 5) ? t : null;
+  }
+  function geneOf(meta) {
+    var g = Number(meta && meta.gene);
+    return (g >= 1 && g <= GENE_MAX) ? g : null;
+  }
+  function costumeOf(meta) {
+    // 旧版把装扮名（字符串）写进过 costume，一律当作「需要装扮」
+    return !!(meta && (meta.costume || meta["装扮"]));
+  }
+  function statsOf(meta) {
+    var raw = (meta && meta.stats && typeof meta.stats === "object") ? meta.stats : null;
+    if (!raw) return null;
+    var out = {};
+    var any = false;
+    STAT_DEFS.forEach(function (d) {
+      if (raw[d.key] === null || raw[d.key] === undefined || raw[d.key] === "") return;
+      var n = Number(raw[d.key]);
+      if (!isFinite(n) || n < 0) return;
+      out[d.key] = Math.floor(n);
+      any = true;
+    });
+    return any ? out : null;
   }
 
   // 全表植物并集（口径与首页一致）：lineup ∪ boss_lineup ∪ 画板格子（不含局外选卡候选池）
@@ -421,10 +478,9 @@
     });
   }
 
-  // 单个植物格子：稀有度底图 + 图标 + 名字 + 阶数角标 + 需装扮徽标
-  function plantCell(name, meta) {
-    var cell = el("div", "plant-cell");
-    var fig = el("div", "plant-fig");
+  // 单个植物格子：稀有度底图 + 图标 + 名字 + 角标（基因/装扮/挂件/挂件阶数/植物阶数）
+  //   ★ 2026-12-08：四角分工见 style.css 注释；带 meta 时整张卡可点开「详细配置」。
+  function paintPlantFig(fig, name) {
     var rare = PLANT_RARE[name];
     if (rare != null) {
       fig.style.backgroundImage = "url(img/card_bg/rare_" + rare + ".webp)";
@@ -443,6 +499,12 @@
     } else {
       fig.appendChild(el("div", "plant-fallback-lg", name.slice(0, 4)));
     }
+  }
+
+  function plantCell(name, meta) {
+    var cell = el("div", "plant-cell");
+    var fig = el("div", "plant-fig");
+    paintPlantFig(fig, name);
     cell.appendChild(fig);
     cell.appendChild(el("div", "plant-name", name));
 
@@ -452,19 +514,19 @@
       if (tier >= 1 && tier <= 5) {
         var rb = document.createElement("img");
         rb.className = "rank-badge";
-        rb.src = "img/rank/IMAGE_UI_CARDS_ALMANAC_RANK_" + tier + ".png";
+        rb.src = RANK_IMG(tier);
         rb.alt = tier + " 阶";
         rb.title = tier + " 阶";
         cell.appendChild(rb);
       }
-      // 挂件徽标：左上金圈（plant_notes.pendant，支持字符串或 {name,tier}）
+      // 挂件徽标：左下金圈（plant_notes.pendant，支持字符串或 {name,tier}）
       var pd2 = pendInfo(meta.pendant,
         meta.pendantTier != null ? meta.pendantTier : meta["挂件阶数"]);
       if (pd2) {
         var pTip = "挂件：" + pd2.name + (pd2.tier ? " · " + pd2.tier + " 阶" : "");
         if (PENDANT_IMG[pd2.name]) {
           var pb = document.createElement("img");
-          pb.className = "pendant-badge";
+          pb.className = "pendant-badge low";   // ★ 左下：左上给基因、右上给装扮，四角各管一摊
           pb.src = "img/items/" + PENDANT_IMG[pd2.name];
           pb.alt = pd2.name;
           pb.title = pTip;
@@ -476,19 +538,67 @@
           cell.appendChild(pt);
         }
         if (pd2.tier) {
-          var ptp = el("span", "pendant-tier", pd2.tier + "阶");
+          // 有挂件图标：阶数角标挂在挂件正下方（.ptier-badge）；
+          // 没图标时退回原来的紫色小牌子（.pendant-tier）
+          var ptp = el("span", PENDANT_IMG[pd2.name] ? "ptier-badge" : "pendant-tier");
           ptp.title = pTip;
+          if (PENDANT_IMG[pd2.name]) {
+            var pim = document.createElement("img");
+            pim.src = RANK_IMG(pd2.tier);
+            pim.alt = pd2.tier + " 阶";
+            pim.loading = "lazy";
+            ptp.appendChild(pim);
+          } else {
+            ptp.textContent = pd2.tier + "阶";
+          }
           cell.appendChild(ptp);
         }
       }
+      // ★ 基因（2026-12-08）：左上角基因币 + 等级数字，1..10
+      var gene = geneOf(meta);
+      if (gene) {
+        var gb = el("div", "gene-badge");
+        gb.title = "基因 " + gene + " 级";
+        var gi = document.createElement("img");
+        gi.src = GENE_IMG;
+        gi.alt = "基因";
+        gi.onerror = function () { this.style.visibility = "hidden"; };
+        gb.appendChild(gi);
+        gb.appendChild(el("span", "gv", String(gene)));
+        cell.appendChild(gb);
+      }
+      // ★ 需装扮（2026-12-08 改用装扮图标；图标加载不出来才退回旧的文字牌子）
+      if (costumeOf(meta)) {
+        var cb = document.createElement("img");
+        cb.className = "costume-ico";
+        cb.src = COSTUME_IMG;
+        cb.alt = "需装扮";
+        cb.title = "这株植物需要装扮";
+        cb.onerror = function () {
+          this.remove();
+          var tx = el("span", "costume-badge", "需装扮");
+          tx.title = "这株植物需要装扮";
+          cell.appendChild(tx);
+        };
+        cell.appendChild(cb);
+      }
     }
-    // 需装扮徽标（阳光黄醒目色）：作业集自带的 plant_notes 标注
-    var costume = meta && (meta.costume || meta["装扮"]);
-    if (costume) {
-      var cb = el("span", "costume-badge", "需装扮");
-      cb.title = "这株植物需要装扮";
-      cell.appendChild(cb);
+    // ★ 2026-12-08：点整张卡 → 弹出这株的「详细配置」
+    //   （阶数 / 基因 / 挂件 / 装扮 / 详细属性，外加「各表分别怎么配」）
+    //   （只在详情页 render() 里挂了 JOB_CFG 才可点；纯函数预览时是普通卡片）
+    if (JOB_CFG) {
+      cell.classList.add("is-clickable");
+      cell.tabIndex = 0;
+      cell.setAttribute("role", "button");
+      cell.title = "点开看「" + name + "」的详细配置";
+      cell.addEventListener("click", function () { openPlantConfig(name); });
+      cell.addEventListener("keydown", function (ev) {
+        if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); openPlantConfig(name); }
+      });
     }
+    cell.addEventListener("keydown", function (ev) {
+      if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); openPlantConfig(name); }
+    });
     return cell;
   }
 
@@ -498,6 +608,259 @@
       grid.appendChild(plantCell(String(p), plantMeta ? plantMeta[p] : null));
     });
     return grid;
+  }
+
+  // ============================================================
+  // 单株「详细配置」弹窗（2026-12-08 新增）
+  // ------------------------------------------------------------
+  //   源起：编辑器那边已经能按株记 阶数 / 挂件 / 挂件阶数 / 装扮 /
+  //   详细属性(stats) / 基因(gene)，分享站这边原来只把其中几项缩成角标，
+  //   现在补两件事：
+  //     ① 卡片上把 基因 角标画出来（左上），装扮换成装扮图标
+  //     ② 点整张卡 → 二级弹窗，一次看全这株的配置 + 每张表分别是多少
+  //
+  //   口径（与编辑器 jobGetPlantNotes 一致）：
+  //     · 字段「有值才算」，所以弹窗里没标的项一律写「默认 / 不限」
+  //     · stats 的 `0` 是合法值（阳光消耗 0 = 免费植物），不能用 0 判空
+  //     · 表级备注(表.plant_notes) 覆盖作业集级(job.plant_notes)，和卡片角标同一套合并
+  //
+  //   ★ 纯只读：分享站不改数据，所以没有输入控件，只有「看清」这一个目的。
+  //   ★ 结构在页面里写死（#pcfg-mask），这里只填内容；没这段 HTML 就整段跳过。
+  // ============================================================
+  function plantEnOf(name) {
+    if (PLANT_EN[name]) return PLANT_EN[name];
+    var hit = null;
+    (typeof PLANT_LIST !== "undefined" && PLANT_LIST ? PLANT_LIST : []).some(function (p) {
+      if (p && p.name === name) { hit = p; return true; }
+      return false;
+    });
+    return hit && hit.en ? hit.en : null;
+  }
+
+  // 这一株在每张表里的备注（表级优先；表里没写 = 继承作业集级）
+  //   → [{ no: 表序号(1起), tier, gene, pendant:{name,tier}, costume, stats }]
+  function plantNotesByTable(name) {
+    var out = [];
+    if (!JOB_CFG) return out;
+    var g = JOB_CFG.globalMeta || {};
+    JOB_CFG.tables.forEach(function (t, i) {
+      var tn = (t && t.plant_notes && typeof t.plant_notes === "object") ? t.plant_notes[name] : null;
+      var tm = (t && t.plant_meta && typeof t.plant_meta === "object") ? t.plant_meta[name] : null;
+      var own = tn || tm || null;
+      var eff = Object.assign({}, g[name] || {}, own || {});   // 合并顺序与卡片一致
+      out.push({
+        no: i + 1,
+        own: !!own,
+        tier: tierOf(eff),
+        gene: geneOf(eff),
+        pendant: pendInfo(eff.pendant, eff.pendantTier != null ? eff.pendantTier : eff["挂件阶数"]),
+        costume: costumeOf(eff),
+        stats: statsOf(eff)
+      });
+    });
+    return out;
+  }
+
+  function closePlantConfig() {
+    var m = document.getElementById("pcfg-mask");
+    if (m) m.classList.remove("on");
+    document.body.style.overflow = "";
+  }
+
+  // 小工具：弹窗里的一行「标签 | 值」
+  function pcfgRow(label) {
+    var r = el("div", "pcfg-row");
+    r.appendChild(el("div", "pcfg-k", label));
+    var v = el("div", "pcfg-v");
+    r.appendChild(v);
+    return { row: r, val: v };
+  }
+
+  function openPlantConfig(name) {
+    var mask = document.getElementById("pcfg-mask");
+    var body = document.getElementById("pcfg-body");
+    if (!mask || !body || !name) return;
+
+    var meta = (JOB_CFG && JOB_CFG.globalMeta && JOB_CFG.globalMeta[name]) || {};
+    var tier = tierOf(meta), gene = geneOf(meta), costume = costumeOf(meta);
+    var pd = pendInfo(meta.pendant, meta.pendantTier != null ? meta.pendantTier : meta["挂件阶数"]);
+    var stats = statsOf(meta);
+    var rare = PLANT_RARE[name];
+    var byTable = plantNotesByTable(name);
+
+    body.innerHTML = "";
+
+    // ① 头部：图标 + 名字 + 卡片色 + 已覆盖的表
+    var head = el("div", "pcfg-head");
+    var pf = el("div", "pf");
+    var bg = (rare != null) ? "url(img/card_bg/rare_" + rare + ".webp)" : "";
+    if (bg) pf.style.backgroundImage = bg;
+    paintPlantFig(pf, name);
+    head.appendChild(pf);
+    var hb = el("div");
+    hb.appendChild(el("div", "pcfg-name", name));
+    var subs = [];
+    if (rare != null) {
+      var RARE_CN = ["白卡", "绿卡", "蓝卡", "紫卡", "橙卡"];
+      subs.push(RARE_CN[rare] || "");
+    }
+    var usedIn = byTable.filter(function (r) {
+      return JOB_CFG && JOB_CFG.tables[r.no - 1] && tableHasPlant(JOB_CFG.tables[r.no - 1], name);
+    }).map(function (r) { return "表" + r.no; });
+    if (usedIn.length) subs.push("用在 " + usedIn.join("、"));
+    else subs.push("本作业集的阵容表没用这株");
+    hb.appendChild(el("div", "pcfg-sub", subs.filter(Boolean).join(" · ")));
+    head.appendChild(hb);
+    body.appendChild(head);
+
+    // ② 阶数
+    var r1 = pcfgRow("阶数");
+    if (tier) {
+      var c1 = el("span", "pcfg-chip tier");
+      var i1 = document.createElement("img");
+      i1.src = RANK_IMG(tier); i1.alt = tier + " 阶"; i1.loading = "lazy";
+      c1.appendChild(i1);
+      c1.appendChild(document.createTextNode(tier + " 阶启用"));
+      r1.val.appendChild(c1);
+    } else {
+      r1.val.appendChild(el("span", "v-none", "不限制（任意阶都能用）"));
+    }
+    body.appendChild(r1.row);
+
+    // ③ 基因
+    var r2 = pcfgRow("基因");
+    if (gene) {
+      var c2 = el("span", "pcfg-chip gene");
+      var i2 = document.createElement("img");
+      i2.src = GENE_IMG; i2.alt = "基因"; i2.onerror = function () { this.style.visibility = "hidden"; };
+      c2.appendChild(i2);
+      c2.appendChild(document.createTextNode(gene + " 级"));
+      r2.val.appendChild(c2);
+    } else {
+      r2.val.appendChild(el("span", "v-none", "未设基因"));
+    }
+    body.appendChild(r2.row);
+
+    // ④ 挂件（含挂件阶数）
+    var r3 = pcfgRow("挂件");
+    if (pd) {
+      var c3 = el("span", "pcfg-chip on");
+      if (PENDANT_IMG[pd.name]) {
+        var i3 = document.createElement("img");
+        i3.src = "img/items/" + PENDANT_IMG[pd.name];
+        i3.alt = pd.name; i3.loading = "lazy";
+        c3.appendChild(i3);
+      }
+      c3.appendChild(document.createTextNode(pd.name));
+      r3.val.appendChild(c3);
+      if (pd.tier) r3.val.appendChild(el("span", "pcfg-chip tier", pd.tier + " 阶"));
+      else r3.val.appendChild(el("span", "v-none", "任意阶"));
+    } else {
+      r3.val.appendChild(el("span", "v-none", "不戴挂件"));
+    }
+    body.appendChild(r3.row);
+
+    // ⑤ 装扮
+    var r4 = pcfgRow("装扮");
+    if (costume) {
+      var c4 = el("span", "pcfg-chip tier");
+      var i4 = document.createElement("img");
+      i4.src = COSTUME_IMG; i4.alt = "装扮"; i4.onerror = function () { this.style.visibility = "hidden"; };
+      c4.appendChild(i4);
+      c4.appendChild(document.createTextNode("需要装扮"));
+      r4.val.appendChild(c4);
+    } else {
+      r4.val.appendChild(el("span", "v-none", "不需要装扮"));
+    }
+    body.appendChild(r4.row);
+
+    // ⑥ 详细属性（五行，没填的显示「游戏默认」——0 是合法值，不能被当成没填）
+    var r5 = pcfgRow("详细属性");
+    var grid = el("div", "pcfg-stats");
+    STAT_DEFS.forEach(function (d) {
+      var box = el("div", "pcfg-stat");
+      box.appendChild(el("span", "sk", d.label));
+      var has = stats && stats[d.key] !== undefined;
+      box.appendChild(el("span", "sv" + (has ? "" : " v-none"),
+        has ? (stats[d.key] + (d.unit || "")) : "游戏默认"));
+      grid.appendChild(box);
+    });
+    r5.val.appendChild(grid);
+    body.appendChild(r5.row);
+
+    // ⑦ 各表分别怎么配（只有多表且各表不完全相同时才展开）
+    var variants = {};
+    byTable.forEach(function (r) {
+      var key = [r.tier || "", r.gene || "",
+        r.pendant ? (r.pendant.name + "|" + (r.pendant.tier || "")) : "",
+        r.costume ? "1" : "",
+        r.stats ? JSON.stringify(r.stats) : ""].join("~");
+      r._key = key;
+      variants[key] = 1;
+    });
+    if (byTable.length > 1) {
+      var r6 = pcfgRow("各表");
+      var wrap = el("div", "pcfg-tables");
+      if (Object.keys(variants).length <= 1) {
+        wrap.appendChild(el("div", "pcfg-tbl", "所有表都是同一套配置"));
+      } else {
+        byTable.forEach(function (r) {
+          var line = el("div", "pcfg-tbl");
+          line.appendChild(el("span", "tl", "表" + r.no));
+          var bits = [];
+          if (r.tier) bits.push(r.tier + " 阶");
+          if (r.gene) bits.push("基因 " + r.gene);
+          if (r.pendant) bits.push(r.pendant.name + (r.pendant.tier ? " " + r.pendant.tier + "阶" : ""));
+          if (r.costume) bits.push("需装扮");
+          if (r.stats) bits.push(Object.keys(r.stats).length + " 项属性");
+          line.appendChild(el("span", "tc", bits.length ? bits.join(" · ") : "无标注"));
+          line.appendChild(el("span", "tn", r.own ? "本表自己标的" : "（没单独标，沿用作业集）"));
+          wrap.appendChild(line);
+        });
+      }
+      r6.val.appendChild(wrap);
+      body.appendChild(r6.row);
+    }
+
+    body.appendChild(el("div", "pcfg-note",
+      "以上是作者在编辑器里标注的配置需求，只用于说明，删改作业集不会影响它；"
+      + "没标的项表示「什么都能跑」。详细属性 / 基因是编辑器 2026-12-08 起新增的标注，"
+      + "老作业集里没有这些字段，属正常。"));
+
+    // ⑧ 底部
+    var foot = el("div", "pcfg-foot");
+    var ok = el("button", "btn primary", "知道了");
+    ok.type = "button";
+    ok.addEventListener("click", closePlantConfig);
+    foot.appendChild(ok);
+    body.appendChild(foot);
+
+    if (!CFG_UI_BOUND) {
+      CFG_UI_BOUND = true;
+      var x = document.getElementById("pcfg-close");
+      if (x) x.addEventListener("click", closePlantConfig);
+      mask.addEventListener("click", function (ev) {
+        if (ev.target === mask) closePlantConfig();   // 点遮罩关闭
+      });
+      document.addEventListener("keydown", function (ev) {
+        if (ev.key === "Escape") closePlantConfig();
+      });
+    }
+    mask.classList.add("on");
+    document.body.style.overflow = "hidden";
+    var btn = document.getElementById("pcfg-close");
+    if (btn) btn.focus();
+  }
+
+  // 这张表的阵容（含 boss 覆盖）里有没有这株植物
+  function tableHasPlant(t, name) {
+    if (!t || !name) return false;
+    var hit = false;
+    ["lineup", "boss_lineup"].forEach(function (k) {
+      var lu = t[k];
+      if (lu && Array.isArray(lu.plants) && lu.plants.indexOf(name) !== -1) hit = true;
+    });
+    return hit;
   }
 
   // 神器行：图标 + 名称（+ 阶数，若作业集带了 tier）
@@ -806,14 +1169,26 @@
 
     // —— 总览 + 关卡覆盖画板（全表图层叠放） ——
     // 植物阶数/挂件/装扮：新版编辑器导出在 plant_notes，旧兼容 plant_meta；表级覆盖全局
-    var globalMeta = Object.assign({},
-      (job.plant_meta && typeof job.plant_meta === "object") ? job.plant_meta : {},
-      (job.plant_notes && typeof job.plant_notes === "object") ? job.plant_notes : {});
+    // ★ 2026-12-08 同名字段按「键」合并（不是整条记录覆盖）：表里只写了 tier 时，
+    //   作业集级的 pendant/gene/stats 不该被抹掉。
+    function mergeNotes(dst, src) {
+      if (!src || typeof src !== "object") return dst;
+      Object.keys(src).forEach(function (k) {
+        var v = src[k];
+        if (v && typeof v === "object" && !Array.isArray(v)) {
+          dst[k] = Object.assign({}, dst[k] || {}, v);
+        } else {
+          dst[k] = v;
+        }
+      });
+      return dst;
+    }
+    var globalMeta = mergeNotes({}, job.plant_meta);
+    mergeNotes(globalMeta, job.plant_notes);
     var unionMeta = Object.assign({}, globalMeta);
     tables.forEach(function (t) {
-      Object.assign(unionMeta,
-        (t && t.plant_meta && typeof t.plant_meta === "object") ? t.plant_meta : {},
-        (t && t.plant_notes && typeof t.plant_notes === "object") ? t.plant_notes : {});
+      mergeNotes(unionMeta, t && t.plant_meta);
+      mergeNotes(unionMeta, t && t.plant_notes);
     });
 
     // 神器阶数表（编辑器 artifact_notes：{神器名: {tier}}），表级覆盖全局
@@ -831,13 +1206,16 @@
 
     buildOverview(job, tables, unionMeta);
 
+    // ★ 单株「详细配置」弹窗要用的三样东西（plantCell 里靠它判断能不能点）
+    JOB_CFG = { job: job, tables: tables, globalMeta: globalMeta };
+
     // —— 策略表（先建卡片，覆盖画板点表名时只显示对应那张） ——
     var root = document.getElementById("j-tables");
     var tableCards = [];
     tables.forEach(function (t, i) {
-      var tm = (t && t.plant_meta && typeof t.plant_meta === "object") ? t.plant_meta : {};
-      var tn = (t && t.plant_notes && typeof t.plant_notes === "object") ? t.plant_notes : {};
-      var merged = Object.assign({}, globalMeta, tm, tn);
+      var merged = mergeNotes({}, globalMeta);
+      mergeNotes(merged, t && t.plant_meta);
+      mergeNotes(merged, t && t.plant_notes);
       var cardEl = buildTable(t, i, merged);
       tableCards.push(cardEl);
       root.appendChild(cardEl);
