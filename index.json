@@ -1,8 +1,8 @@
 {
   "schema": 2,
-  "updated": "2026-12-10T14:22:02Z",
+  "updated": "2026-12-11T01:34:34Z",
   "count": 35,
-  "version_count": 54,
+  "version_count": 55,
   "groups": [
     {
       "id": "g挂机阵",
@@ -11,8 +11,8 @@
       "icon": "",
       "order": 999,
       "count": 25,
-      "version_count": 42,
-      "updated": "2026-12-10T14:22:02Z",
+      "version_count": 43,
+      "updated": "2026-12-11T01:34:32Z",
       "jobs": [
         "g挂机阵/童话原大火龙果",
         "g挂机阵/林中童话",
@@ -78,10 +78,23 @@
       "name": "童话原大火龙果",
       "dir": "jobs/g挂机阵/童话原大火龙果",
       "code": "pvz_20261209_100736",
-      "date": "2026-12-10",
-      "updated": "2026-12-10T14:22:02Z",
-      "version_count": 4,
+      "date": "2026-12-11",
+      "updated": "2026-12-11T01:34:32Z",
+      "version_count": 5,
       "versions": [
+        {
+          "label": "2026-12-11",
+          "date": "2026-12-11",
+          "file": "jobs/g挂机阵/童话原大火龙果/2026-12-11/童话原大火龙果.json",
+          "name": "童话原大火龙果",
+          "code": "pvz_20261209_100736",
+          "authors": [
+            "Origami Long Sword"
+          ],
+          "author": "Origami Long Sword",
+          "note": "",
+          "size": 93239
+        },
         {
           "label": "2026-12-10_3",
           "date": "2026-12-10",
@@ -93,7 +106,7 @@
           ],
           "author": "Origami Long Sword",
           "note": "",
-          "size": 93239
+          "size": 97278
         },
         {
           "label": "2026-12-10_2",
@@ -106,7 +119,7 @@
           ],
           "author": "Origami Long Sword",
           "note": "",
-          "size": 102879
+          "size": 107297
         },
         {
           "label": "2026-12-10",
@@ -132,7 +145,7 @@
           ],
           "author": "Origami Long Sword",
           "note": "",
-          "size": 100823
+          "size": 105141
         }
       ],
       "authors": [
@@ -399,7 +412,7 @@
           ],
           "author": "咏叹调",
           "note": "",
-          "size": 166083
+          "size": 173610
         }
       ],
       "authors": [
@@ -683,7 +696,7 @@
           ],
           "author": "四叶苜蓿",
           "note": "",
-          "size": 278412
+          "size": 290379
         },
         {
           "label": "2026-12-09_2",
@@ -696,7 +709,7 @@
           ],
           "author": "四叶苜蓿",
           "note": "",
-          "size": 271813
+          "size": 283553
         },
         {
           "label": "2026-12-09",
@@ -709,7 +722,7 @@
           ],
           "author": "四叶苜蓿",
           "note": "",
-          "size": 275509
+          "size": 287413
         }
       ],
       "authors": [
@@ -994,7 +1007,7 @@
           ],
           "author": "诺",
           "note": "调整地锯草和突击竹兵种植顺序和全息坚果补给问题",
-          "size": 402961
+          "size": 419780
         },
         {
           "label": "2026-12-08_2",
@@ -1007,7 +1020,7 @@
           ],
           "author": "诺",
           "note": "更改原始豌豆射手的配置",
-          "size": 382380
+          "size": 398424
         },
         {
           "label": "2026-12-08",
@@ -1020,7 +1033,7 @@
           ],
           "author": "诺",
           "note": "",
-          "size": 382269
+          "size": 398304
         }
       ],
       "authors": [
@@ -1317,7 +1330,7 @@
           ],
           "author": "Origami Long Sword",
           "note": "提前变阵，注意补给先选大哥",
-          "size": 82767
+          "size": 86387
         },
         {
           "label": "2026-12-02",
@@ -1343,7 +1356,7 @@
           ],
           "author": "Origami Long Sword",
           "note": "加入喂豆间隔防boss破阵",
-          "size": 81325
+          "size": 84873
         },
         {
           "label": "2026-11-29",
@@ -1356,7 +1369,7 @@
           ],
           "author": "Origami Long Sword",
           "note": "加入气流对策飞行器",
-          "size": 81739
+          "size": 85295
         },
         {
           "label": "2026-11-28",
@@ -1369,7 +1382,7 @@
           ],
           "author": "Origami Long Sword",
           "note": "",
-          "size": 89103
+          "size": 92927
         }
       ],
       "authors": [
@@ -1630,7 +1643,7 @@
           ],
           "author": "四叶苜蓿",
           "note": "",
-          "size": 245236
+          "size": 255827
         }
       ],
       "authors": [
@@ -1921,7 +1934,7 @@
           ],
           "author": "诺",
           "note": "",
-          "size": 411034
+          "size": 428054
         },
         {
           "label": "2026-12-03",
@@ -1934,7 +1947,7 @@
           ],
           "author": "诺",
           "note": "",
-          "size": 410975
+          "size": 427993
         },
         {
           "label": "2026-11-28",
@@ -1947,7 +1960,7 @@
           ],
           "author": "诺",
           "note": "",
-          "size": 410965
+          "size": 427983
         }
       ],
       "authors": [
@@ -2251,7 +2264,7 @@
           ],
           "author": "白月IO",
           "note": "",
-          "size": 78167
+          "size": 81540
         }
       ],
       "authors": [
@@ -2525,7 +2538,7 @@
           ],
           "author": "诺",
           "note": "",
-          "size": 183425
+          "size": 191219
         },
         {
           "label": "2026-11-21",
@@ -3881,7 +3894,7 @@
           ],
           "author": "每天都睡觉",
           "note": "1",
-          "size": 73713
+          "size": 77145
         }
       ],
       "authors": [
@@ -4139,7 +4152,7 @@
           ],
           "author": "诺",
           "note": "",
-          "size": 253674
+          "size": 264095
         }
       ],
       "authors": [
@@ -4424,7 +4437,7 @@
           ],
           "author": "火龙果领域大神",
           "note": "用了冰大所以通关时间会长点",
-          "size": 91968
+          "size": 95899
         }
       ],
       "authors": [
@@ -5213,7 +5226,7 @@
           ],
           "author": "UZnBk",
           "note": "优化细节",
-          "size": 102348
+          "size": 106755
         },
         {
           "label": "2026-11-06",
@@ -5736,7 +5749,7 @@
           ],
           "author": "火龙果领域大神",
           "note": "加入神器葫芦 棱镜塔",
-          "size": 48801
+          "size": 50963
         }
       ],
       "authors": [
@@ -6808,7 +6821,7 @@
           ],
           "author": "白月IO",
           "note": "修复小瑕疵",
-          "size": 98081
+          "size": 102256
         },
         {
           "label": "2026-10-30",
@@ -6819,7 +6832,7 @@
           "authors": [],
           "author": "",
           "note": "",
-          "size": 88766
+          "size": 92549
         }
       ],
       "authors": [
@@ -7093,7 +7106,7 @@
           ],
           "author": "火龙果领域大神",
           "note": "加入加速",
-          "size": 46849
+          "size": 48939
         },
         {
           "label": "2026-11-03",
@@ -7106,7 +7119,7 @@
           ],
           "author": "火龙果领域大神",
           "note": "",
-          "size": 45925
+          "size": 47972
         }
       ],
       "authors": [
@@ -7360,7 +7373,7 @@
           ],
           "author": "水皮",
           "note": "当前版本：已按站点规则规整为「自动选卡 + 固定植物」",
-          "size": 148873
+          "size": 155561
         },
         {
           "label": "2026-10-25-原始导出",
@@ -7373,7 +7386,7 @@
           ],
           "author": "水皮",
           "note": "从旧平铺结构 jobs/5-5.json 迁入的历史版本：编辑器原始导出，局外选卡是 confirm（需要手动确认）",
-          "size": 148574
+          "size": 155248
         }
       ],
       "authors": [
@@ -7632,7 +7645,7 @@
           ],
           "author": "导演小z",
           "note": "",
-          "size": 65677
+          "size": 68502
         }
       ],
       "authors": [
@@ -7891,7 +7904,7 @@
           "authors": [],
           "author": "",
           "note": "",
-          "size": 167834
+          "size": 174952
         }
       ],
       "authors": [],
@@ -8154,7 +8167,7 @@
           ],
           "author": "lanker",
           "note": "",
-          "size": 86743
+          "size": 90438
         }
       ],
       "authors": [
@@ -8399,7 +8412,7 @@
           ],
           "author": "lanker",
           "note": "",
-          "size": 126638
+          "size": 132286
         }
       ],
       "authors": [
@@ -8657,7 +8670,7 @@
           "authors": [],
           "author": "",
           "note": "",
-          "size": 100775
+          "size": 105107
         }
       ],
       "authors": [],
@@ -8889,7 +8902,7 @@
           "authors": [],
           "author": "",
           "note": "",
-          "size": 144353
+          "size": 151003
         }
       ],
       "authors": [],
@@ -9142,7 +9155,7 @@
       "dir": "jobs/失落难民带瓷",
       "code": "pvz_20261024_223230",
       "date": "2026-10-24",
-      "updated": "2026-11-01T17:50:20Z",
+      "updated": "2026-11-01T18:26:48Z",
       "version_count": 1,
       "versions": [
         {
@@ -9156,7 +9169,7 @@
           ],
           "author": "导演小z",
           "note": "",
-          "size": 56318
+          "size": 58918
         }
       ],
       "authors": [
@@ -9396,7 +9409,7 @@
       "dir": "jobs/失落丐中丐",
       "code": "pvz_20261023_171234",
       "date": "2026-10-23",
-      "updated": "2026-11-01T17:50:20Z",
+      "updated": "2026-11-01T18:26:48Z",
       "version_count": 1,
       "versions": [
         {
@@ -9408,7 +9421,7 @@
           "authors": [],
           "author": "",
           "note": "",
-          "size": 30926
+          "size": 32400
         }
       ],
       "authors": [],
