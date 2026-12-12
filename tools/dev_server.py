@@ -116,36 +116,18 @@ def api_upload(payload):
     for it in items:
         item = {
             "mode": it.get("mode") or payload.get("mode") or "new",
-            "group": group,
+            "group": it.get("group", group),
             "job": it.get("job"),
-            "date": date,
-            "author": author,
-            "note": note,
+            "date": it.get("date", date),
+            "author": it.get("author", author),
+            "note": it.get("note", note),
             "filename": it.get("filename"),
             "content_b64": it.get("content_b64"),
         }
         try:
-            g, j, d, fname, text, auth, nt, changes = apply_inbox.decode_item(item)
+            validated.append(apply_inbox.decode_item(item, seen_codes))
         except Exception as e:
             raise ApiError("%s：%s" % (it.get("filename") or "文件", e))
-
-        # 同一批上传里也不允许同一个 code 落到两个不同作业集
-        try:
-            code = joblib.job_fields(joblib.load_json_text(text)).get("code")
-        except Exception:
-            code = None
-        if code:
-            owner = (g, j)
-            previous = seen_codes.get(code)
-            if previous and previous != owner:
-                raise ApiError(
-                    "同一批文件里 code「%s」同时出现在 %s/%s 和 %s/%s，已拒绝写入。"
-                    % (code, previous[0] or "（不归入阵型）", previous[1],
-                       g or "（不归入阵型）", j)
-                )
-            seen_codes[code] = owner
-
-        validated.append((g, j, d, fname, text, auth, nt, changes))
 
     written = []
     for g, j, d, fname, text, auth, nt, changes in validated:
@@ -162,20 +144,19 @@ def api_version_meta(payload):
     authors = joblib.parse_authors(payload.get("author"))
     note = str(payload.get("note") or "").strip()
 
+    # .txt 也可能是作业集正文。只改标准元数据文件，不按文件名关键字批量清除。
+    names = os.listdir(vdir)
+    jobs, _, _ = joblib.classify_dir(vdir, names)
+    if any(fname in ("作者.txt", "说明.txt") for fname, _ in jobs):
+        raise ApiError("作业集正文占用作者.txt 或说明.txt，请先给正文文件改名")
+    other_texts = set(names) - {fname for fname, _ in jobs} - {"作者.txt", "说明.txt"}
+    has_alias = any(name.lower().endswith(".txt") for name in other_texts)
     for fname, value in (("作者.txt", joblib.author_text(authors)), ("说明.txt", note)):
         path = os.path.join(vdir, fname)
-        if value:
+        if value or has_alias:
             joblib.write_text_file(path, value)
         elif os.path.isfile(path):
-            # 清空时连同同目录下其它被识别为作者/说明的文本一起清掉
-            for other in os.listdir(vdir):
-                low = other.lower()
-                if not low.endswith(".txt"):
-                    continue
-                if fname == "作者.txt" and ("作者" in other or "author" in low):
-                    os.remove(os.path.join(vdir, other))
-                elif fname == "说明.txt" and any(h in low for h in ("说明", "备注", "更新", "note")):
-                    os.remove(os.path.join(vdir, other))
+            os.remove(path)
     return {"ok": True, "message": rebuild()}
 
 
@@ -205,8 +186,16 @@ def api_rename_job(payload):
     name = joblib.sanitize_component(payload.get("to"), "")
     if not name:
         raise ApiError("新名字为空")
+    try:
+        joblib.validate_job_dir(payload.get("group"), name)
+    except ValueError as e:
+        raise ApiError(str(e))
     old = os.path.basename(src)
     if name == old:
+        rec = joblib.find_job(payload.get("group"), old)
+        if rec and rec["versions"][0]["fields"]["name"] != name:
+            fixed = _set_job_name_in_versions(src, name)
+            return {"ok": True, "message": "已同步 %d 个版本的名称 · %s" % (fixed, rebuild())}
         return {"ok": True, "message": "名字没变，无需重命名"}
     dst = os.path.join(os.path.dirname(src), name)
     if os.path.exists(dst):
@@ -220,7 +209,7 @@ def api_rename_job(payload):
 def api_rename_group(payload):
     src = group_dir_of(payload.get("group"))
     old = os.path.basename(src)
-    name = joblib.sanitize_component(payload.get("to"), "")
+    name = joblib.group_id(payload.get("to"))
     if not name:
         raise ApiError("新阵型名为空")
     if name == old:
@@ -229,13 +218,13 @@ def api_rename_group(payload):
     if os.path.exists(dst):
         raise ApiError("同名阵型已存在：%s" % name)
 
-    # _group.json 的 name 是站点显示名：它正好等于旧目录名时一起改，免得改了目录站点还显示旧名
+    # 默认显示名不带 g，保留维护者单独设置的别名。
     meta_path = os.path.join(src, "_group.json")
     if os.path.isfile(meta_path):
         try:
             meta = joblib.load_json_file(meta_path)
-            if isinstance(meta, dict) and str(meta.get("name") or "").strip() in ("", old):
-                meta["name"] = name
+            if isinstance(meta, dict) and str(meta.get("name") or "").strip() in ("", old, joblib.group_display_name(old)):
+                meta["name"] = joblib.group_display_name(name)
                 joblib.dump_json_file(meta_path, meta)
         except Exception as e:
             print("[warn] _group.json 更新失败：%s" % e)
@@ -246,7 +235,11 @@ def api_rename_group(payload):
 
 def api_move_job(payload):
     src = job_dir_of(payload.get("group"), payload.get("job"))
-    to_group = joblib.sanitize_component(payload.get("toGroup"), "")
+    to_group = joblib.group_id(payload.get("toGroup"))
+    try:
+        joblib.validate_job_dir(to_group, os.path.basename(src))
+    except ValueError as e:
+        raise ApiError(str(e))
     dst_dir = os.path.join(joblib.JOBS_DIR, to_group) if to_group else joblib.JOBS_DIR
     dst = os.path.join(dst_dir, os.path.basename(src))
 
@@ -286,6 +279,10 @@ def api_delete_group(payload):
     if move_jobs:
         # 先整体检查冲突，避免搬一半
         for name in job_names:
+            try:
+                joblib.validate_job_dir("", name)
+            except ValueError as e:
+                raise ApiError(str(e))
             if os.path.exists(os.path.join(joblib.JOBS_DIR, name)):
                 raise ApiError("jobs/ 下已经有同名作业集「%s」，先挪开或改名再删这个阵型" % name)
         for name in job_names:
@@ -317,10 +314,6 @@ def api_set_group_meta(payload):
     name = str(payload.get("name") or "").strip()
     desc = str(payload.get("desc") or "").strip()
     path = os.path.join(gdir, "_group.json")
-    if not name and not desc:
-        if os.path.isfile(path):
-            os.remove(path)
-        return {"ok": True, "message": "已清空分组信息 · %s" % rebuild()}
     meta = {}
     if os.path.isfile(path):
         try:
@@ -329,7 +322,8 @@ def api_set_group_meta(payload):
                 meta = {}
         except Exception:
             meta = {}
-    meta["name"] = name or os.path.basename(gdir)
+    # 只改表单里的两项，保留排序、图标和旧阵型的 _group.json 标记。
+    meta["name"] = name or joblib.group_display_name(os.path.basename(gdir))
     if desc:
         meta["desc"] = desc
     else:

@@ -4,91 +4,156 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>作业集详情 · MAAPVZ 作业集分享站</title>
-<link rel="icon" href="img/logo.png">
+<link rel="icon" href="img/logo.png" type="image/png">
+<script src="design/theme.js"></script>
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="design/loading.css">
+<script src="design/mouse.js"></script>
+<script src="design/loading.js" defer></script>
+<link rel="stylesheet" href="job.css">
 </head>
 <body>
 
 <header class="topbar">
   <div class="topbar-inner">
     <a class="brand" href="index.html">
-      <img src="img/logo.png" alt="MAAPVZ"
-           onerror="this.hidden=true;document.getElementById('title-emoji').hidden=false">
-      <span id="title-emoji" hidden>🌻</span>
-      MAAPVZ 作业集分享站
-      <small>植物大战僵尸2 · 无尽模式</small>
+      <img src="img/logo.png" alt="" width="44" height="44">
+      <strong>MAAPVZ</strong>
     </a>
-    <nav>
-      <a class="nav-link" href="index.html">首页</a>
+    <nav aria-label="主导航">
+      <a class="nav-link active" aria-current="location" href="index.html">作业库</a>
       <a class="nav-link" href="publish.html">上架作业集</a>
       <a class="nav-link" href="about.html">关于</a>
-      <a class="nav-link external" href="https://github.com/daoyanxiaoz/maapvz-remote-assignment-set-integration" target="_blank" rel="noopener">GitHub</a>
     </nav>
+    <div class="nav-tools">
+      <a class="external" href="https://github.com/daoyanxiaoz/maapvz-remote-assignment-set-integration" target="_blank" rel="noopener" aria-label="GitHub 仓库（新窗口）"><svg class="ui-icon" aria-hidden="true"><use href="design/pixel-icons.svg#github"></use></svg><span>GitHub</span></a>
+      <button id="theme-switch" type="button" aria-label="切换主题"><svg class="ui-icon" aria-hidden="true"><use href="design/pixel-icons.svg#sun"></use></svg><svg class="ui-icon" aria-hidden="true"><use href="design/pixel-icons.svg#moon"></use></svg></button>
+    </div>
   </div>
 </header>
 
-<main>
-  <p style="margin-top:0"><a href="index.html">← 返回首页</a></p>
+<main class="job-page">
+  <div class="job-nav">
+    <a href="index.html" class="job-back">
+      <svg class="ui-icon" aria-hidden="true"><use href="design/pixel-icons.svg#arrow"/></svg>
+      返回首页
+    </a>
+    <nav aria-label="作业集目录" id="job-contents" hidden>
+      <a href="#j-ov-card">总览</a>
+      <a href="#j-ver-card">版本</a>
+      <a href="#j-cov-card">关卡</a>
+      <a href="#j-tables">策略表</a>
+    </nav>
+  </div>
 
   <div id="state-loading" class="state">加载中…</div>
   <div id="state-error" class="state error" hidden>
-    作业集加载失败 😢<br><br>
+    作业集加载失败<br>
     <small id="error-detail"></small>
   </div>
 
   <div id="job-root" hidden>
-    <div class="job-hero">
-      <img id="j-world-art" class="world-art" alt="" hidden>
+    <section class="job-hero" aria-labelledby="j-name">
+      <div id="j-world-art" class="scene world-art" aria-hidden="true"></div>
+      <div class="scene-controls">
+        <button class="replay" type="button" aria-label="重播入场动画" title="重播入场动画" hidden><svg class="ui-icon" aria-hidden="true"><use href="design/pixel-icons.svg#replay"></use></svg></button>
+        <button class="motion-toggle" type="button" title="暂停场景动画" aria-label="暂停场景动画" hidden><svg class="ui-icon" aria-hidden="true"><use href="design/pixel-icons.svg#pause"></use></svg><svg class="ui-icon" aria-hidden="true"><use href="design/pixel-icons.svg#play"></use></svg></button>
+      </div>
       <div class="hero-body">
-        <h1 id="j-name"></h1>
-        <div class="code-row" style="display:flex;align-items:center;gap:6px;margin-bottom:8px">
-          <span id="j-code" style="font-family:Consolas,monospace;font-size:12.5px;color:var(--ink-muted)"></span>
-          <button id="j-copy-code" class="icon-btn" type="button" title="复制 code"></button>
+        <div class="hero-heading">
+          <div class="tags" id="j-worlds"></div>
+          <div class="job-title">
+            <h1 id="j-name"></h1>
+            <div class="code-row">
+              <code id="j-code"></code>
+              <button id="j-copy-code" class="icon-btn" type="button" title="复制编号" aria-label="复制作业集编号">
+                <svg class="ui-icon" aria-hidden="true"><use href="design/pixel-icons.svg#files"/></svg>
+              </button>
+            </div>
+          </div>
         </div>
-        <div class="tags" id="j-worlds" style="margin-bottom:8px"></div>
         <div class="hero-meta" id="j-meta"></div>
         <div class="hero-desc" id="j-desc" hidden></div>
-        <div class="actions" style="display:flex;gap:8px">
-          <a id="j-download" class="btn primary" href="#">下载 JSON</a>
-          <button id="j-copy-link" class="btn" type="button">复制下载链接</button>
+        <a class="hero-progress" href="#j-cov-card"><svg class="ui-icon" aria-hidden="true"><use href="design/pixel-icons.svg#flag"></use></svg>关卡覆盖<span class="meter"><span id="hero-meter"></span></span><b id="hero-coverage"></b></a>
+        <div class="actions">
+          <a id="j-download" class="btn primary" href="#">
+            <svg class="ui-icon" aria-hidden="true"><use href="design/pixel-icons.svg#download"/></svg>
+            下载 JSON
+          </a>
+          <button id="j-copy-link" class="btn" type="button">
+            <svg class="ui-icon" aria-hidden="true"><use href="design/pixel-icons.svg#link"/></svg>
+            复制下载链接
+          </button>
         </div>
       </div>
-    </div>
+    </section>
 
-    <div class="table-card" id="j-ver-card" hidden>
-      <h3>版本历史</h3>
-      <div class="table-sub">同一份作业集每次迭代都会新增一个版本（不会覆盖旧版），旧版本随时可以下载。</div>
-      <div class="ver-list" id="j-versions"></div>
-    </div>
-
-    <div class="table-card" id="j-ov-card">
-      <h3>总览 · 全部所需配置</h3>
-      <div class="table-sub">各表并集：这套作业集总共要准备这些东西；点下方覆盖图层的表名可只看单表配置</div>
+    <section class="table-card" id="j-ov-card">
+      <div class="job-section-head">
+        <h2>
+          <svg class="ui-icon" aria-hidden="true"><use href="design/pixel-icons.svg#sprout"/></svg>
+          配置总览
+        </h2>
+        <div class="table-sub">点击植物查看各表配置</div>
+      </div>
       <div id="j-ov-detail"></div>
-    </div>
+    </section>
 
-    <div class="table-card" id="j-cov-card">
-      <h3>关卡覆盖（只读）</h3>
-      <div class="table-sub" id="j-cov-sub">谁覆盖哪一关一目了然；点表名高亮该表。交叠关归先出现的表。</div>
-      <div class="layer-list" id="j-layer-list"></div>
-      <div class="cov-board" id="j-cov-board"></div>
+    <section class="table-card" id="j-ver-card" hidden>
+      <div class="job-section-head">
+        <h2>
+          <svg class="ui-icon" aria-hidden="true"><use href="design/pixel-icons.svg#clock"/></svg>
+          版本历史
+        </h2>
+        <div class="table-sub">可单独查看和下载</div>
+      </div>
+      <div class="ver-list" id="j-versions"></div>
+    </section>
+
+    <section class="table-card" id="j-cov-card">
+      <div class="job-section-head">
+        <h2>
+          <svg class="ui-icon" aria-hidden="true"><use href="design/pixel-icons.svg#grid"/></svg>
+          关卡覆盖
+        </h2>
+        <span id="j-cov-count"></span>
+        <span class="boss-key">描边为 Boss 关</span>
+      </div>
+      <p class="table-sub" id="j-cov-sub">点关卡看阵容，点表名筛选或取消筛选。重叠关卡优先使用排在前面的表。</p>
+      <div class="layer-list" id="j-layer-list" role="group" aria-label="按策略表筛选"></div>
+      <div class="level-peek" id="level-peek">
+        <div class="level-step">
+          <button type="button" id="level-prev" aria-label="上一关"><svg class="ui-icon" aria-hidden="true"><use href="design/pixel-icons.svg#chevron"/></svg></button>
+          <strong id="level-number"></strong>
+          <button type="button" id="level-next" aria-label="下一关"><svg class="ui-icon" aria-hidden="true"><use href="design/pixel-icons.svg#chevron"/></svg></button>
+        </div>
+        <span id="level-kind"></span>
+        <div id="level-lineup"></div>
+        <button type="button" id="level-open">
+          <span></span><svg class="ui-icon" aria-hidden="true"><use href="design/pixel-icons.svg#next"/></svg>
+        </button>
+        <span id="level-status" role="status"></span>
+      </div>
+      <div class="cov-board" id="j-cov-board" role="group" aria-label="选择关卡，可用方向键切换"></div>
       <div class="cov-warn" id="j-cov-warn" hidden></div>
-    </div>
+    </section>
 
-    <div id="j-tables"></div>
+    <section id="j-tables" aria-label="策略表"></section>
   </div>
 </main>
 
 <footer>
-  <div>
-    <a href="index.html">返回首页</a>
-    ·
-    <a href="https://github.com/daoyanxiaoz/maapvz-remote-assignment-set-integration" target="_blank" rel="noopener">GitHub 仓库</a>
+  <div class="footer-inner">
+    <span>MAAPVZ 作业集分享站 · 植物大战僵尸 2 无尽模式</span>
+    <div>
+      <a href="index.html">首页</a>
+      <a href="https://github.com/daoyanxiaoz/MAAPVZ" target="_blank" rel="noopener">MAAPVZ 编辑器 <svg class="ui-icon" aria-hidden="true"><use href="design/pixel-icons.svg#external"></use></svg></a>
+      <a href="https://github.com/daoyanxiaoz/maapvz-remote-assignment-set-integration" target="_blank" rel="noopener">GitHub 仓库 <svg class="ui-icon" aria-hidden="true"><use href="design/pixel-icons.svg#external"></use></svg></a>
+    </div>
   </div>
-  <div>作业集格式由 <a href="https://github.com/daoyanxiaoz/MAAPVZ" target="_blank" rel="noopener">MAAPVZ</a> 编辑器导出</div>
 </footer>
 
-<div id="toast"></div>
+<div id="toast" role="status"></div>
 
 <!-- 单株「详细配置」弹窗（2026-12-08）：点任意植物卡片弹出；内容由 openPlantConfig() 填 -->
 <div id="pcfg-mask" class="pcfg-mask">
@@ -98,6 +163,9 @@
   </div>
 </div>
 
+<script src="design/atlas.js"></script>
+<script src="job-media.js"></script>
+<script src="favorites.js"></script>
 <script>
 (function () {
   "use strict";
@@ -107,16 +175,50 @@
   var elToast = document.getElementById("toast");
   var toastTimer = null;
 
-  var PLANT_EN = {};    // 植物中文名 → 英文文件名
-  var PLANT_RARE = {};  // 植物中文名 → 稀有度 0~4
-  var ART_EN = {};      // 神器中文名 → 英文文件名（兜底，优先用作业集自带的 artifact_en）
-  var PENDANT_IMG = {}; // 挂件中文名 → 图标文件名（data/pendants.json）
-  var ART_NOTES = {};   // 神器中文名 → {tier}（作业集 artifact_notes）
+  var PLANT_RARE = {};
+  var ART_EN = {};
+  var PENDANT_IMG = {};
+  var ART_NOTES = {};   // 作业集级 artifact_notes，表级备注仅用于对应表
+  var GENE_IMG = "img/gene_coin.webp";
+  var COSTUME_IMG = "img/costume.png";
+  var WORLD_IMG = [
+    ["埃及", "egypt"], ["海盗", "pirate"], ["西部", "cowboy"], ["功夫", "kongfu"],
+    ["未来", "future"], ["黑暗", "dark"], ["沙滩", "beach"], ["冰河", "iceage"],
+    ["天空", "skycity"], ["失落", "lostcity"], ["摇滚", "eighties"], ["恐龙", "dino"],
+    ["摩登", "modern"], ["蒸汽", "steam"], ["复兴", "renai"], ["平安", "heian"],
+    ["童话", "tale"], ["亚特兰蒂斯", "atlantis"], ["地宫", "mausoleum"], ["月球", "moon"]
+  ];
 
-  // ★ 2026-12-08 新增：植物备注的角标素材 + 详细属性口径（与编辑器 38-jobset-notes.js 对齐）
-  var GENE_IMG = "img/gene_coin.webp";         // 基因币（编辑器 static/gene_coin.webp 同图）
-  var COSTUME_IMG = "img/costume.png";         // 装扮图标（编辑器 static/costume.png 同图）
-  var RANK_IMG = function (n) { return "img/rank/IMAGE_UI_CARDS_ALMANAC_RANK_" + n + ".png"; };
+  function rankImage(tier) {
+    return tier ? "img/rank/IMAGE_UI_CARDS_ALMANAC_RANK_" + tier + ".png" : "";
+  }
+
+  function pendantImage(pd) {
+    return pd && PENDANT_IMG[pd.name] ? "img/items/" + encodeURIComponent(PENDANT_IMG[pd.name]) : "";
+  }
+
+  // 图片只呈现作业内容，加载失败时保留完整的文字说明。
+  function contentImage(src, cls) {
+    var img = el("img", cls);
+    img.alt = "";
+    img.loading = "lazy";
+    img.onerror = function () { this.remove(); };
+    img.src = src;
+    return img;
+  }
+
+  function withImage(tag, cls, text, src, rank) {
+    var label = el(tag, cls);
+    if (src) label.appendChild(contentImage(src, "item-art"));
+    label.appendChild(document.createTextNode(text));
+    if (rank) {
+      var badge = contentImage(rankImage(rank), "item-rank");
+      badge.title = rank + " 阶";
+      label.appendChild(badge);
+    }
+    return label;
+  }
+
   // 详细属性五项：key 与编辑器 plant_notes.<植物>.stats 完全一致；不填 = 用游戏默认值
   var STAT_DEFS = [
     { key: "sun",      label: "阳光消耗" },
@@ -127,21 +229,14 @@
   ];
   var GENE_MAX = 10;
 
-  // 世界关键词 → 世界立绘文件名（透明底）
-  var WORLD_IMG = [
-    ["埃及", "egypt"], ["海盗", "pirate"], ["西部", "cowboy"], ["功夫", "kongfu"],
-    ["未来", "future"], ["黑暗", "dark"], ["沙滩", "beach"], ["冰河", "iceage"],
-    ["天空", "skycity"], ["失落", "lostcity"], ["摇滚", "eighties"], ["恐龙", "dino"],
-    ["摩登", "modern"], ["蒸汽", "steam"], ["复兴", "renai"], ["平安", "heian"],
-    ["童话", "tale"], ["亚特兰蒂斯", "atlantis"], ["地宫", "mausoleum"], ["月球", "moon"]
-  ];
-  var COV_SHADES = ["#5da130", "#86bd50", "#4a8527", "#a5d176", "#3c7023", "#6fb03e"];
+  // 关卡、图层和对应的策略表共用同一个主题色偏移。
+  function layerTone(node, index) {
+    node.style.setProperty("--layer-index", String(index));
+  }
 
-  // ★ 2026-12-08：单株「详细配置」弹窗的上下文（render() 里赋值），
-  //   以及弹窗交互只绑一次的门闩。声明必须放在 plantCell 之前——
-  //   var 会被提升，但「提升后是 undefined」这件事别赌，写在前面最稳。
-  var JOB_CFG = null;        // { job, tables, globalMeta }
+  var JOB_CFG = null;        // 每表使用的植物和合并后的备注
   var CFG_UI_BOUND = false;
+  var cfgTrigger = null;
 
   // 世界统一口径：旧 worlds 数组 + 新 world（主世界全名）/ sub_worlds（副世界列表）
   // 语义去重：「失落」与「失落之城」视为同一个世界，留更全的名字
@@ -149,6 +244,7 @@
     var out = [];
     function add(x) {
       var s = (x == null) ? "" : String(x).trim();
+      if (s === "地宫世界") s = "地宫无尽";
       if (!s) return;
       for (var i = 0; i < out.length; i++) {
         if (out[i] === s) return;
@@ -159,22 +255,10 @@
       }
       out.push(s);
     }
-    if (Array.isArray(job.worlds)) job.worlds.forEach(add);
     if (typeof job.world === "string") add(job.world);
+    if (Array.isArray(job.worlds)) job.worlds.forEach(add);
     if (Array.isArray(job.sub_worlds)) job.sub_worlds.forEach(add);
     return out;
-  }
-
-  function worldArt(worlds) {
-    if (Array.isArray(worlds)) {
-      for (var i = 0; i < worlds.length; i++) {
-        var w = String(worlds[i]);
-        for (var j = 0; j < WORLD_IMG.length; j++) {
-          if (w.indexOf(WORLD_IMG[j][0]) !== -1) return WORLD_IMG[j][1];
-        }
-      }
-    }
-    return null;
   }
 
   function showToast(text) {
@@ -190,11 +274,11 @@
       ta.value = text;
       ta.style.position = "fixed"; ta.style.opacity = "0";
       document.body.appendChild(ta); ta.select();
-      try { document.execCommand("copy"); showToast(okMsg); }
+      try { showToast(document.execCommand("copy") ? okMsg : "复制失败，请手动复制"); }
       catch (e) { showToast("复制失败，请手动复制"); }
       document.body.removeChild(ta);
     }
-    if (navigator.clipboard && window.isSecureContext) {
+    if (navigator.clipboard && navigator.clipboard.writeText && window.isSecureContext) {
       navigator.clipboard.writeText(text).then(function () { showToast(okMsg); }, fallback);
     } else { fallback(); }
   }
@@ -235,56 +319,40 @@
 
   // 表覆盖的显式关卡号数组：levels 优先，cover.picks 兜底
   function tableLevels(t, max) {
-    var src = null;
-    if (Array.isArray(t.levels) && t.levels.length) src = t.levels;
-    else if (t.cover && Array.isArray(t.cover.picks) && t.cover.picks.length) src = t.cover.picks;
-    if (src) {
-      var out = [];
-      src.forEach(function (lv) {
-        lv = Math.round(Number(lv));
-        if (lv >= 1 && lv <= max && out.indexOf(lv) === -1) out.push(lv);
-      });
-      return out;
-    }
-    // 老的导出可能没有显式数组：退化为 [from, to) 区间（仅兜底）
-    if (typeof t.from_level === "number") {
-      var to = (typeof t.to_level === "number") ? Math.min(t.to_level - 1, max) : max;
-      var arr = [];
-      for (var u = Math.max(1, Math.round(t.from_level)); u <= to; u++) arr.push(u);
-      return arr;
-    }
-    return [];
+    var src = Array.isArray(t.levels) && t.levels.length ? t.levels : t.cover && t.cover.picks;
+    var out = [];
+    if (Array.isArray(src)) src.forEach(function (lv) {
+      lv = Number(lv);
+      if (Number.isInteger(lv) && lv >= 1 && lv <= max && out.indexOf(lv) === -1) out.push(lv);
+    });
+    return out.sort(function (a, b) { return a - b; });
   }
 
-  // 神器字段兼容：字符串（旧）或 {name/名称, tier/阶数, en}（新，神器可配阶数）
+  function levelText(levels) {
+    if (!levels.length) return "未指定关卡";
+    if (levels.length === 1) return "第 " + levels[0] + " 关";
+    var last = levels[levels.length - 1];
+    return last - levels[0] + 1 === levels.length
+      ? levels[0] + "~" + last + " 关" : levels.length + " 个离散关卡";
+  }
+
   function artInfo(a, enFallback) {
-    if (!a) return null;
-    if (typeof a === "string") return { name: a, en: enFallback || null, tier: null };
-    if (typeof a === "object") {
-      var nm = a.name || a["名称"] || a["神器"];
-      if (!nm) return null;
-      var tier = Number(a.tier != null ? a.tier : a["阶数"]);
-      return {
-        name: String(nm),
-        en: a.en || a.artifact_en || enFallback || null,
-        tier: (tier >= 1 && tier <= 5) ? tier : null
-      };
-    }
-    return null;
+    if (typeof a === "string" && a) return { name: a, en: enFallback, tier: null };
+    if (!a || typeof a !== "object") return null;
+    var name = a.name || a["名称"] || a["神器"];
+    return name ? { name: String(name), en: a.en || a.artifact_en || enFallback, tier: tierOf(a) } : null;
   }
 
   // 挂件字段兼容：字符串（旧）或 {name/名称/挂件, tier/阶数}（对象），
   // 阶数也可能放在平级键 pendantTier / 挂件阶数（编辑器 2026-10-27 起）
   function pendInfo(p, tierFallback) {
     if (!p) return null;
-    var fb = Number(tierFallback);
-    fb = (fb >= 1 && fb <= 5) ? fb : null;
+    var fb = tierOf({ tier: tierFallback });
     if (typeof p === "string") return { name: p, tier: fb };
     if (typeof p === "object") {
       var nm = p.name || p["名称"] || p["挂件"];
       if (!nm) return null;
-      var tier = Number(p.tier != null ? p.tier : p["阶数"]);
-      return { name: String(nm), tier: (tier >= 1 && tier <= 5) ? tier : fb };
+      return { name: String(nm), tier: tierOf(p) || fb };
     }
     return null;
   }
@@ -293,15 +361,15 @@
   // 备注字段全部是「有值才算」，所以这里都返回 null / 0 表示「没标」。
   function tierOf(meta) {
     var t = Number(meta && (meta.tier != null ? meta.tier : meta["阶数"]));
-    return (t >= 1 && t <= 5) ? t : null;
+    return (Number.isInteger(t) && t >= 1 && t <= 5) ? t : null;
   }
   function geneOf(meta) {
     var g = Number(meta && meta.gene);
-    return (g >= 1 && g <= GENE_MAX) ? g : null;
+    return (Number.isInteger(g) && g >= 1 && g <= GENE_MAX) ? g : null;
   }
   function costumeOf(meta) {
     // 旧版把装扮名（字符串）写进过 costume，一律当作「需要装扮」
-    return !!(meta && (meta.costume || meta["装扮"]));
+    return !!(meta && (meta.costume != null ? meta.costume : meta["装扮"]));
   }
   function statsOf(meta) {
     var raw = (meta && meta.stats && typeof meta.stats === "object") ? meta.stats : null;
@@ -312,7 +380,7 @@
       if (raw[d.key] === null || raw[d.key] === undefined || raw[d.key] === "") return;
       var n = Number(raw[d.key]);
       if (!isFinite(n) || n < 0) return;
-      out[d.key] = Math.floor(n);
+      out[d.key] = n;
       any = true;
     });
     return any ? out : null;
@@ -321,7 +389,7 @@
   // 全表植物并集（口径与首页一致）：lineup ∪ boss_lineup ∪ 画板格子（不含局外选卡候选池）
   function unionPlants(tables) {
     var plants = [], seen = {};
-    function addP(p) { if (p && !seen[p]) { seen[p] = 1; plants.push(String(p)); } }
+    function addP(p) { if (typeof p === "string" && p && !seen[p]) { seen[p] = 1; plants.push(p); } }
     tables.forEach(function (t) {
       ["lineup", "boss_lineup"].forEach(function (k) {
         var lu = t[k];
@@ -333,7 +401,7 @@
         b.forEach(function (row) {
           if (!Array.isArray(row)) return;
           row.forEach(function (cell) {
-            var v = cell && cell.value;
+            var v = Array.isArray(cell) ? cell : cell && cell.value;
             if (!Array.isArray(v)) return;
             v.forEach(function (e) {
               if (e && e.type === "plant") addP(e.label || (e.plant && e.plant.name));
@@ -345,23 +413,28 @@
     return plants;
   }
 
-  // 全表神器并集（去重按名称，保留阶数信息；认 artifactTier 平级键）
+  function tableArtifact(t, boss) {
+    var info = boss ? artInfo(t.bossArtifact, t.boss_artifact_en) : artInfo(t.artifact, t.artifact_en);
+    if (!info || info.tier != null) return info;
+    var flat = boss ? t.boss_artifact_tier : t.artifactTier;
+    if (flat == null) flat = t[boss ? "boss神器阶数" : "神器阶数"];
+    function readTier(val) {
+      return tierOf(typeof val === "object" ? val : { tier: val });
+    }
+    info.tier = readTier(flat) || readTier(t.artifact_notes && t.artifact_notes[info.name]) ||
+      readTier(ART_NOTES[info.name]);
+    return info;
+  }
+
+  // 全表神器并集，按名称去重，保留各表标注的最高阶数
   function unionArtifacts(tables) {
     var out = [], seen = {};
-    function tierOf(t, info, flatKey, cnKey) {
-      if (info && info.tier == null) {
-        var n = Number(t[flatKey] != null ? t[flatKey] : t[cnKey]);
-        if (n >= 1 && n <= 5) info.tier = n;
-      }
-      if (info && info.tier == null && ART_NOTES[info.name]) info.tier = ART_NOTES[info.name].tier;
-      return info;
-    }
     tables.forEach(function (t) {
-      [tierOf(t, artInfo(t.artifact, t.artifact_en), "artifactTier", "神器阶数"),
-       tierOf(t, artInfo(t.bossArtifact, t.boss_artifact_en), "boss_artifact_tier", "boss神器阶数")]
-        .forEach(function (ai) {
-          if (ai && !seen[ai.name]) { seen[ai.name] = 1; out.push(ai); }
-        });
+      [tableArtifact(t, false), tableArtifact(t, true)].forEach(function (ai) {
+        if (!ai) return;
+        if (!seen[ai.name]) { seen[ai.name] = ai; out.push(ai); }
+        else if (ai.tier > seen[ai.name].tier) seen[ai.name].tier = ai.tier;
+      });
     });
     return out;
   }
@@ -379,36 +452,62 @@
   }
 
   // —— 总览：全部所需配置（各表并集，图标明细） ——
-  function buildOverview(job, tables, unionMeta) {
-    var plants = unionPlants(tables);
+  function detailItem(label, content) {
+    var item = el("div", "detail-item");
+    item.appendChild(el("div", "sec-title", label));
+    item.appendChild(content);
+    return item;
+  }
+
+  function buildOverview(tables, unionMeta) {
+    var plants = Object.keys(unionMeta);
     var arts = unionArtifacts(tables);
     var sups = unionSupplies(tables);
 
     var detail = document.getElementById("j-ov-detail");
     if (plants.length) {
-      detail.appendChild(el("div", "sec-title", "全部植物（" + plants.length + "）"));
+      detail.appendChild(el("div", "sec-title", "植物 · " + plants.length + " 株"));
       detail.appendChild(plantGrid(plants, unionMeta));
     }
+    var extras = el("div", "table-details");
     if (arts.length) {
-      detail.appendChild(el("div", "sec-title", "全部神器（" + arts.length + "）"));
       var artWrap = el("div", "ov-arts");
       arts.forEach(function (ai) { artWrap.appendChild(artifactRow(ai)); });
-      detail.appendChild(artWrap);
+      extras.appendChild(detailItem("神器 · " + arts.length + " 件", artWrap));
     }
     if (sups.length) {
-      detail.appendChild(el("div", "sec-title", "全部补给（" + sups.length + "）"));
-      detail.appendChild(supplyRow(sups));
+      extras.appendChild(detailItem("补给 · " + sups.length + " 种", supplyRow(sups, true)));
     }
+    if (extras.childNodes.length) detail.appendChild(extras);
+    if (!detail.childNodes.length) detail.appendChild(el("p", "inherit-note", "本版本没有标注所需配置。"));
   }
 
-  // —— 关卡覆盖画板（只读）：图层栈 + 149 宫格 ——
-  //   onActive(ti)：点表名时回调（ti=-1 表示取消选择），用于下面阵容区只显示该表
-  function buildCoverageBoard(tables, maxLevel, onActive) {
+  // 预览当前关实际使用的阵容。Boss 关没有单独的选卡时沿用普通阵容。
+  function previewLineup(box, table, isBoss) {
+    var lineup = table.lineup || {};
+    var boss = table.boss_lineup || {};
+    if (isBoss && (boss.deck || (Array.isArray(boss.plants) && boss.plants.length))) lineup = boss;
+    var plants = Array.isArray(lineup.plants) ? lineup.plants.filter(Boolean) : [];
+    if (!plants.length || (isBoss && lineup === boss && boss.deck)) {
+      box.textContent = lineup.deck ? "游戏内编队 " + lineup.deck : "未指定选卡";
+      return;
+    }
+    if (samePlants(plants, Array.from(box.children, function (fig) { return fig.title; }))) return;
+    box.replaceChildren();
+    plants.forEach(function (name) {
+      var figure = el("span", "plant-fig");
+      figure.title = name;
+      paintPlantFig(figure, name);
+      box.appendChild(figure);
+    });
+  }
+
+  function buildCoverageBoard(levelLists, maxLevel, tableCards) {
     var max = maxLevel || 149;
     var owners = [];               // owners[lv] = [表idx, ...]（先出现的在前）
     for (var i = 0; i <= max; i++) owners.push([]);
-    tables.forEach(function (t, ti) {
-      tableLevels(t, max).forEach(function (lv) {
+    levelLists.forEach(function (levels, ti) {
+      levels.forEach(function (lv) {
         if (owners[lv].indexOf(ti) === -1) owners[lv].push(ti);
       });
     });
@@ -417,17 +516,18 @@
     var cells = [];
     var uncovered = 0;
     for (var lv = 1; lv <= max; lv++) {
-      var c = el("div", "lz-cell", String(lv));
+      var c = el("button", "lz-cell", String(lv));
+      c.type = "button";
+      c.tabIndex = -1;
+      c.dataset.level = lv;
       var isBoss = lv % 5 === 0;
       var own = owners[lv];
       var tip = "第 " + lv + " 关";
       if (isBoss) { c.classList.add("lz-boss"); tip += "（boss 关）"; }
       if (own.length) {
         var owner = own[0];  // 图层规则：先出现的表优先
-        c.style.background = COV_SHADES[owner % COV_SHADES.length];
-        c.style.color = "#fff";
-        var badge = el("span", "lz-badge", String(owner + 1));
-        badge.style.background = "rgba(0,0,0,.35)";
+        layerTone(c, owner);
+        var badge = el("span", "lz-badge", "表" + (owner + 1));
         c.appendChild(badge);
         if (own.length > 1) {
           tip += "｜表" + own.map(function (t) { return t + 1; }).join("、") +
@@ -441,200 +541,192 @@
         uncovered++;
       }
       c.title = tip;
+      c.setAttribute("aria-pressed", "false");
+      c.setAttribute("aria-label", tip);
       board.appendChild(c);
       cells.push({ el: c, owners: own });
     }
+    document.getElementById("j-cov-count").textContent = "已覆盖 " + (max - uncovered) + " / " + max + " 关";
+    document.getElementById("hero-coverage").textContent = (max - uncovered) + " / " + max + " 关";
+    document.getElementById("hero-meter").style.width = ((max - uncovered) / max * 100) + "%";
+    if (max > 999) board.classList.add("long-levels");
     if (uncovered) {
       var warn = document.getElementById("j-cov-warn");
       warn.hidden = false;
-      warn.textContent = "⚠ 未覆盖 " + uncovered + " 关（红色格子）";
+      warn.textContent = "还有 " + uncovered + " 个关卡未覆盖，已用红色标出。";
     }
 
-    // 图层栈：点表名高亮该表格子
     var list = document.getElementById("j-layer-list");
     var active = -1;
-    tables.forEach(function (t, ti) {
+    var selected = 0;
+    var peek = document.getElementById("level-peek");
+    var number = document.getElementById("level-number");
+    var kind = document.getElementById("level-kind");
+    var lineup = document.getElementById("level-lineup");
+    var prev = document.getElementById("level-prev");
+    var next = document.getElementById("level-next");
+    var open = document.getElementById("level-open");
+    var status = document.getElementById("level-status");
+
+    function filterTables(index) {
+      active = index;
+      Array.from(list.children).forEach(function (item, i) {
+        item.classList.toggle("on", i === active);
+        item.setAttribute("aria-pressed", String(i === active));
+      });
+      cells.forEach(function (cell) {
+        cell.el.classList.toggle("lz-dim", active !== -1 && !cell.owners.includes(active));
+      });
+      tableCards.forEach(function (card, i) {
+        card.hidden = active !== -1 && i !== active;
+        card.classList.toggle("strategy-active", i === active);
+      });
+    }
+
+    function step(delta) {
+      if (active === -1) return selected + delta;
+      var levels = levelLists[active];
+      return levels[levels.indexOf(selected) + delta];
+    }
+
+    function selectLevel(level) {
+      if (!Number.isInteger(level) || level < 1 || level > max) return;
+      var own = owners[level];
+      if (active !== -1 && !own.includes(active)) filterTables(-1);
+      if (selected) {
+        cells[selected - 1].el.tabIndex = -1;
+        cells[selected - 1].el.setAttribute("aria-pressed", "false");
+      }
+      selected = level;
+      var cell = cells[level - 1].el;
+      cell.tabIndex = 0;
+      cell.setAttribute("aria-pressed", "true");
+      var boss = level % 5 === 0;
+      peek.hidden = false;
+      number.textContent = "第 " + level + " 关";
+      kind.textContent = boss ? "BOSS" : "普通";
+      kind.classList.toggle("is-boss", boss);
+      prev.disabled = !(step(-1) >= 1);
+      next.disabled = !(step(1) <= max);
+      open.disabled = !own.length;
+      open.firstElementChild.textContent = own.length ? "查看表 " + (own[0] + 1) : "未覆盖";
+      if (own.length) previewLineup(lineup, JOB_CFG[own[0]].table, boss);
+      else lineup.textContent = "该关卡没有配置策略";
+      var names = Array.from(lineup.children, function (fig) { return fig.title; });
+      status.textContent = cell.title + "，" + (names.join("、") || lineup.textContent);
+      if (cell.offsetTop < board.scrollTop || cell.offsetTop + cell.offsetHeight > board.scrollTop + board.clientHeight) {
+        board.scrollTop = cell.offsetTop - (board.clientHeight - cell.offsetHeight) / 2;
+      }
+    }
+    prev.addEventListener("click", function () { selectLevel(step(-1)); });
+    next.addEventListener("click", function () { selectLevel(step(1)); });
+    board.addEventListener("click", function (ev) {
+      var cell = ev.target.closest(".lz-cell");
+      if (cell) selectLevel(Number(cell.dataset.level));
+    });
+    board.addEventListener("keydown", function (ev) {
+      if (!ev.key.startsWith("Arrow") || ev.altKey || ev.ctrlKey || ev.metaKey) return;
+      ev.preventDefault();
+      var columns = getComputedStyle(board).gridTemplateColumns.split(" ").length;
+      var shifts = {ArrowLeft: -1, ArrowRight: 1, ArrowUp: -columns, ArrowDown: columns};
+      selectLevel(selected + shifts[ev.key]);
+      cells[selected - 1].el.focus();
+    });
+    open.addEventListener("click", function () {
+      var owner = owners[selected][0];
+      if (owner == null) return;
+      if (active !== -1 && active !== owner) filterTables(-1);
+      var card = tableCards[owner];
+      card.tabIndex = -1;
+      card.focus({preventScroll:true});
+      card.scrollIntoView({block:"start"});
+    });
+    tableCards.forEach(function (card) {
+      card.querySelector(".strategy-back").addEventListener("click", function (ev) {
+        if (ev.ctrlKey || ev.metaKey || ev.shiftKey || ev.altKey || peek.hidden) return;
+        ev.preventDefault();
+        cells[selected - 1].el.focus({preventScroll:true});
+        cells[selected - 1].el.scrollIntoView({block:"center"});
+      });
+    });
+    selectLevel(1);
+    levelLists.forEach(function (levels, ti) {
       var item = el("button", "layer-item");
       item.type = "button";
+      item.setAttribute("aria-pressed", "false");
+      item.setAttribute("aria-controls", "j-cov-board j-tables");
       var dot = el("span", "layer-dot");
-      dot.style.background = COV_SHADES[ti % COV_SHADES.length];
+      layerTone(dot, ti);
       item.appendChild(dot);
-      var lv = t.from_level != null
-        ? (t.from_level + "~" + (typeof t.to_level === "number" ? t.to_level - 1 : "MAX"))
-        : "";
-      item.appendChild(el("span", null, "表" + (ti + 1) + (lv ? " · " + lv : "")));
+      item.appendChild(el("span", null, "表" + (ti + 1) + " · " + levelText(levels)));
+      if (levels.length) item.title = "覆盖关卡：" + levels.join("、");
       item.addEventListener("click", function () {
-        active = (active === ti) ? -1 : ti;
-        list.querySelectorAll(".layer-item").forEach(function (x, xi) {
-          x.classList.toggle("on", xi === active);
-        });
-        cells.forEach(function (c) {
-          c.el.classList.toggle("lz-dim",
-            active !== -1 && c.owners.indexOf(active) === -1);
-        });
-        if (typeof onActive === "function") onActive(active);
+        filterTables(active === ti ? -1 : ti);
+        if (active !== -1 && !levels.length) peek.hidden = true;
+        else selectLevel(active === -1 || levels.includes(selected) ? selected : levels[0]);
       });
       list.appendChild(item);
     });
   }
 
-  // 单个植物格子：稀有度底图 + 图标 + 名字 + 角标（基因/装扮/挂件/挂件阶数/植物阶数）
-  //   ★ 2026-12-08：四角分工见 style.css 注释；带 meta 时整张卡可点开「详细配置」。
   function paintPlantFig(fig, name) {
-    var rare = PLANT_RARE[name];
-    if (rare != null) {
-      fig.style.backgroundImage = "url(img/card_bg/rare_" + rare + ".webp)";
+    var icon = window.JobMedia && window.JobMedia.plant(name);
+    fig.setAttribute("aria-hidden", "true");
+    function fallback() {
+      fig.style.backgroundImage = "";
+      fig.textContent = name.slice(0, 1);
     }
-    var en = PLANT_EN[name];
-    if (en) {
-      var img = document.createElement("img");
-      img.src = "img/plants/" + en + ".webp";
-      img.alt = name;
-      img.loading = "lazy";
-      img.onerror = function () {
-        this.remove();
-        fig.appendChild(el("div", "plant-fallback-lg", name.slice(0, 4)));
-      };
-      fig.appendChild(img);
-    } else {
-      fig.appendChild(el("div", "plant-fallback-lg", name.slice(0, 4)));
-    }
+    if (!icon) { fallback(); return; }
+    var frame = window.JobMedia.frame(name);
+    if (frame) fig.style.backgroundImage = "url(" + frame + ")";
+    icon.addEventListener("error", fallback);
+    fig.appendChild(icon);
   }
 
-  function plantCell(name, meta) {
+  function plantCell(name, meta, tableIndex) {
     var cell = el("div", "plant-cell");
     var fig = el("div", "plant-fig");
     paintPlantFig(fig, name);
     cell.appendChild(fig);
-    cell.appendChild(el("div", "plant-name", name));
-
+    var text = el("div", "plant-label");
+    text.appendChild(el("div", "plant-name", name));
     if (meta) {
-      var tier = meta.tier != null ? meta.tier : (meta["阶数"] != null ? meta["阶数"] : null);
-      tier = Number(tier);
-      if (tier >= 1 && tier <= 5) {
-        var rb = document.createElement("img");
-        rb.className = "rank-badge";
-        rb.src = RANK_IMG(tier);
-        rb.alt = tier + " 阶";
-        rb.title = tier + " 阶";
-        cell.appendChild(rb);
+      var details = el("div", "plant-reqs");
+      var tier = tierOf(meta), gene = geneOf(meta);
+      var pd = pendInfo(meta.pendant, meta.pendantTier != null ? meta.pendantTier : meta["挂件阶数"]);
+      if (tier) details.appendChild(withImage("span", "plant-tier", tier + " 阶", rankImage(tier)));
+      if (gene) details.appendChild(withImage("span", null, "基因 " + gene, GENE_IMG));
+      if (costumeOf(meta)) details.appendChild(withImage("span", null, "需装扮", COSTUME_IMG));
+      if (pd) {
+        var note = withImage("span", null, "挂件" + (pd.tier ? " " + pd.tier + " 阶" : ""), pendantImage(pd), pd.tier);
+        note.title = pd.name;
+        details.appendChild(note);
       }
-      // 挂件徽标：左下金圈（plant_notes.pendant，支持字符串或 {name,tier}）
-      var pd2 = pendInfo(meta.pendant,
-        meta.pendantTier != null ? meta.pendantTier : meta["挂件阶数"]);
-      if (pd2) {
-        var pTip = "挂件：" + pd2.name + (pd2.tier ? " · " + pd2.tier + " 阶" : "");
-        if (PENDANT_IMG[pd2.name]) {
-          var pb = document.createElement("img");
-          pb.className = "pendant-badge low";   // ★ 左下：左上给基因、右上给装扮，四角各管一摊
-          pb.src = "img/items/" + PENDANT_IMG[pd2.name];
-          pb.alt = pd2.name;
-          pb.title = pTip;
-          cell.appendChild(pb);
-        } else {
-          var pt = el("span", "pendant-badge", "挂");
-          pt.title = pTip;
-          pt.style.cssText = "font-size:10px;line-height:15px;text-align:center;color:#4a2f12;display:block";
-          cell.appendChild(pt);
-        }
-        if (pd2.tier) {
-          // 有挂件图标：阶数角标挂在挂件正下方（.ptier-badge）；
-          // 没图标时退回原来的紫色小牌子（.pendant-tier）
-          var ptp = el("span", PENDANT_IMG[pd2.name] ? "ptier-badge" : "pendant-tier");
-          ptp.title = pTip;
-          if (PENDANT_IMG[pd2.name]) {
-            var pim = document.createElement("img");
-            pim.src = RANK_IMG(pd2.tier);
-            pim.alt = pd2.tier + " 阶";
-            pim.loading = "lazy";
-            ptp.appendChild(pim);
-          } else {
-            ptp.textContent = pd2.tier + "阶";
-          }
-          cell.appendChild(ptp);
-        }
-      }
-      // ★ 基因（2026-12-08）：左上角基因币 + 等级数字，1..10
-      var gene = geneOf(meta);
-      if (gene) {
-        var gb = el("div", "gene-badge");
-        gb.title = "基因 " + gene + " 级";
-        var gi = document.createElement("img");
-        gi.src = GENE_IMG;
-        gi.alt = "基因";
-        gi.onerror = function () { this.style.visibility = "hidden"; };
-        gb.appendChild(gi);
-        gb.appendChild(el("span", "gv", String(gene)));
-        cell.appendChild(gb);
-      }
-      // ★ 需装扮（2026-12-08 改用装扮图标；图标加载不出来才退回旧的文字牌子）
-      if (costumeOf(meta)) {
-        var cb = document.createElement("img");
-        cb.className = "costume-ico";
-        cb.src = COSTUME_IMG;
-        cb.alt = "需装扮";
-        cb.title = "这株植物需要装扮";
-        cb.onerror = function () {
-          this.remove();
-          var tx = el("span", "costume-badge", "需装扮");
-          tx.title = "这株植物需要装扮";
-          cell.appendChild(tx);
-        };
-        cell.appendChild(cb);
-      }
+      if (details.childNodes.length) text.appendChild(details);
     }
-    // ★ 2026-12-08：点整张卡 → 弹出这株的「详细配置」
-    //   （阶数 / 基因 / 挂件 / 装扮 / 详细属性，外加「各表分别怎么配」）
-    //   （只在详情页 render() 里挂了 JOB_CFG 才可点；纯函数预览时是普通卡片）
+    cell.appendChild(text);
     if (JOB_CFG) {
       cell.classList.add("is-clickable");
       cell.tabIndex = 0;
       cell.setAttribute("role", "button");
       cell.title = "点开看「" + name + "」的详细配置";
-      cell.addEventListener("click", function () { openPlantConfig(name); });
+      cell.setAttribute("aria-haspopup", "dialog");
+      cell.addEventListener("click", function () { openPlantConfig(name, meta, tableIndex, cell); });
       cell.addEventListener("keydown", function (ev) {
-        if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); openPlantConfig(name); }
+        if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); cell.click(); }
       });
     }
-    cell.addEventListener("keydown", function (ev) {
-      if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); openPlantConfig(name); }
-    });
     return cell;
   }
 
-  function plantGrid(plants, plantMeta) {
+  function plantGrid(plants, plantMeta, tableIndex) {
     var grid = el("div", "plant-grid");
     plants.forEach(function (p) {
-      grid.appendChild(plantCell(String(p), plantMeta ? plantMeta[p] : null));
+      var cell = plantCell(String(p), plantMeta ? plantMeta[p] : null, tableIndex);
+      cell.style.setProperty("--slot", Math.min(grid.childElementCount, 12));
+      grid.appendChild(cell);
     });
     return grid;
-  }
-
-  // ============================================================
-  // 单株「详细配置」弹窗（2026-12-08 新增）
-  // ------------------------------------------------------------
-  //   源起：编辑器那边已经能按株记 阶数 / 挂件 / 挂件阶数 / 装扮 /
-  //   详细属性(stats) / 基因(gene)，分享站这边原来只把其中几项缩成角标，
-  //   现在补两件事：
-  //     ① 卡片上把 基因 角标画出来（左上），装扮换成装扮图标
-  //     ② 点整张卡 → 二级弹窗，一次看全这株的配置 + 每张表分别是多少
-  //
-  //   口径（与编辑器 jobGetPlantNotes 一致）：
-  //     · 字段「有值才算」，所以弹窗里没标的项一律写「默认 / 不限」
-  //     · stats 的 `0` 是合法值（阳光消耗 0 = 免费植物），不能用 0 判空
-  //     · 表级备注(表.plant_notes) 覆盖作业集级(job.plant_notes)，和卡片角标同一套合并
-  //
-  //   ★ 纯只读：分享站不改数据，所以没有输入控件，只有「看清」这一个目的。
-  //   ★ 结构在页面里写死（#pcfg-mask），这里只填内容；没这段 HTML 就整段跳过。
-  // ============================================================
-  function plantEnOf(name) {
-    if (PLANT_EN[name]) return PLANT_EN[name];
-    var hit = null;
-    (typeof PLANT_LIST !== "undefined" && PLANT_LIST ? PLANT_LIST : []).some(function (p) {
-      if (p && p.name === name) { hit = p; return true; }
-      return false;
-    });
-    return hit && hit.en ? hit.en : null;
   }
 
   // 这一株在每张表里的备注（表级优先；表里没写 = 继承作业集级）
@@ -642,12 +734,11 @@
   function plantNotesByTable(name) {
     var out = [];
     if (!JOB_CFG) return out;
-    var g = JOB_CFG.globalMeta || {};
-    JOB_CFG.tables.forEach(function (t, i) {
-      var tn = (t && t.plant_notes && typeof t.plant_notes === "object") ? t.plant_notes[name] : null;
-      var tm = (t && t.plant_meta && typeof t.plant_meta === "object") ? t.plant_meta[name] : null;
-      var own = tn || tm || null;
-      var eff = Object.assign({}, g[name] || {}, own || {});   // 合并顺序与卡片一致
+    JOB_CFG.forEach(function (cfg, i) {
+      if (cfg.plants.indexOf(name) === -1) return;
+      var eff = cfg.meta[name] || {};
+      var t = cfg.table;
+      var own = (t.plant_notes && t.plant_notes[name]) || (t.plant_meta && t.plant_meta[name]);
       out.push({
         no: i + 1,
         own: !!own,
@@ -665,6 +756,8 @@
     var m = document.getElementById("pcfg-mask");
     if (m) m.classList.remove("on");
     document.body.style.overflow = "";
+    if (cfgTrigger) cfgTrigger.focus({ preventScroll: true });
+    cfgTrigger = null;
   }
 
   // 小工具：弹窗里的一行「标签 | 值」
@@ -676,12 +769,13 @@
     return { row: r, val: v };
   }
 
-  function openPlantConfig(name) {
+  function openPlantConfig(name, meta, tableIndex, trigger) {
     var mask = document.getElementById("pcfg-mask");
     var body = document.getElementById("pcfg-body");
     if (!mask || !body || !name) return;
 
-    var meta = (JOB_CFG && JOB_CFG.globalMeta && JOB_CFG.globalMeta[name]) || {};
+    cfgTrigger = trigger;
+    meta = meta || {};
     var tier = tierOf(meta), gene = geneOf(meta), costume = costumeOf(meta);
     var pd = pendInfo(meta.pendant, meta.pendantTier != null ? meta.pendantTier : meta["挂件阶数"]);
     var stats = statsOf(meta);
@@ -693,8 +787,6 @@
     // ① 头部：图标 + 名字 + 卡片色 + 已覆盖的表
     var head = el("div", "pcfg-head");
     var pf = el("div", "pf");
-    var bg = (rare != null) ? "url(img/card_bg/rare_" + rare + ".webp)" : "";
-    if (bg) pf.style.backgroundImage = bg;
     paintPlantFig(pf, name);
     head.appendChild(pf);
     var hb = el("div");
@@ -704,75 +796,24 @@
       var RARE_CN = ["白卡", "绿卡", "蓝卡", "紫卡", "橙卡"];
       subs.push(RARE_CN[rare] || "");
     }
-    var usedIn = byTable.filter(function (r) {
-      return JOB_CFG && JOB_CFG.tables[r.no - 1] && tableHasPlant(JOB_CFG.tables[r.no - 1], name);
-    }).map(function (r) { return "表" + r.no; });
+    var usedIn = byTable.map(function (r) { return "表" + r.no; });
     if (usedIn.length) subs.push("用在 " + usedIn.join("、"));
     else subs.push("本作业集的阵容表没用这株");
     hb.appendChild(el("div", "pcfg-sub", subs.filter(Boolean).join(" · ")));
     head.appendChild(hb);
     body.appendChild(head);
 
-    // ② 阶数
-    var r1 = pcfgRow("阶数");
-    if (tier) {
-      var c1 = el("span", "pcfg-chip tier");
-      var i1 = document.createElement("img");
-      i1.src = RANK_IMG(tier); i1.alt = tier + " 阶"; i1.loading = "lazy";
-      c1.appendChild(i1);
-      c1.appendChild(document.createTextNode(tier + " 阶启用"));
-      r1.val.appendChild(c1);
-    } else {
-      r1.val.appendChild(el("span", "v-none", "不限制（任意阶都能用）"));
+    // ② 至 ⑤ 显示标注的装备和等级。
+    function addConfig(label, value, fallback, src, rank) {
+      var row = pcfgRow(label);
+      row.val.appendChild(withImage("span", value ? "pcfg-chip" : "v-none", value || fallback, value && src, rank));
+      body.appendChild(row.row);
     }
-    body.appendChild(r1.row);
-
-    // ③ 基因
-    var r2 = pcfgRow("基因");
-    if (gene) {
-      var c2 = el("span", "pcfg-chip gene");
-      var i2 = document.createElement("img");
-      i2.src = GENE_IMG; i2.alt = "基因"; i2.onerror = function () { this.style.visibility = "hidden"; };
-      c2.appendChild(i2);
-      c2.appendChild(document.createTextNode(gene + " 级"));
-      r2.val.appendChild(c2);
-    } else {
-      r2.val.appendChild(el("span", "v-none", "未设基因"));
-    }
-    body.appendChild(r2.row);
-
-    // ④ 挂件（含挂件阶数）
-    var r3 = pcfgRow("挂件");
-    if (pd) {
-      var c3 = el("span", "pcfg-chip on");
-      if (PENDANT_IMG[pd.name]) {
-        var i3 = document.createElement("img");
-        i3.src = "img/items/" + PENDANT_IMG[pd.name];
-        i3.alt = pd.name; i3.loading = "lazy";
-        c3.appendChild(i3);
-      }
-      c3.appendChild(document.createTextNode(pd.name));
-      r3.val.appendChild(c3);
-      if (pd.tier) r3.val.appendChild(el("span", "pcfg-chip tier", pd.tier + " 阶"));
-      else r3.val.appendChild(el("span", "v-none", "任意阶"));
-    } else {
-      r3.val.appendChild(el("span", "v-none", "不戴挂件"));
-    }
-    body.appendChild(r3.row);
-
-    // ⑤ 装扮
-    var r4 = pcfgRow("装扮");
-    if (costume) {
-      var c4 = el("span", "pcfg-chip tier");
-      var i4 = document.createElement("img");
-      i4.src = COSTUME_IMG; i4.alt = "装扮"; i4.onerror = function () { this.style.visibility = "hidden"; };
-      c4.appendChild(i4);
-      c4.appendChild(document.createTextNode("需要装扮"));
-      r4.val.appendChild(c4);
-    } else {
-      r4.val.appendChild(el("span", "v-none", "不需要装扮"));
-    }
-    body.appendChild(r4.row);
+    addConfig("阶数", tier && tier + " 阶启用", "不限阶数", rankImage(tier));
+    addConfig("基因", gene && gene + " 级", "未设基因", GENE_IMG);
+    addConfig("挂件", pd && pd.name + (pd.tier ? " · " + pd.tier + " 阶" : " · 任意阶"),
+      "不戴挂件", pendantImage(pd), pd && pd.tier);
+    addConfig("装扮", costume && "需要装扮", "不需要装扮", COSTUME_IMG);
 
     // ⑥ 详细属性（五行，没填的显示「游戏默认」——0 是合法值，不能被当成没填）
     var r5 = pcfgRow("详细属性");
@@ -795,15 +836,16 @@
         r.pendant ? (r.pendant.name + "|" + (r.pendant.tier || "")) : "",
         r.costume ? "1" : "",
         r.stats ? JSON.stringify(r.stats) : ""].join("~");
-      r._key = key;
       variants[key] = 1;
     });
     if (byTable.length > 1) {
       var r6 = pcfgRow("各表");
       var wrap = el("div", "pcfg-tables");
       if (Object.keys(variants).length <= 1) {
-        wrap.appendChild(el("div", "pcfg-tbl", "所有表都是同一套配置"));
+        wrap.appendChild(el("div", "pcfg-tbl", "使用这株植物的表配置相同"));
       } else {
+        var scope = tableIndex == null ? "上方为各表需求汇总，具体配置见下方" : "上方显示表" + (tableIndex + 1) + " 的配置";
+        wrap.appendChild(el("div", "pcfg-tbl", scope));
         byTable.forEach(function (r) {
           var line = el("div", "pcfg-tbl");
           line.appendChild(el("span", "tl", "表" + r.no));
@@ -812,7 +854,9 @@
           if (r.gene) bits.push("基因 " + r.gene);
           if (r.pendant) bits.push(r.pendant.name + (r.pendant.tier ? " " + r.pendant.tier + "阶" : ""));
           if (r.costume) bits.push("需装扮");
-          if (r.stats) bits.push(Object.keys(r.stats).length + " 项属性");
+          if (r.stats) STAT_DEFS.forEach(function (d) {
+            if (r.stats[d.key] != null) bits.push(d.label + " " + r.stats[d.key] + (d.unit || ""));
+          });
           line.appendChild(el("span", "tc", bits.length ? bits.join(" · ") : "无标注"));
           line.appendChild(el("span", "tn", r.own ? "本表自己标的" : "（没单独标，沿用作业集）"));
           wrap.appendChild(line);
@@ -823,9 +867,7 @@
     }
 
     body.appendChild(el("div", "pcfg-note",
-      "以上是作者在编辑器里标注的配置需求，只用于说明，删改作业集不会影响它；"
-      + "没标的项表示「什么都能跑」。详细属性 / 基因是编辑器 2026-12-08 起新增的标注，"
-      + "老作业集里没有这些字段，属正常。"));
+      "配置来自作者在编辑器中的标注。旧作业集可能缺少基因和详细属性，请以实际使用效果为准。"));
 
     // ⑧ 底部
     var foot = el("div", "pcfg-foot");
@@ -843,7 +885,14 @@
         if (ev.target === mask) closePlantConfig();   // 点遮罩关闭
       });
       document.addEventListener("keydown", function (ev) {
+        if (!mask.classList.contains("on")) return;
         if (ev.key === "Escape") closePlantConfig();
+        if (ev.key === "Tab") {
+          var last = mask.querySelector(".pcfg-foot button");
+          if (!mask.contains(ev.target)) { ev.preventDefault(); x.focus(); }
+          else if (ev.shiftKey && ev.target === x) { ev.preventDefault(); last.focus(); }
+          else if (!ev.shiftKey && ev.target === last) { ev.preventDefault(); x.focus(); }
+        }
       });
     }
     mask.classList.add("on");
@@ -852,49 +901,20 @@
     if (btn) btn.focus();
   }
 
-  // 这张表的阵容（含 boss 覆盖）里有没有这株植物
-  function tableHasPlant(t, name) {
-    if (!t || !name) return false;
-    var hit = false;
-    ["lineup", "boss_lineup"].forEach(function (k) {
-      var lu = t[k];
-      if (lu && Array.isArray(lu.plants) && lu.plants.indexOf(name) !== -1) hit = true;
-    });
-    return hit;
-  }
-
-  // 神器行：图标 + 名称（+ 阶数，若作业集带了 tier）
   function artifactRow(info) {
     var row = el("div", "artifact-row");
-    var artEn = info.en || ART_EN[info.name] || null;
-    if (artEn) {
-      var img = document.createElement("img");
-      img.src = "img/artifacts/" + artEn + ".webp";
-      img.alt = info.name;
-      img.loading = "lazy";
-      img.onerror = function () { this.remove(); };
-      row.appendChild(img);
-    }
-    var txt = el("div");
-    txt.appendChild(el("div", "art-name", info.name));
-    if (info.tier) txt.appendChild(el("div", "art-tier", info.tier + " 阶"));
-    row.appendChild(txt);
+    var en = info.en || ART_EN[info.name];
+    if (en) row.appendChild(contentImage("img/artifacts/" + encodeURIComponent(en) + ".webp", "item-art"));
+    row.appendChild(el("span", "art-name", info.name));
+    if (info.tier) row.appendChild(withImage("span", "art-tier", info.tier + " 阶", rankImage(info.tier)));
     return row;
   }
 
-  // 补给优先序图标行
-  function supplyRow(picks) {
-    var row = el("div", "supply-row");
-    row.appendChild(el("span", "supply-label", "优先序"));
+  function supplyRow(picks, overview) {
+    var row = el(overview ? "ul" : "ol", "job-supplies");
     picks.forEach(function (s) {
       if (!s || !s.id) return;
-      var img = document.createElement("img");
-      img.src = "img/supply/" + encodeURIComponent(String(s.id)) + ".png";
-      img.alt = String(s.name || s.id);
-      img.title = String(s.name || s.id);
-      img.loading = "lazy";
-      img.onerror = function () { this.remove(); };
-      row.appendChild(img);
+      row.appendChild(withImage("li", null, s.name || String(s.id), "img/supply/" + encodeURIComponent(String(s.id)) + ".png"));
     });
     return row;
   }
@@ -919,30 +939,26 @@
     return div.childNodes.length ? div : null;
   }
 
-  function levelText(t) {
-    var from = t.from_level;
-    var to = t.to_level;   // 编辑器导出规则：to_level = 最后一关 + 1
-    if (from == null && Array.isArray(t.levels) && t.levels.length) {
-      from = t.levels[0];
-      to = t.levels[t.levels.length - 1] + 1;
-    }
-    if (from == null) return "";
-    return to != null ? ("覆盖 " + from + "~" + (to - 1) + " 关") : ("覆盖 " + from + " 关 ~ MAX");
-  }
-
   function samePlants(a, b) {
     if (!Array.isArray(a) || !Array.isArray(b) || a.length !== b.length) return false;
     for (var i = 0; i < a.length; i++) if (String(a[i]) !== String(b[i])) return false;
     return true;
   }
 
-  function buildTable(t, idx, plantMeta) {
+  function buildTable(t, idx, plantMeta, levels) {
     var card = el("div", "table-card");
 
-    var title = "表 " + (idx + 1);
-    var lv = levelText(t);
-    if (lv) title += " · " + lv;
-    card.appendChild(el("h3", null, title));
+    var head = el("div", "strategy-head");
+    var title = el("h3");
+    var number = el("span", "strategy-id", "表 " + (idx + 1));
+    layerTone(number, idx);
+    title.appendChild(number);
+    title.appendChild(el("span", null, levelText(levels)));
+    head.appendChild(title);
+    var back = el("a", "strategy-back", "返回关卡 ↑");
+    back.href = "#j-cov-card";
+    head.appendChild(back);
+    card.appendChild(head);
     if (t.label) card.appendChild(el("div", "table-sub", String(t.label)));
 
     // —— 阵容 ——
@@ -950,7 +966,7 @@
     var lineup = (t.lineup && typeof t.lineup === "object") ? t.lineup : {};
     var plants = Array.isArray(lineup.plants) ? lineup.plants.filter(Boolean) : [];
     if (plants.length) {
-      card.appendChild(plantGrid(plants, plantMeta));
+      card.appendChild(plantGrid(plants, plantMeta, idx));
     } else if (lineup.deck) {
       card.appendChild(el("span", "deck-note", "编队换阵：使用游戏内编队 " + lineup.deck));
     } else {
@@ -958,25 +974,12 @@
     }
 
     // —— 神器（artifactTier/boss_artifact_tier 平级键、artifact_notes 表都认） ——
-    function applyArtTier(info, flatKey, cnKey) {
-      if (!info) return info;
-      if (info.tier == null) {
-        var n = Number(t[flatKey] != null ? t[flatKey] : t[cnKey]);
-        if (n >= 1 && n <= 5) info.tier = n;
-      }
-      if (info.tier == null && ART_NOTES[info.name]) info.tier = ART_NOTES[info.name].tier;
-      return info;
-    }
-    var aInfo = applyArtTier(artInfo(t.artifact, t.artifact_en), "artifactTier", "神器阶数");
-    if (aInfo) {
-      card.appendChild(el("div", "sec-title", "神器"));
-      card.appendChild(artifactRow(aInfo));
-      var bInfo = applyArtTier(artInfo(t.bossArtifact, t.boss_artifact_en),
-        "boss_artifact_tier", "boss神器阶数");
-      if (bInfo && (bInfo.name !== aInfo.name || bInfo.tier !== aInfo.tier)) {
-        card.appendChild(el("div", "sec-title", "神器（boss 关）"));
-        card.appendChild(artifactRow(bInfo));
-      }
+    var aInfo = tableArtifact(t, false);
+    var bInfo = tableArtifact(t, true);
+    var extras = el("div", "table-details");
+    if (aInfo) extras.appendChild(detailItem("神器", artifactRow(aInfo)));
+    if (bInfo && (!aInfo || bInfo.name !== aInfo.name || bInfo.tier !== aInfo.tier)) {
+      extras.appendChild(detailItem("神器（boss 关）", artifactRow(bInfo)));
     }
 
     // —— boss 关阵容（与普通关不同时才单独展示） ——
@@ -990,34 +993,34 @@
       if (bl.deck) {
         card.appendChild(el("div", "inherit-note", "boss 关切换到编队 " + bl.deck));
       } else {
-        card.appendChild(plantGrid(bossPlants, plantMeta));
+        card.appendChild(plantGrid(bossPlants, plantMeta, idx));
       }
     }
 
     // —— 链规模 ——
     var cs = chainSummary(t.non_boss, t.boss);
-    if (cs) {
-      card.appendChild(el("div", "sec-title", "动作链"));
-      card.appendChild(cs);
-    }
+    if (cs) extras.appendChild(detailItem("动作链", cs));
 
     // —— 补给优先序 ——
     if (Array.isArray(t.supplyPicks) && t.supplyPicks.length) {
-      card.appendChild(el("div", "sec-title", "补给"));
-      card.appendChild(supplyRow(t.supplyPicks));
+      extras.appendChild(detailItem("补给优先序", supplyRow(t.supplyPicks)));
     }
 
     // —— 收尾方式 ——
     var endBits = [];
-    if (t.endType === "loops") endBits.push("循环链重复 " + (t.endLoopCount || "?") + " 次后进收尾");
+    if (t.endType === "loops") endBits.push("循环链重复 " + (t.endLoopCount == null ? "?" : t.endLoopCount) + " 次后进收尾");
     else if (t.endType === "detect") endBits.push("识别收尾（识别最后一波触发）");
     else if (t.endType === "once") endBits.push("单次收尾");
     if (endBits.length) {
-      card.appendChild(el("div", "sec-title", "收尾"));
-      card.appendChild(el("div", "inherit-note", endBits.join(" · ")));
+      extras.appendChild(detailItem("收尾", el("div", "inherit-note", endBits.join(" · "))));
     }
+    if (extras.childNodes.length) card.appendChild(extras);
 
     return card;
+  }
+
+  function downloadName(name, label) {
+    return (name + "_" + (label || "版本")).replace(/[\\/:*?"<>|]/g, "") + ".json";
   }
 
   // 版本历史：每版一行（日期 / 作者 / 说明 / 查看 / 下载）
@@ -1043,12 +1046,14 @@
 
       var acts = el("div", "ver-actions");
       var view = el("a", "btn", "查看");
+      if (v.label === currentLabel) view.setAttribute("aria-current", "page");
+      view.setAttribute("aria-label", "查看版本 " + v.label);
       view.href = "job.html?id=" + encodeURIComponent(entry.id) + "&v=" + encodeURIComponent(v.label || "");
       acts.appendChild(view);
       var dl = el("a", "btn primary", "下载");
+      dl.setAttribute("aria-label", "下载版本 " + v.label);
       dl.href = encPath(v.file);
-      dl.setAttribute("download", ((entry.name || entry.id) + "_" + (v.label || "版本"))
-        .replace(/[\\/:*?"<>|]/g, "") + ".json");
+      dl.setAttribute("download", downloadName(v.name || entry.name || entry.id, v.label));
       acts.appendChild(dl);
       row.appendChild(acts);
       box.appendChild(row);
@@ -1063,23 +1068,22 @@
 
     // —— 头部 ——
     document.getElementById("j-name").textContent = job.name || entry.name || entry.id;
-    document.getElementById("j-code").textContent = job.code || version.code || "（无 code）";
+    document.querySelector(".job-hero .actions").appendChild(Favorites.button(entry.id, entry.name || entry.id, showToast));
+    currentRef.code = String(job.code || version.code || "").trim();
+    document.querySelector(".job-hero .code-row").hidden = !currentRef.code;
+    document.getElementById("j-code").textContent = currentRef.code || "";
 
     var dlBtn = document.getElementById("j-download");
     dlBtn.href = encPath(version.file);
-    var dlName = String(job.name || entry.name || entry.id).replace(/[\\/:*?"<>|]/g, "").trim();
-    dlBtn.setAttribute("download", (dlName || "作业集") + "_" + (version.label || "版本") + ".json");
+    dlBtn.setAttribute("download", downloadName(job.name || version.name || entry.name || entry.id, version.label));
 
     var worlds = jobWorlds(job);
-    var art = worldArt(worlds);
-    if (art) {
-      var wa = document.getElementById("j-world-art");
-      wa.src = "img/worlds/" + art + ".png";
-      wa.hidden = false;
-      wa.onerror = function () { this.hidden = true; };
-    }
+    var hasPrimary = !!(typeof job.world === "string" && job.world.trim()) ||
+      (Array.isArray(job.worlds) && job.worlds.some(function (w) { return w && String(w).trim(); }));
+    // 世界风景只用于装饰，原世界立绘仍跟随对应的名称。
+    var stageName = hasPrimary ? worlds[0] : "";
 
-    // 世界标签（主世界高亮，副世界淡化）+ 用户标签（紫色 #tag）+ 分组
+    // 世界标签、用户标签与阵型分组
     var tagBox = document.getElementById("j-worlds");
     tagBox.innerHTML = "";
     var groupLabel = String(entry.group_name || entry.group || "").trim();
@@ -1089,45 +1093,32 @@
       gTag.title = "只看「" + (groupLabel || entry.group) + "」这个阵型的作业集";
       tagBox.appendChild(gTag);
     }
-    var primaryWorld = (typeof job.world === "string" && job.world.trim())
-      ? job.world.trim() : (worlds.length ? worlds[0] : null);
-    var subs = Array.isArray(job.sub_worlds)
-      ? job.sub_worlds.map(function (x) { return String(x).trim(); }).filter(Boolean) : [];
-
-    // 世界标签去重：和分组同名的世界不再重复铺一遍（分组已经是那个身份的展示位）
-    var worldTags = [];
-    var seenWorld = {};
-    worlds.forEach(function (w) {
-      var s = String(w).trim();
-      if (!s || s === groupLabel || seenWorld[s]) return;
-      seenWorld[s] = 1;
-      worldTags.push(s);
-    });
-
     // 卡片只显示主世界，这里同理：默认只露主世界，副世界收进「+N 个世界」点了再展开
-    var SUB_SHOW = 0;
-    var subShown = 0;
     var hiddenSubTags = [];
-    worldTags.forEach(function (w) {
-      var isSub = subs.indexOf(w) !== -1 && w !== primaryWorld;
-      var wTag = el("span", isSub ? "tag tag-sub" : "tag", w);
+    worlds.forEach(function (w, i) {
+      if (w === groupLabel) return;
+      var isSub = !hasPrimary || i > 0;
+      var world = !isSub && WORLD_IMG.find(function (entry) { return w.indexOf(entry[0]) !== -1; });
+      var wTag = world ? withImage("span", "tag primary-world", w, "img/worlds/" + world[1] + ".png")
+        : el("span", isSub ? "tag tag-sub" : "tag", w);
       if (isSub) {
-        wTag.title = "副世界（这套方案也能用在这些世界）";
-        subShown++;
-        if (subShown > SUB_SHOW) {
-          wTag.hidden = true;
-          hiddenSubTags.push(wTag);
-        }
+        wTag.title = "副世界";
+        wTag.hidden = true;
+        hiddenSubTags.push(wTag);
       }
       tagBox.appendChild(wTag);
     });
     if (hiddenSubTags.length) {
-      var moreTag = el("span", "tag tag-more", "+" + hiddenSubTags.length + " 个世界");
+      var moreTag = el("button", "tag tag-more", "+" + hiddenSubTags.length + " 个世界");
+      moreTag.type = "button";
+      moreTag.setAttribute("aria-expanded", "false");
       moreTag.title = "展开全部副世界";
       moreTag.style.cursor = "pointer";
       var expanded = false;
       moreTag.addEventListener("click", function () {
         expanded = !expanded;
+        moreTag.setAttribute("aria-expanded", String(expanded));
+        moreTag.title = expanded ? "收起副世界" : "展开全部副世界";
         hiddenSubTags.forEach(function (t) { t.hidden = !expanded; });
         moreTag.textContent = expanded
           ? "收起副世界"
@@ -1145,20 +1136,27 @@
 
     var metaBits = [];
     var tables = Array.isArray(job.tables) ? job.tables : [];
-    metaBits.push("表 " + tables.length + " 张");
-    if (job.max_level != null) metaBits.push("最高 " + job.max_level + " 关");
+    var maxLevel = Number.isInteger(job.max_level) && job.max_level > 0 && job.max_level <= 10000
+      ? job.max_level : 149;
+    metaBits.push(tables.length + " 张策略表");
+    if (job.max_level != null) metaBits.push("最高 " + maxLevel + " 关");
     if (typeof job.everyN === "number") metaBits.push("循环间隔 " + job.everyN + " 秒");
     if (job.outer_pick && job.outer_pick.mode === "auto") metaBits.push("自动选卡");
     var vAuthors = Array.isArray(version.authors) && version.authors.length
       ? version.authors.map(function (a) { return String(a == null ? "" : a).trim(); }).filter(Boolean)
       : (version.author ? [String(version.author).trim()] : []);
-    metaBits.push("作者：" + (vAuthors.length ? vAuthors.join("、") : "未知"));
-    metaBits.push("版本 " + (version.label || "未标日期") + (isLatest ? "（最新）" : ""));
-    metaBits.push("更新于 " + formatTime(entry.updated));
-    if (entry.version_count > 1) metaBits.push("共 " + entry.version_count + " 个版本");
-    document.getElementById("j-meta").textContent = metaBits.join(" · ");
+    var credits = ["作者 " + (vAuthors.length ? vAuthors.join("、") : "未知")];
+    credits.push("版本 " + (version.label || "未标日期") + (isLatest ? "（最新）" : ""));
+    if (isLatest) credits.push("更新于 " + formatTime(entry.updated));
+    if (entry.version_count > 1) credits.push("共 " + entry.version_count + " 个版本");
+    var meta = document.getElementById("j-meta");
+    [metaBits, credits].forEach(function (items) {
+      var row = el("div", "hero-info");
+      items.forEach(function (s) { row.appendChild(el("span", null, s)); });
+      meta.appendChild(row);
+    });
 
-    var descText = job.desc || version.note || entry.desc || "";
+    var descText = version.note || job.desc || (isLatest && entry.desc) || "";
     if (descText) {
       var d = document.getElementById("j-desc");
       d.textContent = descText;
@@ -1176,7 +1174,13 @@
       Object.keys(src).forEach(function (k) {
         var v = src[k];
         if (v && typeof v === "object" && !Array.isArray(v)) {
-          dst[k] = Object.assign({}, dst[k] || {}, v);
+          var previous = dst[k] || {};
+          var merged = Object.assign({}, previous, v);
+          if (v.stats && previous.stats) merged.stats = Object.assign({}, previous.stats, v.stats);
+          if (v.costume == null && v["装扮"] != null) merged.costume = v["装扮"];
+          if (v.tier == null && v["阶数"] != null) merged.tier = v["阶数"];
+          if (v.pendantTier == null && v["挂件阶数"] != null) merged.pendantTier = v["挂件阶数"];
+          dst[k] = merged;
         } else {
           dst[k] = v;
         }
@@ -1185,51 +1189,58 @@
     }
     var globalMeta = mergeNotes({}, job.plant_meta);
     mergeNotes(globalMeta, job.plant_notes);
-    var unionMeta = Object.assign({}, globalMeta);
-    tables.forEach(function (t) {
-      mergeNotes(unionMeta, t && t.plant_meta);
-      mergeNotes(unionMeta, t && t.plant_notes);
-    });
-
-    // 神器阶数表（编辑器 artifact_notes：{神器名: {tier}}），表级覆盖全局
-    ART_NOTES = {};
-    function mergeArtNotes(src) {
-      if (!src || typeof src !== "object") return;
-      Object.keys(src).forEach(function (k) {
-        var v = src[k];
-        var tier = (v && typeof v === "object") ? Number(v.tier != null ? v.tier : v["阶数"]) : Number(v);
-        if (k && tier >= 1 && tier <= 5) ART_NOTES[k] = { tier: tier };
+    // 先解析每张表，再创建总览卡片。总览和弹窗只汇总实际使用该植物的表。
+    var unionMeta = Object.create(null);
+    JOB_CFG = tables.map(function (t) {
+      var meta = mergeNotes(Object.assign({}, globalMeta), t.plant_meta);
+      mergeNotes(meta, t.plant_notes);
+      var plants = unionPlants([t]);
+      plants.forEach(function (name) {
+        var prev = unionMeta[name], cur = meta[name];
+        var combined = Object.assign({}, prev, cur);
+        combined.costume = costumeOf(prev) || costumeOf(cur);
+        combined.tier = Math.max(tierOf(prev), tierOf(cur)) || null;
+        combined.gene = Math.max(geneOf(prev), geneOf(cur)) || null;
+        unionMeta[name] = combined;
       });
-    }
-    mergeArtNotes(job.artifact_notes);
-    tables.forEach(function (t) { mergeArtNotes(t && t.artifact_notes); });
-
-    buildOverview(job, tables, unionMeta);
-
-    // ★ 单株「详细配置」弹窗要用的三样东西（plantCell 里靠它判断能不能点）
-    JOB_CFG = { job: job, tables: tables, globalMeta: globalMeta };
+      return { table: t, plants: plants, meta: meta };
+    });
+    ART_NOTES = job.artifact_notes || {};
+    buildOverview(tables, unionMeta);
 
     // —— 策略表（先建卡片，覆盖画板点表名时只显示对应那张） ——
     var root = document.getElementById("j-tables");
+    var levelLists = tables.map(function (t) { return tableLevels(t, maxLevel); });
     var tableCards = [];
     tables.forEach(function (t, i) {
-      var merged = mergeNotes({}, globalMeta);
-      mergeNotes(merged, t && t.plant_meta);
-      mergeNotes(merged, t && t.plant_notes);
-      var cardEl = buildTable(t, i, merged);
+      var cardEl = buildTable(t, i, JOB_CFG[i].meta, levelLists[i]);
       tableCards.push(cardEl);
       root.appendChild(cardEl);
     });
 
-    var maxLevel = (typeof job.max_level === "number") ? job.max_level : 149;
-    buildCoverageBoard(tables, maxLevel, function (active) {
-      tableCards.forEach(function (c, i) {
-        c.style.display = (active === -1 || i === active) ? "" : "none";
-      });
-    });
+    buildCoverageBoard(levelLists, maxLevel, tableCards);
 
     elLoading.hidden = true;
     elRoot.hidden = false;
+    document.getElementById("job-contents").hidden = false;
+    var scene = window.Atlas && Atlas.mount(document.getElementById("j-world-art"), stageName);
+    var replay = document.querySelector(".replay");
+    replay.hidden = !scene;
+    var entranceTimer;
+    function enter() {
+      if (document.documentElement.classList.contains("motion-off")) return;
+      clearTimeout(entranceTimer);
+      elRoot.classList.remove("entering");
+      void elRoot.offsetWidth;
+      elRoot.classList.add("entering");
+      if (scene) scene.replay();
+      entranceTimer = setTimeout(function () { elRoot.classList.remove("entering"); }, 1000);
+    }
+    replay.addEventListener("click", enter);
+    // 详情内容异步加载，分享目录中的链接时等内容就绪再定位。
+    var section = document.getElementById(location.hash.slice(1));
+    if (section && section.parentElement === elRoot && section.offsetHeight) section.scrollIntoView();
+    else enter();
   }
 
   if (!idParam && !codeParam) {
@@ -1238,50 +1249,57 @@
   }
 
   // 复制按钮：code / 当前版本的下载链接（版本解析出来之后才绑定）
-  var currentRef = { entry: null, version: null };
-  document.getElementById("j-copy-code").innerHTML =
-    '<svg viewBox="0 0 16 16"><path d="M4 2a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-1v1a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h1V2zm2 0v1h4a2 2 0 0 1 2 2v5a1 1 0 0 0 1-1V2a1 1 0 0 0-1-1H6a1 1 0 0 0-1 1h1zM3 4a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1h6a1 1 0 0 0 1-1V5a1 1 0 0 0-1-1H3z" transform="translate(1,1) scale(0.875)"/></svg>';
+  var currentRef = { code: "", version: null };
   document.getElementById("j-copy-code").addEventListener("click", function () {
-    var code = (currentRef.version && currentRef.version.code) ||
-               (currentRef.entry && currentRef.entry.code) || "";
-    if (code) copyText(code, "已复制 code");
-    else showToast("这一版没有 code");
+    if (currentRef.code) copyText(currentRef.code, "已复制编号 " + currentRef.code);
   });
   document.getElementById("j-copy-link").addEventListener("click", function () {
     if (!currentRef.version) return;
     copyText(new URL(encPath(currentRef.version.file), location.href).href, "链接已复制");
   });
 
+  function optionalMap(path) {
+    return fetch(path, { cache: "no-store" })
+      .then(function (r) { return r.ok ? r.json() : []; })
+      .then(function (rows) { return Array.isArray(rows) ? rows : []; })
+      .catch(function () { return []; });
+  }
+
   Promise.all([
-    fetch("index.json", { cache: "no-store" }),
-    fetch("data/plants.json", { cache: "no-store" }),
-    fetch("data/artifacts.json", { cache: "no-store" }),
-    fetch("data/pendants.json", { cache: "no-store" })
+    fetch("index.json", { cache: "no-store" }).then(function (r) {
+      if (!r.ok) throw new Error("index.json 读取失败（HTTP " + r.status + "）");
+      return r.json();
+    }),
+    optionalMap("data/plants.json"),
+    optionalMap("data/artifacts.json"),
+    optionalMap("data/pendants.json")
   ])
     .then(function (rs) {
-      if (!rs[0].ok) throw new Error("index.json 读取失败（HTTP " + rs[0].status + "）");
-      return Promise.all([
-        rs[0].json(),
-        rs[1].ok ? rs[1].json() : [],
-        rs[2].ok ? rs[2].json() : [],
-        rs[3].ok ? rs[3].json() : []
-      ]);
-    })
-    .then(function (rs) {
-      (Array.isArray(rs[1]) ? rs[1] : []).forEach(function (p) {
-        if (p && p.name) {
-          if (p.en) PLANT_EN[p.name] = p.en;
-          if (p.rare != null) PLANT_RARE[p.name] = p.rare;
-        }
+      if (window.JobMedia) window.JobMedia.register(rs[1]);
+      rs[1].forEach(function (p) {
+        if (p && p.name && p.rare != null) PLANT_RARE[p.name] = p.rare;
       });
-      (Array.isArray(rs[2]) ? rs[2] : []).forEach(function (a) { if (a && a.name && a.en) ART_EN[a.name] = a.en; });
-      (Array.isArray(rs[3]) ? rs[3] : []).forEach(function (pd) { if (pd && pd.name && pd.img) PENDANT_IMG[pd.name] = pd.img; });
-
+      rs[2].forEach(function (a) { if (a && a.name && a.en) ART_EN[a.name] = a.en; });
+      rs[3].forEach(function (p) { if (p && p.name && p.img) PENDANT_IMG[p.name] = p.img; });
       var idx = rs[0];
       var entries = Array.isArray(idx.jobs) ? idx.jobs : [];
       var entry = null;
       if (idParam) {
-        entries.forEach(function (e) { if (e.id === idParam) entry = e; });
+        entry = entries.find(function (e) { return e.id === idParam; });
+        // 旧索引曾把部分无 g 前缀的阵型当作一个作业集，版本标签是「作业目录/日期」。
+        if (!entry && idParam.charAt(0) !== "g") {
+          var legacy = entries.filter(function (e) { return e.group === idParam; });
+          if (vParam) {
+            var path = idParam + "/" + vParam;
+            entry = legacy.find(function (e) { return path.indexOf(e.id + "/") === 0; });
+            if (entry) vParam = path.slice(entry.id.length + 1);
+          } else {
+            entry = legacy.sort(function (a, b) {
+              if (a.date !== b.date) return a.date > b.date ? -1 : 1;
+              return a.id > b.id ? -1 : a.id < b.id ? 1 : 0;
+            })[0];
+          }
+        }
       } else {
         // 旧链接兼容：按 code 找作业集（可能是历史版本里的 code）
         entries.forEach(function (e) {
@@ -1295,13 +1313,13 @@
       var versions = Array.isArray(entry.versions) ? entry.versions : [];
       if (!versions.length) throw new Error("这个作业集还没有可用版本");
       var version = versions[0];
-      if (codeParam && !idParam) {
-        versions.forEach(function (v) { if (v.code === codeParam) version = v; });
-      }
       if (vParam) {
-        versions.forEach(function (v) { if (v.label === vParam) version = v; });
+        version = versions.find(function (v) { return v.label === vParam; });
+        if (!version) throw new Error("找不到指定版本：" + vParam);
+      } else if (codeParam && !idParam) {
+        // 同一个 code 可以沿用多版，索引最新在前，取第一个匹配项。
+        version = versions.find(function (v) { return v.code === codeParam; }) || version;
       }
-      currentRef.entry = entry;
       currentRef.version = version;
 
       return fetch(encPath(version.file), { cache: "no-store" })
@@ -1312,7 +1330,12 @@
         .then(function (job) { return { job: job, entry: entry, version: version }; });
     })
     .then(function (ctx) {
-      if (!ctx.job || typeof ctx.job !== "object" || Array.isArray(ctx.job)) throw new Error("作业集格式不对");
+      var tables = ctx.job && ctx.job.tables;
+      var legacy = tables === undefined && ctx.job && typeof ctx.job.code === "string" && ctx.job.code.trim();
+      if (!ctx.job || (!Array.isArray(tables) && !legacy) ||
+          (Array.isArray(tables) && tables.some(function (t) { return !t || typeof t !== "object" || Array.isArray(t); }))) {
+        throw new Error("作业集格式不对，请检查策略表");
+      }
       render(ctx.job, ctx.entry, ctx.version);
     })
     .catch(function (err) { fail(err.message); });

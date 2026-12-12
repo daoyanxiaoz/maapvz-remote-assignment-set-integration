@@ -4,41 +4,145 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>作业集维护工具（本地） · MAAPVZ</title>
-<link rel="icon" href="img/logo.png">
+<link rel="icon" href="img/logo.png" type="image/png">
+<script src="design/theme.js"></script>
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="design/loading.css">
+<script src="design/loading.js" defer></script>
 <style>
-  .adm-tip { font-size: 13px; color: var(--ink); background: #fff6d6; border-left: 4px solid var(--sun);
-             border-radius: 6px; padding: 10px 12px; line-height: 1.7; }
-  .adm-tip b { color: var(--wood); }
-  .adm-group { border: 2px solid var(--wood-light); border-radius: 10px; padding: 12px 14px; margin-bottom: 12px; background: var(--parchment-in); }
-  .adm-group-head { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 8px; }
-  .adm-group-name { font-size: 15px; font-weight: 700; color: var(--wood); }
-  .adm-job { border-top: 1px dashed var(--wood-light); padding: 10px 0 4px; }
-  .adm-job:first-of-type { border-top: 0; }
-  .adm-job-head { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-  .adm-job-name { font-weight: 700; color: var(--wood); font-size: 14px; }
-  .adm-muted { font-size: 12px; color: var(--ink-muted); }
-  .adm-ver { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin: 6px 0 0 12px; }
-  .adm-input { font-size: 12.5px; padding: 4px 8px; border: 1.5px solid var(--wood-light); border-radius: 6px;
-               background: var(--parchment); color: var(--ink); outline: none; }
-  .adm-input:focus { border-color: var(--lawn); }
-  .adm-input.narrow { width: 110px; }
-  .adm-log { font-size: 12.5px; color: var(--lawn-deep); margin-top: 8px; white-space: pre-wrap; }
-  .adm-log.err { color: var(--danger); }
-  .adm-files { display: flex; flex-direction: column; gap: 6px; margin-top: 10px; }
-  .adm-file { display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
-              border: 1.5px solid var(--wood-light); border-radius: 8px; padding: 6px 10px; background: var(--parchment); }
-  .adm-badge { font-size: 11px; padding: 1px 7px; border-radius: 999px; background: #e2efd2; color: var(--lawn-deep); }
-  .adm-badge.warn { background: #fdf0d2; color: #8a4b13; }
-  /* 选择弹窗（删除阵型这类多选项场景） */
-  .adm-modal { position: fixed; inset: 0; background: rgba(0, 0, 0, .55); display: flex;
-               align-items: center; justify-content: center; z-index: 200; padding: 16px; }
+  fieldset { border: 0; padding: 0; margin: 0; min-width: 0; }
+  main {
+    --adm-warn-bg: color-mix(in srgb, var(--warning) 9%, var(--paper));
+    --adm-warn-line: color-mix(in srgb, var(--warning) 25%, var(--line));
+    --adm-warn-text: color-mix(in srgb, var(--warning) 75%, var(--ink));
+    overflow-wrap: anywhere;
+  }
+  main .table-card { border-radius: 14px; }
+  main .btn, .adm-modal .btn { border-radius: 9px; }
+  main :is(input, select, textarea) { min-width: 0; max-width: 100%; }
+  main :is(button, input, select, textarea):disabled { opacity: .65; cursor: not-allowed; }
+  #tool-root:disabled .drop-zone { cursor: not-allowed; }
+  #tool-root .pub-actions { align-items: center; margin: 16px 0 0; }
+  .adm-muted { color: var(--ink-muted); font-size: 13px; line-height: 1.6; }
+  .adm-tip { color: var(--adm-warn-text); background: var(--adm-warn-bg); border: 1px solid var(--adm-warn-line);
+    border-radius: 9px; padding: 12px 14px; font-size: 14px; line-height: 1.65; }
+  .adm-overview { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(310px, 1fr); gap: 20px; margin-bottom: 20px; }
+  .adm-overview .table-card { min-width: 0; margin: 0; }
+  .adm-aside { display: flex; flex-direction: column; gap: 20px; min-width: 0; }
+  .adm-overview:has(.adm-file, #preview-warn:not([hidden])) .adm-aside { align-self: start; }
+  .adm-aside .table-card { flex: auto; }
+  .adm-aside .adm-tip { margin-top: 16px; }
+  #preview-warn { margin: 0; }
+  #audit-summary { font-size: 14px; color: var(--ink); font-weight: 600; font-variant-numeric: tabular-nums; }
+  .adm-log:not(:empty) { margin-top: 14px; padding: 12px; border: 1px solid var(--line); border-radius: 9px;
+    background: var(--surface); white-space: pre-wrap; color: var(--ink); font-size: 14px;
+    line-height: 1.65; max-height: 240px; overflow: auto; }
+  #audit-list:not(:empty) { background: var(--adm-warn-bg); color: var(--adm-warn-text); border-color: var(--adm-warn-line); }
+  #audit-list > div::first-line { font-family: var(--mono); font-size: 13px; }
+  #audit-list > div + div { margin-top: 8px; padding-top: 8px; border-top: 1px solid color-mix(in srgb, currentColor 18%, transparent); }
+  #tool-root .adm-log.err:not(:empty) { background: color-mix(in srgb, var(--danger) 8%, var(--paper));
+    border-color: color-mix(in srgb, var(--danger) 30%, var(--line)); color: var(--danger); }
+  .btn.adm-danger { background: transparent; color: var(--danger); border-color: color-mix(in srgb, var(--danger) 23%, var(--line)); }
+  .btn.adm-danger:hover:enabled { color: var(--danger); background: color-mix(in srgb, var(--danger) 10%, var(--paper));
+    border-color: color-mix(in srgb, var(--danger) 65%, var(--line)); }
+  .adm-input { padding: 7px 10px; font: inherit; font-size: 14px; line-height: 20px; min-height: 36px;
+    background: var(--surface); color: var(--ink); border: 1px solid var(--line); border-radius: 9px; }
+  .adm-input:hover:enabled { border-color: color-mix(in srgb, var(--ink-muted) 45%, var(--line)); }
+  .adm-input:focus:enabled { border-color: var(--accent); outline: 3px solid color-mix(in srgb, var(--accent) 16%, transparent);
+    outline-offset: 0; }
+  .adm-input::placeholder { color: var(--ink-muted); }
+  textarea.adm-input, #up-note { resize: vertical; }
+  .adm-badge { background: var(--soft); color: var(--accent); border-radius: 6px; padding: 3px 8px; font-size: 12px; }
+  .adm-badge.warn { background: var(--adm-warn-bg); color: var(--adm-warn-text); }
+  .adm-files:not(:empty) { display: grid; gap: 8px; margin-top: 12px; }
+  .adm-file { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; border: 1px solid var(--line);
+    border-radius: 14px; padding: 12px; }
+  .adm-file > .adm-badge:first-child { font-family: var(--mono); }
+  .adm-file .adm-input { flex: 1 1 172px; }
+  .adm-file .btn { margin-left: auto; }
+  #bundle-choice:not([hidden]) { display: block; margin-top: 12px; }
+  #keep-bundle { accent-color: var(--accent); vertical-align: middle; }
+  #upload-fields:not([hidden]) { display: grid; gap: 14px; grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 18px; }
+  #upload-fields .pub-field { display: flex; flex-direction: column; align-items: stretch; gap: 6px; min-width: 0; }
+  #upload-fields .pub-label { font-weight: 600; color: var(--ink); }
+  #upload-fields :is(.pub-input, .pub-select) { width: 100%; flex: none; min-height: 40px; }
+  #do-upload + .adm-muted { flex: 1 1 180px; }
+
+  /* 阵型分组，展开后每个版本独占一行 */
+  #tool-root[hidden] + #catalog-card { display: none; }
+  .adm-catalog-head { display: flex; align-items: center; flex-wrap: wrap; gap: 10px 16px; }
+  .adm-catalog-head > div { flex: 1 1 360px; }
+  .adm-catalog-head .table-sub { margin-bottom: 0; }
+  .adm-search { position: relative; flex: 1 1 230px; max-width: 310px; min-width: 0; }
+  .adm-search .ui-icon { position: absolute; top: 50%; left: 12px; width: 17px; height: 17px;
+    transform: translateY(-50%); color: var(--ink-muted); pointer-events: none; }
+  #catalog-search { width: 100%; min-height: 40px; padding-left: 38px; }
+  #catalog-empty { margin-top: 16px; }
+  .adm-group { margin-top: 12px; border: 1px solid var(--line); border-radius: 14px; background: var(--paper); }
+  .adm-group-head, .adm-job-head, .adm-actions, .adm-group-meta, .adm-version-info, .adm-move {
+    display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+  .adm-group-head { padding: 14px 16px; border-radius: 13px; background: var(--surface); }
+  .adm-group[open] > summary { border-radius: 13px 13px 0 0; background: var(--soft); }
+  summary.adm-group-head { list-style: none; cursor: pointer; }
+  summary.adm-group-head::-webkit-details-marker { display: none; }
+  .adm-group > summary.adm-group-head:hover { background: color-mix(in srgb, var(--accent) 9%, var(--surface)); }
+  .adm-group > summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  summary.adm-group-head::before { content: ""; flex: none; width: 7px; height: 7px; margin: 0 7px 0 2px;
+    border-right: 2px solid var(--accent); border-bottom: 2px solid var(--accent); transform: rotate(-45deg); }
+  .adm-group[open] > summary::before { transform: rotate(45deg); margin-top: -4px; }
+  .adm-group-name { color: var(--ink); font-size: 15px; font-weight: 650; }
+  .adm-group[open] .adm-group-name { color: var(--accent); }
+  .adm-dir { margin-left: auto; font-family: var(--mono); }
+  .adm-group-meta { padding: 12px 16px; border-bottom: 1px solid var(--line); }
+  .adm-group-meta > .adm-muted { flex: 1 1 240px; }
+  .adm-job { padding: 18px 16px; }
+  .adm-job + .adm-job { border-top: 1px solid var(--line); }
+  .adm-job-name { color: var(--ink); font-weight: 650; font-size: 15px; }
+  .adm-job-head .adm-actions, .adm-group-meta .adm-actions { margin-left: auto; }
+  .adm-move { margin: 10px 0 12px; }
+  .adm-group .btn, .adm-file .btn { min-height: 36px; padding: 6px 11px; font-size: 14px; }
+  .adm-group .adm-save { background: var(--soft); border-color: color-mix(in srgb, var(--accent) 22%, var(--line)); color: var(--accent); }
+  .adm-group .adm-save:hover:enabled { color: var(--hover); border-color: var(--accent); }
+  .adm-group .adm-save.changed { background: var(--accent); color: var(--on-accent); border-color: var(--accent); }
+  .adm-group .adm-save.changed:hover:enabled { background: var(--hover); color: var(--on-accent); border-color: var(--hover); }
+  .adm-ver { display: grid; align-items: center; gap: 10px; margin-top: 8px;
+    grid-template-columns: 215px minmax(120px, 1fr) minmax(150px, 1.8fr) auto; }
+  .adm-version-info { font-variant-numeric: tabular-nums; }
+  .adm-version-info .adm-muted { margin-left: auto; }
+  .adm-empty-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 16px; }
+  .adm-modal { position: fixed; inset: 0; background: rgb(0 0 0 / .52); display: flex; align-items: center;
+    justify-content: center; z-index: 200; padding: 16px; }
   .adm-modal[hidden] { display: none; }
-  .adm-modal-box { background: var(--parchment); border: 2px solid var(--wood); border-radius: 12px;
-                   padding: 18px 20px; width: 100%; max-width: 480px; box-shadow: var(--shadow-hover); }
-  .adm-modal-title { font-size: 16px; font-weight: 700; color: var(--wood); margin-bottom: 8px; }
-  .adm-modal-body { font-size: 13px; color: var(--ink); line-height: 1.75; margin-bottom: 14px; white-space: pre-line; }
-  .adm-modal-actions { display: flex; gap: 8px; justify-content: flex-end; flex-wrap: wrap; }
+  .adm-modal-box { background: var(--paper); color: var(--ink); border: 1px solid var(--line); border-radius: 14px;
+    padding: 24px; width: 100%; max-width: 450px; max-height: 100%; overflow: auto; overflow-wrap: anywhere; }
+  .adm-modal-title { font-size: 18px; font-weight: 650; margin-bottom: 10px; }
+  .adm-modal-body { color: var(--ink-muted); font-size: 14px; line-height: 1.75; margin-bottom: 20px; white-space: pre-line; }
+  .adm-modal-actions { display: grid; gap: 10px; }
+  @media (max-width: 900px) {
+    .adm-overview { grid-template-columns: minmax(0, 1fr); gap: 14px; margin-bottom: 14px; }
+    .adm-aside { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+    .adm-ver { grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); }
+    .adm-version-info { grid-column: 1 / -1; }
+    .adm-ver > .adm-actions { grid-column: 1 / -1; }
+    .adm-ver + .adm-ver { border-top: 1px dashed var(--line); padding-top: 12px; margin-top: 12px; }
+  }
+  @media (max-width: 640px) {
+    .adm-aside, #upload-fields:not([hidden]) { grid-template-columns: minmax(0, 1fr); }
+    .adm-group-head, .adm-group-meta, .adm-job { padding: 12px; }
+    .adm-dir { width: 100%; margin-left: 24px; }
+    .adm-search { max-width: none; }
+    .adm-aside:has(#preview-warn:not([hidden])) { display: contents; }
+    #preview-warn { order: -1; }
+    .adm-group-meta .adm-actions, .adm-job-head .adm-actions { width: 100%; margin-left: 0; }
+    .adm-actions { gap: 6px; }
+    .adm-group .btn { flex: 1 0 auto; min-height: 38px; padding: 6px 8px; }
+    .adm-move select { flex: 1 1 100px; }
+    .adm-move .btn { flex: 0 0 auto; }
+    .adm-ver { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+    .adm-ver .adm-input { width: 100%; }
+    .adm-job-name { width: 100%; }
+    .adm-modal-box { padding: 20px; }
+  }
 </style>
 </head>
 <body>
@@ -46,23 +150,27 @@
 <header class="topbar">
   <div class="topbar-inner">
     <a class="brand" href="admin.html">
-      <img src="img/logo.png" alt="MAAPVZ"
-           onerror="this.hidden=true;document.getElementById('title-emoji').hidden=false">
-      <span id="title-emoji" hidden>🌻</span>
-      MAAPVZ 作业集 · 维护工具
-      <small>本地版</small>
+      <img src="img/logo.png" alt="" width="44" height="44">
+      <strong>MAAPVZ</strong>
     </a>
-    <nav>
+    <nav aria-label="主导航">
       <a class="nav-link" href="index.html">首页预览</a>
-      <a class="nav-link active" href="admin.html">维护工具</a>
+      <a class="nav-link active" aria-current="page" href="admin.html">维护工具</a>
       <a class="nav-link" href="about.html">关于</a>
     </nav>
+    <div class="nav-tools">
+      <a class="external" href="https://github.com/daoyanxiaoz/maapvz-remote-assignment-set-integration" target="_blank" rel="noopener" aria-label="GitHub 仓库（新窗口）"><svg class="ui-icon" aria-hidden="true"><use href="design/pixel-icons.svg#github"></use></svg><span>GitHub</span></a>
+      <button id="theme-switch" type="button" aria-label="切换主题"><svg class="ui-icon" aria-hidden="true"><use href="design/pixel-icons.svg#sun"></use></svg><svg class="ui-icon" aria-hidden="true"><use href="design/pixel-icons.svg#moon"></use></svg></button>
+    </div>
   </div>
 </header>
 
 <div class="subbar">
   <div class="subbar-inner">
-    <span class="desc">双击「启动维护工具.bat」打开的本地页面：上传作业集、改作者/说明、重命名、删版本</span>
+    <div>
+      <h1>作业集维护</h1>
+      <div class="desc">在本地仓库上传作业集、管理阵型和版本。</div>
+    </div>
     <div class="stats">
       <span class="badge">作业集 <b id="stat-jobs">-</b></span>
       <span class="badge">阵型 <b id="stat-groups">-</b></span>
@@ -72,99 +180,122 @@
 </div>
 
 <main>
-  <div id="state-error" class="state error" hidden>
-    连不上本地服务 😢<br><br>
-    <small>请先双击仓库根目录的「启动维护工具.bat」，再由它自动打开本页面。</small>
+  <div id="state-error" class="state error" hidden role="alert">
+    <strong>无法加载作业集索引</strong>
+    <p>请确认本地服务正在运行，且 index.json 文件存在、格式正确。</p>
+    <button class="btn primary" id="retry" type="button">重试</button>
   </div>
 
-  <div id="tool-root" hidden>
-    <div class="adm-tip" id="preview-warn" hidden
-         style="border-left-color:var(--danger);background:#fdeaea">
-      当前是「站点预览」模式：上传 / 改信息等写操作已全部关闭。<br>
-      要改内容请关掉预览窗口，双击 <b>启动维护工具.bat</b>。
-    </div>
-    <div class="table-card" id="audit-card">
-      <h3>仓库体检</h3>
-      <div class="table-sub">扫一遍 <code>jobs/</code>：空目录、重复 code 的作业集、版本目录名不是日期、目录名与作业集名称不一致。</div>
-      <div class="pub-actions">
-        <button class="btn" id="do-audit" type="button">重新体检</button>
-        <button class="btn" id="cleanup-empty" type="button">清理空目录</button>
-        <span class="adm-muted" id="audit-summary"></span>
-      </div>
-      <div id="audit-list" class="adm-log"></div>
-    </div>
-
-    <div class="table-card">
-      <h3>① 上传作业集</h3>
-      <div class="adm-tip">
-        拖入编辑器导出的 <code>.json</code>（也认 <code>.txt</code>），或直接拖入 <code>上架包_*.bundle.json</code>，会自动读取里面的作业集。<br>
-        <b>同一阵型下，作业集名和已有的一致 = 迭代新版本</b>（旧版本原样保留）；写成新名字 = 新建一份作业集；不同阵型允许同名。<br>
-        写入时会自动规整：<b>局外选卡强制「自动选卡」</b>，候选池只留本作业集实际用到的植物。
-      </div>
-      <div class="drop-zone" id="drop" style="margin-top:10px">
-        <div class="drop-title">把作业集或上架包拖到这里</div>
-        <div class="drop-sub">或者点这里选择文件</div>
-        <div class="drop-actions">
-          <button class="btn primary" id="pick" type="button">选择文件</button>
-          <button class="btn" id="clear-files" type="button">清空</button>
+  <fieldset id="tool-root" hidden disabled>
+    <div class="adm-overview">
+      <section class="table-card">
+        <h3>上传作业集</h3>
+        <div class="table-sub">同一阵型下，同名作业集会追加新版本，旧版仍可下载。</div>
+        <div class="drop-zone" id="drop">
+          <svg class="ui-icon" aria-hidden="true"><use href="design/pixel-icons.svg#upload"></use></svg>
+          <div class="drop-title">拖入作业集或上架包</div>
+          <div class="drop-sub">支持批量导入 .json、.txt 和 .bundle.json</div>
+          <div class="drop-actions">
+            <button class="btn primary" id="pick" type="button">选择文件</button>
+            <button class="btn" id="clear-files" type="button">清空</button>
+          </div>
         </div>
-      </div>
-      <input type="file" id="file-input" accept=".json,.txt,application/json" multiple hidden>
-      <div class="adm-files" id="file-list"></div>
+        <input type="file" id="file-input" accept=".json,.txt,application/json" multiple hidden>
+        <div class="adm-files" id="file-list"></div>
 
-      <div class="pub-field" style="margin-top:12px">
-        <label class="pub-label">阵型</label>
-        <select class="pub-select" id="up-group"></select>
-        <input class="pub-input" id="up-newgroup" type="text" placeholder="新阵型名，例如：心塔" hidden>
-      </div>
-      <div class="pub-field">
-        <label class="pub-label">版本日期</label>
-        <input class="pub-input" id="up-date" type="date">
-        <label class="pub-label">作者</label>
-        <input class="pub-input" id="up-author" type="text" placeholder="作者名（多人用、分开）">
-      </div>
-      <div class="pub-field">
-        <label class="pub-label">说明</label>
-        <input class="pub-input pub-input-wide" id="up-note" type="text" placeholder="这一版改了什么（可留空）">
-      </div>
-      <div class="pub-actions">
-        <button class="btn primary" id="do-upload" type="button">写入仓库</button>
-        <span class="adm-muted">写入后索引会自动重建，刷新「首页预览」即可看到</span>
-      </div>
-      <div class="adm-log" id="upload-log"></div>
+        <label class="adm-muted" id="bundle-choice" hidden>
+          <input id="keep-bundle" type="checkbox" checked>
+          保留每份作业的阵型、日期、作者和说明。取消勾选后，所有文件共用以下设置。
+        </label>
+        <fieldset id="upload-fields">
+          <div class="pub-field">
+            <label class="pub-label" for="up-group">阵型</label>
+            <select class="pub-select" id="up-group"></select>
+            <input class="pub-input" id="up-newgroup" type="text" aria-label="新阵型名" placeholder="新阵型名，例如心塔" hidden>
+          </div>
+          <div class="pub-field">
+            <label class="pub-label" for="up-date">版本日期</label>
+            <input class="pub-input" id="up-date" type="date">
+          </div>
+          <div class="pub-field">
+            <label class="pub-label" for="up-author">作者</label>
+            <input class="pub-input" id="up-author" type="text" placeholder="多人请用顿号分隔">
+          </div>
+          <div class="pub-field">
+            <label class="pub-label" for="up-note">版本说明</label>
+            <textarea class="pub-input" id="up-note" rows="1" placeholder="说明本次改动（选填）"></textarea>
+          </div>
+        </fieldset>
+        <div class="pub-actions">
+          <button class="btn primary" id="do-upload" type="button">写入仓库</button>
+          <span class="adm-muted">写入时启用自动选卡，候选池只保留用到的植物。</span>
+        </div>
+        <div class="adm-log" id="upload-log" role="status"></div>
+      </section>
+
+      <aside class="adm-aside">
+        <div class="adm-tip" id="preview-warn" hidden role="status">
+          <b>当前为只读预览</b><br>
+          如需编辑，请双击仓库里的「启动维护工具.bat」。
+        </div>
+        <section class="table-card" id="audit-card">
+          <h3>仓库体检</h3>
+          <div class="table-sub">检查空目录、重复 code 和命名问题。</div>
+          <div id="audit-summary" role="status"></div>
+          <div id="audit-list" class="adm-log"></div>
+          <div class="pub-actions">
+            <button class="btn" id="do-audit" type="button">重新体检</button>
+            <button class="btn adm-danger" id="cleanup-empty" type="button">清理空目录</button>
+          </div>
+        </section>
+
+        <section class="table-card">
+          <h3>索引管理</h3>
+          <div class="table-sub">写入后自动重建索引。手动改动仓库文件后，请在此重建。</div>
+          <div class="pub-actions">
+            <button class="btn" id="do-rebuild" type="button">重建索引</button>
+            <button class="btn" id="do-reload" type="button">刷新列表</button>
+          </div>
+          <div class="adm-log" id="op-log" role="status"></div>
+          <div class="adm-tip"><b>改动仅保存在本地。</b>确认预览后，提交并推送到 GitHub 即可上线。</div>
+        </section>
+      </aside>
     </div>
+  </fieldset>
 
-    <div class="table-card">
-      <h3>② 现有作业集（改作者 / 说明 / 名字 / 版本）</h3>
-      <div class="table-sub">作者和说明就写在每个版本目录的 <code>作者.txt</code> / <code>说明.txt</code> 里，改完记得 commit + push。</div>
+  <section class="table-card" id="catalog-card">
+    <div class="adm-catalog-head">
+      <div>
+        <h3>现有作业集</h3>
+        <div class="table-sub">展开阵型查看作业集。修改作者或说明后，请分别保存对应版本。</div>
+      </div>
+      <label class="adm-search">
+        <svg class="ui-icon" aria-hidden="true"><use href="design/pixel-icons.svg#search"></use></svg>
+        <input type="search" id="catalog-search" class="adm-input" placeholder="搜索作业集、作者或阵型" aria-label="搜索作业集、作者或阵型">
+      </label>
+    </div>
+    <div id="catalog-empty" class="adm-tip" hidden role="status">没有匹配的作业集，请尝试其他关键词。</div>
+    <fieldset id="catalog-fields" disabled>
       <div id="catalog"></div>
-    </div>
-
-    <div class="table-card">
-      <h3>③ 维护操作</h3>
-      <div class="pub-actions">
-        <button class="btn" id="do-rebuild" type="button">重建索引</button>
-        <button class="btn" id="do-reload" type="button">刷新列表</button>
-      </div>
-      <div class="adm-log" id="op-log"></div>
-      <div class="adm-tip" style="margin-top:10px">
-        站点是纯静态的：这里的改动只落在本机仓库里。上线要 <code>git add -A; git commit -m "…"; git push</code>
-        或交给 GitHub Desktop；推送后 1~2 分钟 Pages 自动部署。
-      </div>
-    </div>
-  </div>
+      <div id="empty-groups"></div>
+    </fieldset>
+  </section>
 </main>
 
 <footer>
-  <div>
-    <a href="index.html">首页预览</a> · <a href="about.html">关于</a>
+  <div class="footer-inner">
+    <span>MAAPVZ 作业集分享站 · 本地维护工具</span>
+    <div>
+      <a href="index.html">首页</a>
+      <a href="https://github.com/daoyanxiaoz/MAAPVZ" target="_blank" rel="noopener">MAAPVZ 编辑器 <svg class="ui-icon" aria-hidden="true"><use href="design/pixel-icons.svg#external"></use></svg></a>
+      <a href="https://github.com/daoyanxiaoz/maapvz-remote-assignment-set-integration" target="_blank" rel="noopener">GitHub 仓库 <svg class="ui-icon" aria-hidden="true"><use href="design/pixel-icons.svg#external"></use></svg></a>
+    </div>
   </div>
-  <div>本地工具 · 只监听 127.0.0.1</div>
 </footer>
 
-<div id="toast"></div>
+<div id="toast" role="status"></div>
 
-<div class="adm-modal" id="modal" hidden>
+<div class="adm-modal" id="modal" hidden role="dialog" aria-labelledby="modal-title" aria-describedby="modal-body">
   <div class="adm-modal-box">
     <div class="adm-modal-title" id="modal-title"></div>
     <div class="adm-modal-body" id="modal-body"></div>
@@ -180,6 +311,9 @@
   var toastTimer = null;
   var catalog = { groups: [], jobs: [] };
   var pending = [];   // 待上传文件
+  var drafts = new Map();   // 保留其他版本尚未保存的作者和说明
+  var reading = 0;
+  var queueGeneration = 0;
 
   function el(tag, cls, text) {
     var e = document.createElement(tag);
@@ -204,7 +338,7 @@
       acts.innerHTML = "";
       function done(id) { box.hidden = true; box.onclick = null; resolve(id); }
       choices.forEach(function (c) {
-        var b = el("button", "btn" + (c.primary ? " primary" : ""), c.label);
+        var b = el("button", "btn" + (c.id === "purge" ? " adm-danger" : c.primary ? " primary" : ""), c.label);
         b.type = "button";
         b.addEventListener("click", function () { done(c.id); });
         acts.appendChild(b);
@@ -220,7 +354,56 @@
   }
   function kb(n) { return Math.max(1, Math.round((n || 0) / 1024)) + " KB"; }
 
+  // 对齐 joblib.sanitize_component 和 scan_jobs 的目录规则。
+  function folderName(value) {
+    var name = String(value || "").replace(/[\\/:*?"<>|\r\n\t]/g, "").trim()
+      .replace(/^\.+|\.+$/g, "").replace(/\s+/g, " ").trim();
+    return Array.from(name).slice(0, 48).join("");
+  }
+  function groupId(value) {
+    var name = folderName(value);
+    if (!name) return "";
+    return /^g.+/.test(name) ? name : folderName("g" + name);
+  }
+  function validJob(group, name) {
+    if (!name || name.startsWith("_") || (!group && name.startsWith("g"))) {
+      toast("请填写有效的作业集名，不能以 _ 开头，未归入阵型时也不能以 g 开头");
+      return false;
+    }
+    if (!group && catalog.groups.some(function (g) { return g.id === name; })) {
+      toast("未归入阵型的作业集不能与已有阵型目录「" + name + "」同名");
+      return false;
+    }
+    return true;
+  }
+
+  // 编辑中的作者和说明以版本文件路径为键，移动或改名后随目录一起更新。
+  function moveDrafts(action, payload) {
+    if (!drafts.size) return;
+    function prefix(group, job) { return ["jobs", group, job].filter(Boolean).join("/") + "/"; }
+    var from = prefix(payload.group, payload.job), to;
+    if (action === "move_job") to = prefix(payload.toGroup, payload.job);
+    else if (action === "rename_job") to = prefix(payload.group, payload.to);
+    else if (action === "rename_group") to = prefix(payload.to);
+    else if (action === "delete_group" && payload.moveJobs) to = prefix();
+    else return;
+    Array.from(drafts).forEach(function (entry) {
+      if (entry[0].startsWith(from)) {
+        drafts.delete(entry[0]);
+        drafts.set(to + entry[0].slice(from.length), entry[1]);
+      }
+    });
+  }
+
+  // 只读预览仍可使用本地搜索和下载。
+  function lockEditors(disabled) {
+    $("tool-root").disabled = disabled;
+    $("catalog-fields").disabled = disabled;
+  }
+
   function api(action, payload) {
+    if ($("tool-root").disabled) return Promise.resolve({ ok: false, error: "当前无法写入" });
+    lockEditors(true);
     var body = Object.assign({ action: action }, payload || {});
     return fetch("/api/" + action, {
       method: "POST",
@@ -238,6 +421,10 @@
         error: "连不上本地服务（" + (err && err.message ? err.message : "网络错误") +
           "）：确认「启动维护工具.bat」的黑窗口还开着，并用它打印的地址访问本页"
       };
+    }).then(function (res) {
+      if (!res || !res.ok) lockEditors(false);
+      else moveDrafts(action, payload);
+      return res || { ok: false, error: "服务返回了空结果" };
     });
   }
 
@@ -250,21 +437,46 @@
 
   // ---------- 载入索引 ----------
   function load() {
-    return fetch("index.json", { cache: "no-store" })
-      .then(function (r) { return r.json(); })
-      .then(function (data) {
+    lockEditors(true);
+    $("retry").disabled = true;
+    var writable = fetch("/api/ping", { cache: "no-store" })
+      .then(function (r) { return r.ok && r.json(); })
+      .then(function (res) { return !!(res && res.ok); })
+      .catch(function () { return false; });
+    var index = fetch("index.json", { cache: "no-store" }).then(function (r) {
+      if (!r.ok) throw new Error("HTTP " + r.status);
+      return r.json();
+    });
+    return Promise.all([index, writable])
+      .then(function (results) {
+        var data = results[0], canWrite = results[1];
+        if (!data || !Array.isArray(data.jobs)) throw new Error("索引缺少 jobs");
         catalog.groups = Array.isArray(data.groups) ? data.groups : [];
-        catalog.jobs = Array.isArray(data.jobs) ? data.jobs : [];
+        catalog.jobs = data.jobs;
+        if (drafts.size) {
+          var files = new Set(catalog.jobs.flatMap(function (j) { return (j.versions || []).map(function (v) { return v.file; }); }));
+          drafts.forEach(function (_, file) { if (!files.has(file)) drafts.delete(file); });
+        }
         $("stat-jobs").textContent = data.count || catalog.jobs.length;
         $("stat-groups").textContent = catalog.groups.length;
         $("stat-versions").textContent = data.version_count || 0;
-        $("tool-root").hidden = false;
         renderCatalog();
         fillGroupSelect();
+        $("state-error").hidden = true;
+        $("tool-root").hidden = false;
+        lockEditors(!canWrite);
+        $("preview-warn").hidden = canWrite;
+        $("audit-card").hidden = !canWrite;
+        if (canWrite) runAudit();
+        else { auditSequence++; renderEmptyGroups([]); }
+        return true;
       })
       .catch(function (err) {
+        $("retry").disabled = false;
         $("state-error").hidden = false;
+        $("tool-root").hidden = true;
         console.error(err);
+        return false;
       });
   }
 
@@ -286,36 +498,85 @@
     nw.value = "__new__";
     nw.textContent = "＋ 新建阵型…";
     sel.appendChild(nw);
-    if (current) sel.value = current;
+    if (current) {
+      sel.value = current;
+      // 选中的阵型已删除或改名时，要求重新选择，避免误写到顶层。
+      if (sel.selectedIndex === -1) {
+        sel.value = "__new__";
+        $("up-newgroup").value = "";
+      }
+    }
     $("up-newgroup").hidden = sel.value !== "__new__";
   }
 
   // ---------- 现有作业集列表 ----------
+  function filterCatalog() {
+    var query = $("catalog-search").value.trim().toLowerCase();
+    var total = 0;
+    $("catalog").querySelectorAll("details").forEach(function (card) {
+      var matched = 0;
+      card.querySelectorAll(".adm-job").forEach(function (job) {
+        job.hidden = !job.dataset.search.includes(query);
+        if (!job.hidden) matched++;
+      });
+      card.hidden = !matched;
+      if (query) {
+        if (!card.dataset.expanded) card.dataset.expanded = String(card.open);
+        card.open = !!matched;
+      } else if (card.dataset.expanded) {
+        card.open = card.dataset.expanded === "true";
+        delete card.dataset.expanded;
+      }
+      total += matched;
+    });
+    $("catalog-empty").hidden = !query || !catalog.jobs.length || !!total;
+    $("empty-groups").hidden = !!query;
+  }
+
   function renderCatalog() {
     var box = $("catalog");
+    var expanded = new Map();
+    box.querySelectorAll("details").forEach(function (card) {
+      expanded.set(card.dataset.group, card.dataset.expanded ? card.dataset.expanded === "true" : card.open);
+    });
     box.innerHTML = "";
+    function groupCard(id, name, count) {
+      var card = el("details", "adm-group");
+      card.dataset.group = id;
+      card.open = expanded.has(id) ? expanded.get(id) : !box.children.length;
+      var head = el("summary", "adm-group-head");
+      head.appendChild(el("span", "adm-group-name", name));
+      head.appendChild(el("span", "adm-muted", count));
+      if (id && id !== name) head.appendChild(el("span", "adm-muted adm-dir", "目录 " + id));
+      card.appendChild(head);
+      return card;
+    }
     if (!catalog.jobs.length) {
       box.appendChild(el("div", "adm-muted", "仓库里还没有作业集，先在上面上传一份。"));
+      filterCatalog();
       return;
     }
     catalog.groups.forEach(function (g) {
       var gJobs = catalog.jobs.filter(function (j) { return j.group === g.id; });
       if (!gJobs.length) return;
 
-      var card = el("div", "adm-group");
-      var head = el("div", "adm-group-head");
-      head.appendChild(el("span", "adm-group-name", g.name));
-      head.appendChild(el("span", "adm-muted", gJobs.length + " 个作业集 · " + g.version_count + " 个版本"));
-      head.appendChild(el("span", "adm-muted", g.id !== g.name ? "目录：" + g.id : ""));
+      var card = groupCard(g.id, g.name, gJobs.length + " 个作业集 · " + g.version_count + " 个版本");
+      var meta = el("div", "adm-group-meta");
+      if (g.desc) meta.appendChild(el("div", "adm-muted", g.desc));
+      var head = el("div", "adm-actions");
       var renameG = el("button", "btn", "重命名阵型");
       renameG.type = "button";
       renameG.addEventListener("click", function () {
-        var to = prompt("阵型新目录名（就是站点上的阵型名）：", g.id);
-        if (!to || to === g.id) return;
+        var name = prompt("阵型新目录名（会自动补上 g 前缀）：", g.id);
+        if (name === null) return;
+        if (name.trim() === g.id) return;
+        var to = groupId(name);
+        if (!to) { toast("请填写有效的阵型名"); return; }
+        if (to === g.id) return;
         api("rename_group", { group: g.id, to: to }).then(afterOp);
       });
       head.appendChild(renameG);
-      var descBtn = el("button", "btn", "编辑阵型信息");
+      var descBtn = el("button", "btn", "编辑信息");
       descBtn.type = "button";
       descBtn.addEventListener("click", function () {
         var name = prompt("阵型显示名：", g.name);
@@ -325,7 +586,7 @@
         api("set_group_meta", { group: g.id, name: name, desc: desc }).then(afterOp);
       });
       head.appendChild(descBtn);
-      var delG = el("button", "btn", "删除阵型");
+      var delG = el("button", "btn adm-danger", "删除阵型");
       delG.type = "button";
       delG.addEventListener("click", function () {
         var n = gJobs.length;
@@ -341,15 +602,15 @@
           return;
         }
         askChoice("删除阵型「" + g.name + "」",
-          "这个阵型下有 " + n + " 个作业集，你想怎么处理？\n\n" +
-          "· 移到「不归入阵型」：作业集全部保留，只是不再挂在任何阵型下（推荐）\n" +
-          "· 连作业集一起删除：这些作业集和它们的所有版本都会消失（可用 git 恢复）",
+          "此阵型下有 " + n + " 个作业集。保留的作业集将移至「未归入阵型」。\n\n" +
+          "如果一并删除作业集，所有历史版本也会被删除。",
           [
-            { id: "move", label: "移到「不归入阵型」并删除阵型", primary: true },
+            { id: "move", label: "仅删除阵型，保留作业集", primary: true },
             { id: "purge", label: "连作业集一起删除" },
             { id: "cancel", label: "取消" }
           ]).then(function (choice) {
             if (choice === "move") {
+              if (!gJobs.every(function (j) { return validJob("", jobFolder(j)); })) return;
               api("delete_group", { group: g.id, confirm: true, moveJobs: true }).then(afterOp);
             } else if (choice === "purge") {
               api("delete_group", { group: g.id, confirm: true, moveJobs: false }).then(afterOp);
@@ -357,8 +618,8 @@
           });
       });
       head.appendChild(delG);
-      card.appendChild(head);
-      if (g.desc) card.appendChild(el("div", "adm-muted", g.desc));
+      meta.appendChild(head);
+      card.appendChild(meta);
 
       gJobs.forEach(function (j) { card.appendChild(jobBlock(j)); });
       box.appendChild(card);
@@ -367,17 +628,18 @@
     // 没有归入任何阵型的作业集
     var orphans = catalog.jobs.filter(function (j) { return !j.group; });
     if (orphans.length) {
-      var loose = el("div", "adm-group");
-      var looseHead = el("div", "adm-group-head");
-      looseHead.appendChild(el("span", "adm-group-name", "未归入阵型"));
-      looseHead.appendChild(el("span", "adm-muted", orphans.length + " 个作业集"));
-      loose.appendChild(looseHead);
+      var loose = groupCard("", "未归入阵型", orphans.length + " 个作业集");
       orphans.forEach(function (j) { loose.appendChild(jobBlock(j)); });
       box.appendChild(loose);
     }
+    filterCatalog();
+  }
 
+  function renderEmptyGroups(issues) {
+    var box = $("empty-groups");
+    box.innerHTML = "";
     // 空阵型（只剩 _group.json）：站点阵型列表里看不到，但目录还在 → 这里列出来可删
-    var empties = (lastAuditIssues || []).filter(function (i) { return i.kind === "empty-group"; });
+    var empties = issues.filter(function (i) { return i.kind === "empty-group"; });
     if (empties.length) {
       var gc = el("div", "adm-group");
       var gh = el("div", "adm-group-head");
@@ -386,12 +648,12 @@
       gc.appendChild(gh);
       empties.forEach(function (i) {
         var gid = String(i.path || "").split("/").pop();
-        var row = el("div", "adm-ver");
+        var row = el("div", "adm-empty-row");
         row.appendChild(el("span", "adm-muted", gid));
-        var delBtn = el("button", "btn", "删除阵型");
+        var delBtn = el("button", "btn adm-danger", "删除阵型");
         delBtn.type = "button";
         delBtn.addEventListener("click", function () {
-          if (!confirm("删除空阵型「" + gid + "」？（里面没有作业集，删了不影响任何文件）")) return;
+          if (!confirm("删除空阵型「" + gid + "」及其阵型信息文件？")) return;
           api("delete_group", { group: gid, confirm: true }).then(afterOp);
         });
         row.appendChild(delBtn);
@@ -411,26 +673,32 @@
     var wrap = el("div", "adm-job");
     var head = el("div", "adm-job-head");
     head.appendChild(el("span", "adm-job-name", j.name));
+    if (j.name !== jobFolder(j)) head.appendChild(el("span", "adm-muted", "目录：" + jobFolder(j)));
     var jAuthors = Array.isArray(j.authors) && j.authors.length ? j.authors : (j.author ? [j.author] : []);
+    wrap.dataset.search = [j.id, j.name, j.group_name || "未归入阵型", jAuthors.join("、"), j.code]
+      .concat((j.versions || []).map(function (v) { return v.author; })).join(" ").toLowerCase();
     head.appendChild(el("span", "adm-muted", "作者：" + (jAuthors.length ? jAuthors.join("、") : "未知")));
-    head.appendChild(el("span", "adm-badge", "v" + j.version_count));
+    head.appendChild(el("span", "adm-badge", j.version_count + " 个版本"));
     head.appendChild(el("span", "adm-muted", "更新于 " + (j.updated || "").slice(0, 10)));
+    var actions = el("div", "adm-actions");
 
     var rename = el("button", "btn", "重命名");
     rename.type = "button";
     rename.title = "目录名和站点显示名一起改";
     rename.addEventListener("click", function () {
       var to = prompt("作业集新名字（目录名 + 站点显示名 + 各版本里的 name 一起改）：", j.name || jobFolder(j));
-      if (!to) return;
+      if (to === null) return;
+      to = folderName(to);
+      if (!validJob(j.group, to)) return;
       api("rename_job", { group: j.group, job: jobFolder(j), to: to }).then(afterOp);
     });
-    head.appendChild(rename);
 
     // 阵型下拉：不用记名字，选中 + 点「移动」就行
-    var moveRow = el("div", "adm-ver");
+    var moveRow = el("div", "adm-move");
     moveRow.appendChild(el("span", "adm-muted", "阵型"));
     var gSel = document.createElement("select");
     gSel.className = "adm-input";
+    gSel.setAttribute("aria-label", j.name + " 的目标阵型");
     var noneOpt = document.createElement("option");
     noneOpt.value = "";
     noneOpt.textContent = "（不归入阵型）";
@@ -453,70 +721,94 @@
       var to = gSel.value;
       if (to === "__new__") {
         var name = prompt("新阵型名（会新建一个阵型文件夹）：", "");
-        to = String(name == null ? "" : name).trim();
-        if (!to) { toast("没有输入阵型名"); return; }
+        if (name === null) return;
+        to = groupId(name);
+        if (!to) { toast("请填写有效的阵型名"); return; }
       }
       if (to === (j.group || "")) { toast("已经在这个阵型里了"); return; }
+      if (!validJob(to, jobFolder(j))) return;
       api("move_job", { group: j.group, job: jobFolder(j), toGroup: to }).then(afterOp);
     });
     moveRow.appendChild(gSel);
     moveRow.appendChild(applyMove);
-    wrap.appendChild(moveRow);
 
-    var del = el("button", "btn", "删除作业集");
+    var del = el("button", "btn adm-danger", "删除作业集");
     del.type = "button";
     del.addEventListener("click", function () {
       if (!confirm("确认删除作业集「" + j.name + "」的全部版本？")) return;
       api("delete_job", { group: j.group, job: jobFolder(j), confirm: true }).then(afterOp);
     });
-    head.appendChild(del);
 
     var openLink = el("a", "btn", "看详情");
     openLink.href = "job.html?id=" + encodeURIComponent(j.id);
     openLink.target = "_blank";
-    head.appendChild(openLink);
+    actions.appendChild(openLink);
+    actions.appendChild(rename);
+    actions.appendChild(del);
+    head.appendChild(actions);
     wrap.appendChild(head);
+    wrap.appendChild(moveRow);
 
     (j.versions || []).forEach(function (v, i) {
       var row = el("div", "adm-ver");
-      row.appendChild(el("span", "ver-date", v.label || v.date || ""));
-      if (i === 0) row.appendChild(el("span", "ver-badge", "最新"));
-      row.appendChild(el("span", "adm-muted", kb(v.size)));
+      var info = el("div", "adm-version-info");
+      var label = v.label || v.date || "";
+      info.appendChild(el("span", "ver-date", label));
+      if (i === 0) info.appendChild(el("span", "ver-badge", "最新"));
+      info.appendChild(el("span", "adm-muted", kb(v.size)));
+      row.appendChild(info);
 
-      var authorIn = el("input", "adm-input narrow");
+      var authorIn = el("input", "adm-input");
       authorIn.type = "text";
+      authorIn.setAttribute("aria-label", j.name + " " + label + " 的作者");
       authorIn.value = (Array.isArray(v.authors) && v.authors.length ? v.authors.join("、") : (v.author || ""));
-      authorIn.placeholder = "作者（多人用、分开）";
+      authorIn.placeholder = "作者（用顿号分隔）";
       row.appendChild(authorIn);
 
-      var noteIn = el("input", "adm-input");
-      noteIn.type = "text";
+      var noteIn = el("textarea", "adm-input");
+      noteIn.rows = 1;
+      noteIn.setAttribute("aria-label", j.name + " " + label + " 的版本说明");
       noteIn.value = v.note || "";
-      noteIn.placeholder = "这一版改了什么（说明）";
+      noteIn.placeholder = "版本说明";
       row.appendChild(noteIn);
 
-      var save = el("button", "btn", "保存");
+      var author = authorIn.value, note = noteIn.value;
+      var draft = drafts.get(v.file);
+      if (draft) { authorIn.value = draft.author; noteIn.value = draft.note; }
+      function remember() {
+        if (authorIn.value === author && noteIn.value === note) drafts.delete(v.file);
+        else drafts.set(v.file, { author: authorIn.value, note: noteIn.value });
+        save.classList.toggle("changed", drafts.has(v.file));
+      }
+      authorIn.addEventListener("input", remember);
+      noteIn.addEventListener("input", remember);
+
+      var verActions = el("div", "adm-actions");
+      var save = el("button", "btn adm-save", "保存");
+      save.classList.toggle("changed", !!draft);
       save.type = "button";
       save.addEventListener("click", function () {
         api("version_meta", { file: v.file, author: authorIn.value, note: noteIn.value }).then(function (res) {
+          if (res.ok) drafts.delete(v.file);
           afterOp(res);
         });
       });
-      row.appendChild(save);
+      verActions.appendChild(save);
 
       var dl = el("a", "btn", "下载");
       dl.href = v.file.split("/").map(encodeURIComponent).join("/");
-      dl.setAttribute("download", (j.name || "作业集") + "_" + (v.label || "") + ".json");
-      row.appendChild(dl);
+      dl.setAttribute("download", ((v.name || j.name || "作业集") + "_" + (v.label || "")).replace(/[\\/:*?"<>|]/g, "") + ".json");
+      verActions.appendChild(dl);
 
-      var delV = el("button", "btn", "删除");
+      var delV = el("button", "btn adm-danger", "删除");
       delV.type = "button";
       delV.addEventListener("click", function () {
         if (j.versions.length <= 1) { toast("至少要留一个版本"); return; }
         if (!confirm("删除版本「" + (v.label || "") + "」？")) return;
         api("delete_version", { file: v.file, confirm: true }).then(afterOp);
       });
-      row.appendChild(delV);
+      verActions.appendChild(delV);
+      row.appendChild(verActions);
       wrap.appendChild(row);
     });
     return wrap;
@@ -526,54 +818,63 @@
     var log = $("op-log");
     if (!res || !res.ok) {
       toast((res && res.error) || "操作失败");
-      log.textContent = "❌ " + ((res && res.error) || "操作失败");
+      log.textContent = (res && res.error) || "操作失败";
       log.classList.add("err");
       return;
     }
     toast("完成");
     log.classList.remove("err");
-    log.textContent = "✅ " + (res.message || "完成") + "\n· 本地文件已改好，点右上角「首页预览」按 F5 就能看到效果";
+    log.textContent = (res.message || "完成") + "。刷新首页预览即可查看。";
     load();
-    runAudit();
   }
 
   // 仓库体检
-  var lastAuditIssues = [];
+  var auditSequence = 0;
   function runAudit() {
+    var request = ++auditSequence;
     var list = $("audit-list");
-    if (!list) return;
+    list.innerHTML = "";
+    renderEmptyGroups([]);
     $("audit-summary").textContent = "体检中…";
     fetch("/api/audit", { cache: "no-store" })
       .then(function (r) { return r.json(); })
       .then(function (res) {
-        list.innerHTML = "";
+        if (request !== auditSequence) return;
         if (!res || !res.ok) {
           $("audit-summary").textContent = "体检接口不可用（预览模式？）";
           return;
         }
         var issues = res.issues || [];
-        lastAuditIssues = issues;
         $("audit-summary").textContent = issues.length
           ? (res.error_count + " 个错误 / " + res.warn_count + " 个提醒")
-          : "没发现问题 ✓";
+          : "未发现问题";
         list.classList.toggle("err", res.error_count > 0);
         issues.forEach(function (i) {
           list.appendChild(el("div", null,
-            (i.level === "error" ? "✗ " : "! ") + i.path + " —— " + i.message));
+            i.path + "\n" + i.message));
         });
-        // 空阵型只在体检结果里能看到 → 重新渲染列表，把它们显示成可删除的条目
-        if (issues.some(function (i) { return i.kind === "empty-group"; })) renderCatalog();
+        renderEmptyGroups(issues);
       })
-      .catch(function () { $("audit-summary").textContent = "体检失败（服务没开？）"; });
+      .catch(function () {
+        if (request === auditSequence) $("audit-summary").textContent = "体检失败（服务没开？）";
+      });
   }
 
   // ---------- 上传 ----------
+  function decodeText(bytes) {
+    try { return new TextDecoder("utf-8", { fatal: true }).decode(bytes); }
+    catch (e) { return new TextDecoder("gb18030", { fatal: true }).decode(bytes); }
+  }
+
   function readFile(file) {
     return new Promise(function (resolve, reject) {
       var fr = new FileReader();
-      fr.onload = function () { resolve(String(fr.result || "")); };
+      fr.onload = function () {
+        try { resolve(decodeText(fr.result)); }
+        catch (e) { reject(new Error("请使用 UTF-8 或 GB18030 编码")); }
+      };
       fr.onerror = function () { reject(new Error("读取失败")); };
-      fr.readAsText(file, "utf-8");
+      fr.readAsArrayBuffer(file);
     });
   }
 
@@ -581,29 +882,39 @@
     var bin = atob(s || "");
     var bytes = new Uint8Array(bin.length);
     for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
-    return new TextDecoder("utf-8").decode(bytes);
+    return decodeText(bytes);
   }
 
   function queueJob(text, filename, data, sourceGroup, bundleItem) {
-    if (!data || !Array.isArray(data.tables) || !data.code) {
+    if (!data || (!Array.isArray(data.tables) && !(typeof data.code === "string" && data.code.trim()))) {
       toast(filename + "：缺少 tables / code 字段，不是有效的作业集 JSON。");
       return;
     }
+    if ("tables" in data && (!Array.isArray(data.tables) || data.tables.some(function (t) {
+      return !t || typeof t !== "object" || Array.isArray(t);
+    }))) {
+      toast(filename + "：策略表格式不正确");
+      return;
+    }
     var name = String((bundleItem && bundleItem.job) || data.name || filename.replace(/\.(json|txt)$/i, "")).trim();
-    var key = filename + "|" + name;
-    if (pending.some(function (x) { return x.key === key; })) {
+    var key = JSON.stringify([filename, name, sourceGroup, bundleItem && bundleItem.date,
+      bundleItem && bundleItem.author, bundleItem && bundleItem.note]);
+    if (pending.some(function (x) { return x.key === key && x.text === text; })) {
       toast(filename + "：已经加过了");
       return;
     }
     var warn = data.outer_pick ? "" : "无 outer_pick";
-    if (sourceGroup) warn = (warn ? warn + " · " : "") + "来自上架包：" + sourceGroup;
+    if (bundleItem) {
+      warn = (warn ? warn + " · " : "") + "上架包：" +
+        [sourceGroup || "未归入阵型", bundleItem.date, bundleItem.author, bundleItem.note].filter(Boolean).join(" · ");
+    }
     pending.push({
       key: key,
       filename: filename,
       text: text,
       job: name,
       code: data.code || "",
-      plants: (data.tables || []).length,
+      plants: Array.isArray(data.tables) ? data.tables.length : 0,
       warn: warn,
       mode: bundleItem ? (bundleItem.mode || "new") : "new",
       sourceGroup: sourceGroup || "",
@@ -614,38 +925,52 @@
     });
   }
 
+  function bundleGroup(p) {
+    // 空阵型不会出现在索引里。由服务端检查磁盘上的 _group.json，再决定是否补 g。
+    return folderName(p.sourceGroup);
+  }
+
+  function updateBundleFields() {
+    var hasBundle = pending.some(function (p) { return p.fromBundle; });
+    $("bundle-choice").hidden = !hasBundle;
+    if (!hasBundle) $("keep-bundle").checked = true;
+    $("upload-fields").hidden = hasBundle && $("keep-bundle").checked &&
+      pending.every(function (p) { return p.fromBundle; });
+  }
+
   function applyBundleDefaults() {
-    if (!pending.length) return;
+    // 只有用户主动切到统一填写时才填默认值，避免覆盖普通文件的设置。
+    if (!pending.length || !pending.every(function (p) { return p.fromBundle; })) return;
     var first = pending[0];
-    var sameGroup = pending.every(function (p) { return p.sourceGroup === first.sourceGroup; });
-    if (sameGroup && first.fromBundle) {
-      var sel = $("up-group");
-      var found = false;
-      for (var i = 0; i < sel.options.length; i++) {
-        if (sel.options[i].value === first.sourceGroup) { found = true; break; }
-      }
-      if (found) {
-        sel.value = first.sourceGroup;
-        $("up-newgroup").hidden = sel.value !== "__new__";
-      }
+    function common(key) {
+      return pending.every(function (p) { return p[key] === first[key]; }) ? first[key] : "";
     }
-    var sameDate = pending.every(function (p) { return p.bundleDate === first.bundleDate; });
-    if (first.bundleDate && sameDate) $("up-date").value = first.bundleDate;
-    var sameAuthor = pending.every(function (p) { return p.bundleAuthor === first.bundleAuthor; });
-    if (first.bundleAuthor && sameAuthor) $("up-author").value = first.bundleAuthor;
-    var sameNote = pending.every(function (p) { return p.bundleNote === first.bundleNote; });
-    if (first.bundleNote && sameNote) $("up-note").value = first.bundleNote;
+    var id = common("sourceGroup") && bundleGroup(first);
+    var sel = $("up-group");
+    sel.value = id;
+    if (sel.selectedIndex === -1) sel.value = "__new__";
+    $("up-newgroup").hidden = sel.value !== "__new__";
+    $("up-newgroup").value = sel.value === "__new__" ? id : "";
+    $("up-date").value = common("bundleDate") || today();
+    $("up-author").value = common("bundleAuthor");
+    $("up-note").value = common("bundleNote");
   }
 
   function addFiles(files) {
+    if ($("tool-root").disabled) return;
     var list = Array.prototype.slice.call(files || []).filter(function (f) { return /\.(json|txt)$/i.test(f.name); });
     if (!list.length) { toast("请选择 .json 作业集或上架包文件"); return; }
+    var generation = queueGeneration;
+    reading++;
+    $("do-upload").disabled = true;
     Promise.all(list.map(function (f) {
       return readFile(f).then(function (text) {
         var data = JSON.parse(text.replace(/^\uFEFF/, ""));
         return { file: f, text: text, data: data };
       }).catch(function (err) { return { file: f, error: err }; });
     })).then(function (rows) {
+      if (generation !== queueGeneration) return;
+      $("do-upload").disabled = --reading > 0;
       rows.forEach(function (r) {
         if (r.error) { toast(r.file.name + "：" + r.error.message); return; }
         if (r.data && r.data.format === "maapvz-jobset-bundle") {
@@ -668,12 +993,12 @@
         }
         queueJob(r.text, r.file.name, r.data, "", null);
       });
-      applyBundleDefaults();
       renderFiles();
     });
   }
 
   function renderFiles() {
+    updateBundleFields();
     var box = $("file-list");
     box.innerHTML = "";
     pending.forEach(function (p, i) {
@@ -687,7 +1012,7 @@
       row.appendChild(nameIn);
       row.appendChild(el("span", "adm-muted", p.filename + " · " + p.plants + " 张表"));
       if (p.warn) row.appendChild(el("span", "adm-badge warn", p.warn));
-      var rm = el("button", "btn", "移除");
+      var rm = el("button", "btn adm-danger", "移除");
       rm.type = "button";
       rm.addEventListener("click", function () {
         pending.splice(i, 1);
@@ -700,29 +1025,49 @@
 
   function doUpload() {
     var log = $("upload-log");
+    if (reading || $("tool-root").disabled) return;
     if (!pending.length) { toast("先拖入作业集文件"); return; }
     var groupVal = $("up-group").value;
-    if (groupVal === "__new__" && !$("up-newgroup").value.trim()) { toast("请填写新阵型名"); return; }
+    if (groupVal === "__new__") {
+      groupVal = groupId($("up-newgroup").value);
+      if (!groupVal && !$("upload-fields").hidden) { toast("请填写新阵型名"); return; }
+    }
     var payload = {
       group: groupVal,
-      newGroup: $("up-newgroup").value,
       date: $("up-date").value || today(),
       author: $("up-author").value,
       note: $("up-note").value,
-      mode: "new",
-      items: pending.map(function (p) {
-        return { filename: p.filename, job: p.job, mode: p.mode || "new", content_b64: b64(p.text) };
-      })
+      items: []
     };
+    for (var p of pending) {
+      var keep = p.fromBundle && $("keep-bundle").checked;
+      var group = keep ? bundleGroup(p) : groupVal;
+      if (keep && p.sourceGroup && !group) { toast("上架包里的阵型名无效"); return; }
+      var job = folderName(p.job);
+      // 老作业的显示名可能和目录不同。先按目录精确匹配，再按唯一的显示名迭代。
+      if (!p.fromBundle || p.mode === "iterate") {
+        var matches = catalog.jobs.filter(function (j) { return j.group === group; });
+        if (!matches.some(function (j) { return jobFolder(j) === job; })) {
+          matches = matches.filter(function (j) { return j.name === job; });
+          if (matches.length > 1) { toast("同阵型下有多个同名作业集，请填写目标目录名"); return; }
+          if (matches.length) job = jobFolder(matches[0]);
+        }
+      }
+      if (!validJob(group, job)) return;
+      var item = { filename: p.filename, job: job, mode: p.mode, content_b64: b64(p.text) };
+      if (keep) Object.assign(item, { group: group, date: p.bundleDate || today(),
+        author: p.bundleAuthor, note: p.bundleNote });
+      payload.items.push(item);
+    }
     log.classList.remove("err");
     log.textContent = "写入中…";
     api("upload", payload).then(function (res) {
       if (!res.ok) {
         log.classList.add("err");
-        log.textContent = "❌ " + (res.error || "写入失败");
+        log.textContent = res.error || "写入失败";
         return;
       }
-      var lines = ["✅ " + res.message];
+      var lines = [res.message];
       (res.written || []).forEach(function (w) {
         lines.push("· " + w.path + (w.changes && w.changes.length ? "（" + w.changes.join("；") + "）" : ""));
       });
@@ -732,14 +1077,24 @@
       renderFiles();
       $("up-note").value = "";
       load();
-      runAudit();
     });
   }
 
   // ---------- 事件 ----------
+  $("catalog-search").addEventListener("input", filterCatalog);
   $("pick").addEventListener("click", function () { $("file-input").click(); });
   $("file-input").addEventListener("change", function (ev) { addFiles(ev.target.files); ev.target.value = ""; });
-  $("clear-files").addEventListener("click", function () { pending = []; renderFiles(); });
+  $("clear-files").addEventListener("click", function () {
+    queueGeneration++;
+    reading = 0;
+    $("do-upload").disabled = false;
+    pending = [];
+    renderFiles();
+  });
+  $("keep-bundle").addEventListener("change", function () {
+    updateBundleFields();
+    if (!this.checked) applyBundleDefaults();
+  });
   $("drop").addEventListener("click", function (ev) {
     if (ev.target && ev.target.tagName === "BUTTON") return;
     $("file-input").click();
@@ -758,8 +1113,11 @@
   $("do-rebuild").addEventListener("click", function () {
     api("rebuild", {}).then(afterOp);
   });
-  $("do-reload").addEventListener("click", function () { load(); runAudit(); toast("已刷新"); });
-  $("do-audit").addEventListener("click", function () { runAudit(); toast("已重新体检"); });
+  $("retry").addEventListener("click", load);
+  $("do-reload").addEventListener("click", function () {
+    load().then(function (ok) { if (ok) toast("已刷新"); });
+  });
+  $("do-audit").addEventListener("click", runAudit);
   $("cleanup-empty").addEventListener("click", function () {
     if (!confirm("删掉 jobs/ 下所有空目录（删空的阵型 / 作业集留下的空壳）？不会动任何作业集文件。")) return;
     api("cleanup_empty", {}).then(afterOp);
@@ -767,18 +1125,6 @@
 
   $("up-date").value = today();
   load();
-  runAudit();
-
-  // 预览模式（只读）下 /api 会 403：给个明显提示，免得以为是自己点错了
-  fetch("/api/ping", { cache: "no-store" })
-    .then(function (r) { return r.json().catch(function () { return { ok: false }; }); })
-    .then(function (res) {
-      if (!res || !res.ok) {
-        var warn = $("preview-warn");
-        if (warn) warn.hidden = false;
-      }
-    })
-    .catch(function () {});
 })();
 </script>
 </body>

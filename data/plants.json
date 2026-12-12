@@ -155,7 +155,7 @@
     },
     {
         "name": "喇叭花",
-        "en": "Morningglory",
+        "en": "morningglory",
         "rarity": "橙",
         "rare": 4,
         "img": "static/plant/morningglory.webp"
@@ -1590,7 +1590,7 @@
     },
     {
         "name": "胡萝卜导弹车",
-        "en": "carrotLauncher",
+        "en": "carrotlauncher",
         "rarity": "蓝",
         "rare": 2,
         "img": "static/plant/carrotlauncher.webp"

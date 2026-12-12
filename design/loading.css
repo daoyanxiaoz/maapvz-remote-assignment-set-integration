@@ -1,0 +1,71 @@
+/* 顶部细条只响应站内页面跳转，不占据布局空间。 */
+html[data-nav-loading]::before {
+  content: "";
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 300;
+  height: 3px;
+  background: linear-gradient(90deg, var(--accent) 0 82%, var(--cool) 82% 97%, var(--warning) 97%);
+  transform-origin: left;
+  pointer-events: none;
+}
+.card:has(.nav-pending) { border-color: var(--accent); }
+.card .name a.nav-pending, .nav-link.nav-pending { color: var(--accent); }
+.enter-job.nav-pending { box-shadow: inset 0 0 0 2px var(--on-accent); }
+
+/* 奔跑的小鼠、两侧的像素尘和无确定百分比的进度格。 */
+#state-loading:not([hidden]) {
+  min-height: clamp(224px, 36vh, 352px);
+  padding: 24px 12px;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: 14px;
+  font-size: 14px;
+  letter-spacing: .06em;
+}
+.load-stage { position: relative; display: grid; justify-items: center; }
+.load-stage canvas {
+  display: block;
+  width: 64px;
+  height: 64px;
+  image-rendering: pixelated;
+}
+.load-stage:has(canvas)::before {
+  content: "";
+  width: 4px;
+  height: 4px;
+  position: absolute;
+  bottom: 24px;
+  left: 16px;
+  background: var(--cool);
+  box-shadow: -9px -8px var(--accent), 6px 5px var(--line), 102px -13px var(--warning), 111px -5px var(--line);
+}
+.load-cells {
+  width: 141px;
+  height: 7px;
+  background: repeating-linear-gradient(90deg, var(--line) 0 9px, transparent 9px 12px);
+  overflow: hidden;
+}
+.load-cells::before {
+  content: "";
+  display: block;
+  width: 9px;
+  height: 100%;
+  background: var(--cool);
+  box-shadow: 12px 0 var(--accent), 24px 0 var(--accent);
+  transform: translateX(48px);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html[data-nav-loading="moving"]:not(.motion-off)::before { animation: nav-fill 1.3s ease-out both; }
+  html[data-nav-loading="moving"]:not(.motion-off) .nav-pending.enter-job .ui-icon {
+    animation: nav-nudge .52s steps(4) infinite alternate;
+  }
+  .load-stage.running::before { animation: load-dust .5s steps(3) infinite; }
+  .load-stage.running .load-cells::before { animation: load-trail 1.2s steps(10) infinite; }
+}
+@keyframes nav-fill { from { transform: scaleX(.2); } to { transform: scaleX(.94); } }
+@keyframes nav-nudge { from { transform: translateX(0); } to { transform: translateX(4px); } }
+@keyframes load-dust { to { transform: translate(-6px,-3px); opacity: .3; } }
+@keyframes load-trail { from { transform: translateX(0); } to { transform: translateX(120px); } }

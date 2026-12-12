@@ -5,7 +5,7 @@
 目录约定（分三层，全部可自动发现，不需要人工维护索引）：
 
     jobs/
-      心塔/                              ← 总分组（同类型作业集放一起）
+      g心塔/                             ← 总分组（同类型作业集放一起）
         _group.json                      ← 可选：分组元数据 {name, desc, order, icon}
         失落原大火龙果/                    ← 作业集（一次新建 = 一个目录）
           2026-10-19/                    ← 版本目录（创建日期，建议 YYYY-MM-DD）
@@ -13,9 +13,7 @@
             作者.txt                       ← 作者名（首行有效）
             说明.txt                       ← 可选：这一版改了什么
 
-兼容写法（不用重排也能被认出来）：
-    jobs/未分组/某个作业集.json            → 分组 + 单版本
-    jobs/某个作业集.json                   → 未分组 + 单版本
+旧阵型目录也可以用 _group.json 标明身份，保留原有下载路径。
 
 本文件只依赖标准库，供 build_index.py / apply_inbox.py / publish.py 共用。
 """
@@ -221,13 +219,16 @@ def collect_plants(jobset):
             seen.add(n)
             names.append(n)
 
-    for t in jobset.get("tables") or []:
+    tables = jobset.get("tables")
+    if not isinstance(tables, list):
+        return []
+    for t in tables:
         if not isinstance(t, dict):
             continue
         for key in ("lineup", "boss_lineup"):
             lu = t.get(key)
-            if isinstance(lu, dict):
-                for p in lu.get("plants") or []:
+            if isinstance(lu, dict) and isinstance(lu.get("plants"), list):
+                for p in lu["plants"]:
                     add(p)
         for bkey in ("boardEarly", "boardLate"):
             board = t.get(bkey)
@@ -237,7 +238,7 @@ def collect_plants(jobset):
                 if not isinstance(row, list):
                     continue
                 for cell in row:
-                    entries = cell.get("value") if isinstance(cell, dict) else None
+                    entries = cell.get("value") if isinstance(cell, dict) else cell
                     if not isinstance(entries, list):
                         continue
                     for ent in entries:
@@ -245,6 +246,27 @@ def collect_plants(jobset):
                             plant = ent.get("plant") if isinstance(ent.get("plant"), dict) else {}
                             add(ent.get("label") or plant.get("name"))
     return names
+
+
+def costume_requirement(data, tables):
+    """和详情页一样，按实际出场植物逐表合并标注。未标注的作业集保留未知状态。"""
+    annotated = False
+    for table in tables:
+        if not isinstance(table, dict):
+            continue
+        sources = [obj.get(key) for obj in (data, table) for key in ("plant_meta", "plant_notes")]
+        for name in collect_plants({"tables": [table]}):
+            required = False
+            for notes in sources:
+                note = notes.get(name) if isinstance(notes, dict) else None
+                if not isinstance(note, dict):
+                    continue
+                annotated = True
+                if "costume" in note or "装扮" in note:
+                    required = bool(note.get("costume", note.get("装扮")))
+            if required:
+                return "required"
+    return "none" if annotated else None
 
 
 def job_fields(data, fallback_name="未命名作业集"):
@@ -277,12 +299,14 @@ def job_fields(data, fallback_name="未命名作业集"):
                 return
         worlds.append(s)
 
-    if isinstance(data.get("worlds"), list):
-        for x in data["worlds"]:
-            add_w(x)
     primary = data.get("world")
     if isinstance(primary, str):
         add_w(primary)
+    if isinstance(data.get("worlds"), list):
+        for x in data["worlds"]:
+            add_w(x)
+    # 仅有 sub_worlds 时，没有主世界。
+    primary_world = worlds[0] if worlds else None
     if isinstance(data.get("sub_worlds"), list):
         for x in data["sub_worlds"]:
             add_w(x)
@@ -291,11 +315,9 @@ def job_fields(data, fallback_name="未命名作业集"):
         "code": code,
         "name": name,
         "worlds": worlds,
-        "world_primary": primary.strip() if isinstance(primary, str) and primary.strip() else None,
+        "world_primary": primary_world,
         "tables": len(tables) if isinstance(tables, list) else 0,
     }
-    if not out["world_primary"] and worlds:
-        out["world_primary"] = worlds[0]
 
     if isinstance(data.get("tags"), list):
         tags = [str(t).strip() for t in data["tags"]
@@ -307,21 +329,25 @@ def job_fields(data, fallback_name="未命名作业集"):
         if isinstance(data.get(key), (int, float)):
             out[key] = data[key]
 
-    # 关卡覆盖（图层模型：levels 权威，空则退化为 [from_level, to_level)）
+    # 保留表序号，只有显式 levels / cover.picks 用于绘制覆盖条。
     coverage = []
     plants_max = 0
     if isinstance(tables, list):
         for t in tables:
             if not isinstance(t, dict):
+                coverage.append({})
                 continue
             cov = {}
             if isinstance(t.get("from_level"), (int, float)):
                 cov["from"] = t["from_level"]
             cov["to"] = t["to_level"] if isinstance(t.get("to_level"), (int, float)) else None
-            if isinstance(t.get("levels"), list) and t["levels"]:
-                cov["levels"] = t["levels"]
-            if cov.get("from") is not None:
-                coverage.append(cov)
+            levels = t.get("levels")
+            if not isinstance(levels, list) or not levels:
+                cover = t.get("cover")
+                levels = cover.get("picks") if isinstance(cover, dict) else None
+            if isinstance(levels, list) and levels:
+                cov["levels"] = levels
+            coverage.append(cov)
             lu = t.get("lineup")
             if isinstance(lu, dict) and isinstance(lu.get("plants"), list):
                 plants_max = max(plants_max, len([p for p in lu["plants"] if p]))
@@ -348,7 +374,8 @@ def job_fields(data, fallback_name="未命名作业集"):
         if et == "detect":
             out["end_desc"] = "识别收尾"
         elif et == "loops":
-            out["end_desc"] = "循环×%s收尾" % (first.get("endLoopCount") or "?")
+            loops = first.get("endLoopCount")
+            out["end_desc"] = "循环×%s收尾" % (loops if loops is not None else "?")
         elif et == "once":
             out["end_desc"] = "单次收尾"
         sp = first.get("supplyPicks")
@@ -362,13 +389,10 @@ def job_fields(data, fallback_name="未命名作业集"):
     if all_plants:
         out["plants"] = all_plants
 
-    # 装扮聚合：plant_notes 里任一 costume=true → required；有标注但都不需要 → none
-    notes = data.get("plant_notes")
-    if isinstance(notes, dict) and notes:
-        if any(isinstance(v, dict) and v.get("costume") for v in notes.values()):
-            out["costume"] = "required"
-        else:
-            out["costume"] = "none"
+    if isinstance(tables, list):
+        costume = costume_requirement(data, tables)
+        if costume:
+            out["costume"] = costume
     if isinstance(data.get("desc"), str) and data["desc"].strip():
         out["desc"] = data["desc"].strip()
     if isinstance(data.get("author"), (str, list)):
@@ -496,6 +520,9 @@ def classify_dir(dirpath, filenames):
     authors = []
     note = ""
 
+    # 维护页写入的标准文件优先，旧作者/备注文件仍原样保留。
+    canonical = {}
+
     def add_authors(text):
         for name in parse_authors(text):
             if name not in authors:
@@ -522,15 +549,48 @@ def classify_dir(dirpath, filenames):
             text = read_text(path).strip()
         except Exception:
             text = ""
+        if fname in ("作者.txt", "说明.txt"):
+            canonical[fname] = text
+            continue
         first_line = text.splitlines()[0].strip() if text else ""
         first_line = AUTHOR_PREFIX_RE.sub("", first_line).strip()
         if any(h in low for h in NOTE_HINTS):
-            note = note or first_line
+            note = note or text
         elif any(h in low for h in AUTHOR_HINTS):
             add_authors(text)
         elif first_line and not text.startswith("{"):
             add_authors(text)
-    return job_files, authors, note
+    if "作者.txt" in canonical:
+        authors = parse_authors(canonical["作者.txt"])
+    return job_files, authors, canonical.get("说明.txt", note)
+
+
+def is_group_dir(name):
+    """新目录使用 g 前缀。旧目录可通过 _group.json 显式标为阵型。"""
+    return (len(name) > 1 and name.startswith("g")) or os.path.isfile(
+        os.path.join(JOBS_DIR, name, "_group.json"))
+
+
+def group_id(value):
+    """保留已有阵型 ID，给直接输入的阵型名补前缀。"""
+    name = sanitize_component(value, "")
+    return name if not name or is_group_dir(name) else sanitize_component("g" + name)
+
+
+def validate_job_dir(group, name):
+    if not name or name.startswith("_"):
+        raise ValueError("作业集目录名不能为空或以下划线开头")
+    if not group and is_group_dir(name):
+        raise ValueError("作业集名「%s」会被识别为阵型目录，请更名" % name)
+
+
+def version_order(version):
+    # 同天的自动编号按数值排序，确保 _10 比 _9 更新。
+    label = version["label"]
+    suffix = re.fullmatch(r"(.+)_(\d+)", label)
+    if suffix and date_label_from(suffix[1]):
+        return version["date"], suffix[1], int(suffix[2])
+    return version["date"], label, 0
 
 
 def scan_jobs():
@@ -558,8 +618,7 @@ def scan_jobs():
 
         rel = os.path.relpath(dirpath, JOBS_DIR).replace(os.sep, "/").split("/")
 
-        # 第一层以 g 开头 = 阵型目录；其余一律当作业集目录
-        if len(rel[0]) > 1 and rel[0].startswith("g"):
+        if is_group_dir(rel[0]):
             group = rel[0]
             rest = rel[1:]
         else:
@@ -587,6 +646,9 @@ def scan_jobs():
                 "dir": "/".join(p for p in ("jobs", group, job_name) if p),
                 "versions": [],
             })
+            # GitHub Pages 上的文本使用 LF，忽略 Windows 检出时额外的 CR。
+            with open(os.path.join(dirpath, fname), "rb") as f:
+                size = len(f.read().replace(b"\r\n", b"\n"))
             rec["versions"].append({
                 "label": label,
                 "date": date,
@@ -595,14 +657,14 @@ def scan_jobs():
                 "authors": authors,
                 "author": "、".join(authors),
                 "note": note,
-                "size": os.path.getsize(os.path.join(dirpath, fname)),
+                "size": size,
                 "data": data,
                 "fields": fields,
             })
 
     out = []
     for rec in records.values():
-        rec["versions"].sort(key=lambda v: (v["date"], v["label"]), reverse=True)
+        rec["versions"].sort(key=version_order, reverse=True)
         out.append(rec)
     out.sort(key=lambda r: (r["group"], r["job"]))
     return out
@@ -782,7 +844,7 @@ def audit_jobs():
     for code, owners in by_code.items():
         if len(owners) > 1:
             first = sorted(owners)[0]
-            add("error", "dup-code", os.path.join(JOBS_DIR, first[1]),
+            add("error", "dup-code", os.path.join(JOBS_DIR, *first),
                 "code「%s」出现在多个作业集里：%s" % (
                     code, "；".join(sorted("%s → %s" % (g or "（不归入阵型）", j) for g, j in owners))))
 
@@ -792,7 +854,7 @@ def audit_jobs():
     for rec in recs:
         latest = rec["versions"][0]["fields"].get("name")
         if latest and latest.strip() and latest.strip() != rec["job"]:
-            add("warn", "name-mismatch", os.path.join(JOBS_DIR, rec["job"]),
+            add("warn", "name-mismatch", os.path.join(JOBS_DIR, rec["group"], rec["job"]),
                 "目录名「%s」与作业集里写的名称「%s」不一致" % (rec["job"], latest.strip()))
 
     # 7) 空阵型：只剩 _group.json、里面没有任何作业集（站点的阵型列表里看不到，只能在工具里删）

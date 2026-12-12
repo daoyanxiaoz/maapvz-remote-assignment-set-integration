@@ -35,8 +35,8 @@ import joblib
 MAX_BYTES = 8 * 1024 * 1024
 
 
-def decode_item(item):
-    """校验并解码一个上架项，返回 (group, job, date, filename, text, author, note)。"""
+def decode_item(item, batch_codes=None):
+    """校验并解码一个上架项，可同时检查本批次内的 code 冲突。"""
     if not isinstance(item, dict):
         raise ValueError("上架项不是对象")
 
@@ -44,10 +44,11 @@ def decode_item(item):
     if mode not in ("new", "iterate"):
         raise ValueError("mode 只能是 new / iterate，收到：%r" % mode)
 
-    group = joblib.sanitize_component(item.get("group"), "")
+    group = joblib.group_id(item.get("group"))
     job = joblib.sanitize_component(item.get("job"), "")
     if not job:
         raise ValueError("缺少作业集名 job")
+    joblib.validate_job_dir(group, job)
 
     date = joblib.date_label_from(item.get("date")) or joblib.today_label()
 
@@ -81,6 +82,9 @@ def decode_item(item):
         )
     if not joblib.looks_like_job(data):
         raise ValueError("作业集缺少 tables / code 字段")
+    if "tables" in data and (not isinstance(data["tables"], list)
+                             or any(not isinstance(t, dict) for t in data["tables"])):
+        raise ValueError("作业集的 tables 必须是策略表对象组成的数组")
 
     # “迭代”必须指向已存在的作业集，不能悄悄新建一份重复的
     if mode == "iterate" and not joblib.find_job(group, job):
@@ -105,12 +109,20 @@ def decode_item(item):
     if changes:
         text = json.dumps(data, ensure_ascii=False, indent=2) + "\n"
 
+    code = str(data.get("code") or "").strip()
+    if code and batch_codes is not None:
+        owner = (group, job)
+        previous = batch_codes.setdefault(code, owner)
+        if previous != owner:
+            raise ValueError("同一批文件里 code「%s」同时指向 %s 和 %s"
+                             % (code, "/".join(filter(None, previous)), "/".join(filter(None, owner))))
+
     # 落库文件名统一用「作业集名」，别让 jobs/gX/作业集/版本/ 里躺着一个 download(1).json
     filename = joblib.sanitize_component(job, "作业集") + ".json"
     # 作者可以有多个：逗号/顿号/分号/换行都行，落库时一行一个
     authors = joblib.parse_authors(item.get("author"))
-    author = "、".join(authors)[:200]
-    note = str(item.get("note") or "").strip()[:200]
+    author = "、".join(authors)
+    note = str(item.get("note") or "").strip()
     return group, job, date, filename, text, author, note, changes
 
 
@@ -129,24 +141,27 @@ def apply_bundle(path, dry_run=False):
     if not isinstance(items, list) or not items:
         return 0, ["%s：items 为空" % os.path.basename(path)]
 
-    ok = 0
+    # 整包校验通过才写入，否则部分成功后消费原包会丢失失败项，重传还会重复上架。
+    validated = []
+    batch_codes = {}
     errors = []
     for idx, item in enumerate(items, 1):
         try:
-            group, job, date, filename, text, author, note, changes = decode_item(item)
+            validated.append(decode_item(item, batch_codes))
         except Exception as e:
             errors.append("%s 第 %d 项：%s" % (os.path.basename(path), idx, e))
-            continue
+    if errors:
+        return 0, errors
+    for group, job, date, filename, text, author, note, changes in validated:
         for c in changes:
             print("[fix] %s：%s" % (job, c))
-        label = "%s/%s/%s" % (group, job, date)
+        label = "/".join(filter(None, (group, job, date)))
         if dry_run:
             print("[dry-run] 将写入 jobs/%s/%s" % (label, filename))
         else:
             target = joblib.place_version(group, job, date, filename, text, author, note)
             print("[ok] 已写入 %s" % os.path.relpath(target, joblib.ROOT).replace(os.sep, "/"))
-        ok += 1
-    return ok, errors
+    return len(validated), []
 
 
 def main(argv=None):

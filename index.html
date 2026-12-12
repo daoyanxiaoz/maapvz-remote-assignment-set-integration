@@ -4,99 +4,148 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>MAAPVZ 作业集分享站</title>
-<link rel="icon" href="img/logo.png">
+<link rel="icon" href="img/logo.png" type="image/png">
+<script src="design/theme.js"></script>
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="design/loading.css">
+<script src="design/mouse.js"></script>
+<script src="design/loading.js" defer></script>
+<link rel="stylesheet" href="catalog.css">
 </head>
 <body>
 
 <header class="topbar">
   <div class="topbar-inner">
     <a class="brand" href="index.html">
-      <img src="img/logo.png" alt="MAAPVZ"
-           onerror="this.hidden=true;document.getElementById('title-emoji').hidden=false">
-      <span id="title-emoji" hidden>🌻</span>
-      MAAPVZ 作业集分享站
-      <small>植物大战僵尸2 · 无尽模式</small>
+      <img src="img/logo.png" alt="" width="44" height="44">
+      <strong>MAAPVZ</strong>
     </a>
-    <nav>
-      <a class="nav-link active" href="index.html">首页</a>
+    <nav aria-label="主导航">
+      <a class="nav-link active" aria-current="page" href="index.html">作业库</a>
       <a class="nav-link" href="publish.html">上架作业集</a>
       <a class="nav-link" href="about.html">关于</a>
-      <a class="nav-link external" href="https://github.com/daoyanxiaoz/maapvz-remote-assignment-set-integration" target="_blank" rel="noopener">GitHub</a>
     </nav>
+    <div class="nav-tools">
+      <a class="external" href="https://github.com/daoyanxiaoz/maapvz-remote-assignment-set-integration" target="_blank" rel="noopener" aria-label="GitHub 仓库（新窗口）"><svg class="ui-icon" aria-hidden="true"><use href="design/pixel-icons.svg#github"></use></svg><span>GitHub</span></a>
+      <button id="theme-switch" type="button" aria-label="切换主题"><svg class="ui-icon" aria-hidden="true"><use href="design/pixel-icons.svg#sun"></use></svg><svg class="ui-icon" aria-hidden="true"><use href="design/pixel-icons.svg#moon"></use></svg></button>
+    </div>
   </div>
 </header>
 
-<div class="subbar">
-  <div class="subbar-inner">
-    <span class="desc">浏览、下载玩家分享的作业集，导入 MAAPVZ 编辑器即可使用</span>
-    <div class="stats">
-      <span class="badge">作业集 <b id="stat-count">-</b> 套</span>
-      <span class="badge">版本 <b id="stat-versions">-</b> 个</span>
-      <span class="badge">索引更新 <b id="stat-updated">-</b></span>
-    </div>
-    <div class="search-box">
-      <input id="search" type="search" placeholder="搜索名称 / code / 作者 / 阵型 / 标签…" autocomplete="off">
-    </div>
-  </div>
-</div>
-
-<main>
-  <div class="group-bar" id="group-bar" hidden>
-    <span class="filter-label">阵型</span>
-    <button class="group-chip on" id="group-all" type="button">全部（0）</button>
-    <div class="picker" id="group-picker">
-      <button class="group-chip picker-toggle" id="group-toggle" type="button">常见阵型 ▾</button>
-      <div class="picker-panel group-panel" id="group-panel" hidden>
-        <div class="picker-list group-list" id="group-list"></div>
+<section class="horizon" aria-labelledby="catalog-title">
+  <div id="home-scene" class="scene" aria-hidden="true"></div>
+  <div class="catalog-intro hero-inner">
+    <button class="motion-toggle" type="button" title="暂停场景动画" aria-label="暂停场景动画" hidden><svg class="ui-icon" aria-hidden="true"><use href="design/pixel-icons.svg#pause"></use></svg><svg class="ui-icon" aria-hidden="true"><use href="design/pixel-icons.svg#play"></use></svg></button>
+    <div class="library-title">
+      <h1 id="catalog-title">无尽作业库</h1>
+      <div class="results-heading" id="results-bar" aria-live="polite" aria-atomic="true" hidden>
+        <span><span id="result-title">共</span> <b id="result-count"></b> 套作业</span>
+        <span class="index-time"><b id="stat-versions"></b> 个版本</span>
       </div>
     </div>
+    <label class="search-box">
+      <svg class="ui-icon" aria-hidden="true"><use href="design/pixel-icons.svg#search"></use></svg>
+      <input id="search" type="search" placeholder="搜索作业、作者、标签或编号" aria-label="搜索作业集" autocomplete="off">
+      <kbd aria-hidden="true">/</kbd>
+    </label>
   </div>
-  <div class="group-desc" id="group-desc" hidden></div>
 
-  <div class="filter-bar" id="filter-bar" hidden>
-    <div class="filter-group" id="f-worlds" hidden>
-      <span class="filter-label">世界</span>
-      <span id="world-chips"></span>
+</section>
+
+<main class="catalog">
+  <section id="filter-bar" class="filters" aria-label="作业集筛选" hidden>
+    <div class="world-row" id="f-worlds" hidden>
+      <button type="button" class="rail-control prev" aria-controls="world-options" aria-label="上一组世界" disabled><svg class="ui-icon" aria-hidden="true"><use href="design/pixel-icons.svg#chevron"></use></svg></button>
+      <div id="world-options" role="group" aria-label="主世界，可多选" class="world-options">
+        <button id="world-all" class="f-chip on" aria-pressed="true" type="button">全部世界</button>
+        <span id="world-chips"></span>
+      </div>
+      <button type="button" class="rail-control next" aria-controls="world-options" aria-label="下一组世界"><svg class="ui-icon" aria-hidden="true"><use href="design/pixel-icons.svg#chevron"></use></svg></button>
     </div>
-    <div class="filter-group">
-      <span class="filter-label">植物</span>
-      <div class="picker" id="plant-picker">
-        <button class="picker-toggle" id="plant-toggle" type="button">全部植物 ▾</button>
-        <div class="picker-panel" id="plant-panel" hidden>
-          <input id="plant-search" type="search" placeholder="搜索植物名…" autocomplete="off">
-          <div class="picker-list" id="plant-list"></div>
+    <div class="filter-row">
+      <div class="filter-group" id="group-bar" hidden>
+        <div class="picker" id="group-picker"><svg class="ui-icon" aria-hidden="true"><use href="design/pixel-icons.svg#layers"></use></svg>
+          <button class="picker-toggle" id="group-toggle" type="button" aria-controls="group-panel" aria-expanded="false">全部阵型</button>
+          <div class="picker-panel group-panel" id="group-panel" hidden>
+            <div class="picker-list group-list" id="group-list"></div>
+          </div>
+        </div>
+      </div>
+      <div class="filter-group">
+        <div class="picker" id="plant-picker"><svg class="ui-icon" aria-hidden="true"><use href="design/pixel-icons.svg#sprout"></use></svg>
+          <button class="picker-toggle" id="plant-toggle" type="button" aria-controls="plant-panel" aria-expanded="false">全部植物</button>
+          <div class="picker-panel" id="plant-panel" hidden>
+            <input id="plant-search" type="search" placeholder="搜索植物名，可多选" aria-label="搜索植物" autocomplete="off">
+            <div class="picker-list" id="plant-list"></div>
+            <div class="picker-bottom">
+              <button class="quiet" id="clear-plants" type="button">清空选择</button>
+              <button class="btn primary" id="close-plants" type="button">完成</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="filter-group costume-filter">
+        <label class="choice">
+          <svg class="ui-icon" aria-hidden="true"><use href="design/pixel-icons.svg#shirt"></use></svg>
+          <select id="costume-tri" aria-label="装扮要求">
+            <option value="all">装扮不限</option>
+            <option value="none">无需装扮</option>
+            <option value="required">需要装扮</option>
+          </select>
+        </label>
+      </div>
+      <div class="result-tools">
+        <button type="button" id="reset" class="quiet" title="重置筛选" aria-label="重置筛选"><svg class="ui-icon" aria-hidden="true"><use href="design/pixel-icons.svg#reset"></use></svg><span>重置筛选</span></button>
+        <button type="button" id="only-favorites" aria-pressed="false" aria-label="只看收藏" title="只看收藏">
+          <svg class="ui-icon" aria-hidden="true"><use href="design/pixel-icons.svg#heart"></use></svg>
+          <span>收藏</span><b id="favorite-count"></b>
+        </button>
+        <label class="choice sort"><svg class="ui-icon" aria-hidden="true"><use href="design/pixel-icons.svg#sort"></use></svg>
+          <select id="sort-order" aria-label="作业集排序">
+            <option value="updated">最近更新</option>
+            <option value="versions">版本最多</option>
+            <option value="plants">植物最少</option>
+            <option value="name">名称排序</option>
+          </select>
+        </label>
+        <div class="view-switch" role="group" aria-label="显示方式">
+          <button type="button" title="卡片视图" aria-label="卡片视图" data-view="grid" aria-pressed="true"><svg class="ui-icon" aria-hidden="true"><use href="design/pixel-icons.svg#grid"></use></svg></button>
+          <button type="button" title="列表视图" aria-label="列表视图" data-view="list" aria-pressed="false"><svg class="ui-icon" aria-hidden="true"><use href="design/pixel-icons.svg#list"></use></svg></button>
         </div>
       </div>
     </div>
-    <div class="filter-group">
-      <span class="filter-label">装扮</span>
-      <div class="tri" id="costume-tri">
-        <button type="button" data-v="all" class="on">全部</button>
-        <button type="button" data-v="none">全无需装扮</button>
-        <button type="button" data-v="required">含需装扮植物</button>
-      </div>
-    </div>
-  </div>
+    <div class="group-desc" id="group-desc" hidden></div>
+  </section>
 
-  <div id="state-loading" class="state">加载中…</div>
+  <div id="state-loading" class="state" role="status">正在加载作业集…</div>
   <div id="state-error" class="state error" hidden>
-    作业集清单加载失败 😢<br><br>
+    作业集清单加载失败<br>
     <small id="error-detail"></small>
   </div>
-  <div id="state-empty" class="state" hidden>没有匹配的作业集，换个关键词或筛选条件试试？</div>
+  <div id="state-empty" class="state" hidden>
+    <svg class="ui-icon" aria-hidden="true"><use href="design/pixel-icons.svg#search"></use></svg>
+    <h3>没有匹配的作业集</h3><span>换个关键词试试，或</span><button type="button" class="quiet" id="clear-empty">清空所有条件</button>
+  </div>
   <div id="grid" class="grid"></div>
+  <div class="last-updated">索引更新于 <time id="stat-updated"></time></div>
 </main>
 
 <footer>
-  <div>
-    <a href="https://github.com/daoyanxiaoz/maapvz-remote-assignment-set-integration" target="_blank" rel="noopener">GitHub 仓库</a>
+  <div class="footer-inner">
+    <span>MAAPVZ 作业集分享站 · 植物大战僵尸 2 无尽模式</span>
+    <div>
+      <a href="index.html">首页</a>
+      <a href="https://github.com/daoyanxiaoz/MAAPVZ" target="_blank" rel="noopener">MAAPVZ 编辑器 <svg class="ui-icon" aria-hidden="true"><use href="design/pixel-icons.svg#external"></use></svg></a>
+      <a href="https://github.com/daoyanxiaoz/maapvz-remote-assignment-set-integration" target="_blank" rel="noopener">GitHub 仓库 <svg class="ui-icon" aria-hidden="true"><use href="design/pixel-icons.svg#external"></use></svg></a>
+    </div>
   </div>
-  <div>作业集格式由 <a href="https://github.com/daoyanxiaoz/MAAPVZ" target="_blank" rel="noopener">MAAPVZ</a> 编辑器导出</div>
 </footer>
 
-<div id="toast"></div>
+<div id="toast" role="status"></div>
 
+<script src="design/atlas.js"></script>
+<script src="job-media.js"></script>
+<script src="favorites.js"></script>
 <script>
 (function () {
   "use strict";
@@ -106,45 +155,53 @@
   var elEmpty = document.getElementById("state-empty");
   var elSearch = document.getElementById("search");
   var elToast = document.getElementById("toast");
+  var scenery = window.Atlas && Atlas.mount(document.getElementById("home-scene"), "全部世界");
   var jobs = [];
-  var PLANT_EN = {};    // 植物中文名 → 英文文件名
-  var PLANT_RARE = {};  // 植物中文名 → 稀有度 0~4（card_bg 底图）
+  var cards = new Map();
+  var sort = document.getElementById("sort-order");
+  var viewButtons = document.querySelectorAll("[data-view]");
+  var worldAll = document.getElementById("world-all");
   var toastTimer = null;
 
   // 筛选状态
   var fGroup = "";      // 选中的总分组（"" = 全部）
-  var fWorlds = {};     // 选中的世界
-  var fPlants = {};     // 选中的植物
+  var fWorlds = Object.create(null); // 选中的世界
+  var fPlants = Object.create(null); // 选中的植物
   var fCostume = "all"; // all | none | required
   var GROUPS = [];      // index.json 里的分组列表
-
-  // 世界 → 卡片顶部色带（worlds 空 → 不画）
-  var WORLD_BAND = [
-    ["埃及", "#d4a017"], ["海盗", "#2e86c1"], ["西部", "#b9770e"], ["未来", "#7b5aa6"],
-    ["功夫", "#c0392b"], ["黑暗", "#5d4a8a"], ["沙滩", "#e67e22"], ["冰河", "#5dade2"],
-    ["天空", "#7c95e8"], ["失落", "#b7950b"], ["摇滚", "#af4c8f"], ["恐龙", "#1e8449"],
-    ["摩登", "#707b7c"], ["蒸汽", "#9c640c"], ["复兴", "#8e44ad"], ["平安", "#cd6155"],
-    ["童话", "#ec87b8"], ["亚特兰蒂斯", "#148f77"], ["地宫", "#8c6239"], ["月球", "#2e4053"]
-  ];
-
-  function worldBand(worlds) {
-    if (Array.isArray(worlds)) {
-      for (var i = 0; i < worlds.length; i++) {
-        var w = String(worlds[i]);
-        for (var j = 0; j < WORLD_BAND.length; j++) {
-          if (w.indexOf(WORLD_BAND[j][0]) !== -1) return WORLD_BAND[j][1];
-        }
-      }
-    }
-    return null;
+  // 部分浏览器回退时重新加载页面。只在当前历史记录中保存筛选，不影响新打开的首页。
+  var saved = (history.state && history.state.filters) || {};
+  var favoritesOnly = !!saved.favorites;
+  var favoritesFilter = document.getElementById("only-favorites");
+  var saveTimer;
+  function rememberFilters() {
+    if (!jobs.length) return;
+    clearTimeout(saveTimer);
+    history.replaceState({ filters: {
+      order: sort.value, view: grid.classList.contains("compact") ? "list" : "grid",
+      query: elSearch.value, worlds: Object.keys(fWorlds),
+      plants: Object.keys(fPlants), costume: fCostume, favorites: favoritesOnly,
+      scroll: window.scrollY, rail: document.getElementById("world-options").scrollLeft
+    } }, "");
   }
-
-  // 覆盖条配色：草坪绿系深浅轮换（按表序）
-  var COV_SHADES = ["#5da130", "#86bd50", "#4a8527", "#a5d176", "#3c7023", "#6fb03e"];
+  document.addEventListener("click", function (ev) {
+    if (ev.target.closest("a[href]:not([download])")) rememberFilters();
+  });
+  window.addEventListener("pagehide", rememberFilters);
 
   // 内联 SVG 图标（静态字符串，非用户数据）
-  var SVG_COPY = '<svg viewBox="0 0 16 16"><path d="M4 2a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-1v1a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h1V2zm2 0v1h4a2 2 0 0 1 2 2v5a1 1 0 0 0 1-1V2a1 1 0 0 0-1-1H6a1 1 0 0 0-1 1h1zM3 4a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1h6a1 1 0 0 0 1-1V5a1 1 0 0 0-1-1H3z" transform="translate(1,1) scale(0.875)"/></svg>';
-  var SVG_LINK = '<svg viewBox="0 0 16 16"><path d="M6.5 9.5a3 3 0 0 0 4.24 0l3-3a3 3 0 1 0-4.24-4.24l-1.5 1.5a4.98 4.98 0 0 0-1.13 1.13 2.99 2.99 0 0 1 2.63-.62l1.5-1.5a2 2 0 1 1 2.83 2.83l-3 3a2 2 0 0 1-2.83-2.83l1-1a4.98 4.98 0 0 0-1.5 1.1l-1-1z"/><path d="M9.5 6.5a3 3 0 0 0-4.24 0l-3 3a3 3 0 1 0 4.24 4.24l1.5-1.5c.4-.4.8-.75 1.13-1.13a2.99 2.99 0 0 1-2.63.62l-1.5 1.5a2 2 0 1 1-2.83-2.83l3-3a2 2 0 0 1 2.83 2.83l-1 1c.5.4 1 .8 1.5 1.1l1-1z" transform="translate(0.2,0.2) scale(0.95)"/></svg>';
+  var SVG_COPY = '<svg class="ui-icon" aria-hidden="true"><use href="design/pixel-icons.svg#files"></use></svg>';
+  var SVG_LINK = '<svg class="ui-icon" aria-hidden="true"><use href="design/pixel-icons.svg#link"></use></svg>';
+
+  function icon(name) {
+    var svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+    var use = document.createElementNS(svg.namespaceURI, "use");
+    svg.setAttribute("class", "ui-icon");
+    svg.setAttribute("aria-hidden", "true");
+    use.setAttribute("href", "design/pixel-icons.svg#" + name);
+    svg.appendChild(use);
+    return svg;
+  }
 
   function showToast(text) {
     elToast.textContent = text;
@@ -161,11 +218,11 @@
       ta.style.opacity = "0";
       document.body.appendChild(ta);
       ta.select();
-      try { document.execCommand("copy"); showToast(okMsg); }
+      try { showToast(document.execCommand("copy") ? okMsg : "复制失败，请手动复制"); }
       catch (e) { showToast("复制失败，请手动复制"); }
       document.body.removeChild(ta);
     }
-    if (navigator.clipboard && window.isSecureContext) {
+    if (navigator.clipboard && navigator.clipboard.writeText && window.isSecureContext) {
       navigator.clipboard.writeText(text).then(
         function () { showToast(okMsg); },
         function () { fallback(); }
@@ -196,6 +253,7 @@
     b.type = "button";
     b.className = "icon-btn";
     b.title = title;
+    b.setAttribute("aria-label", title);
     b.innerHTML = svg; // 静态 SVG，非用户输入
     b.addEventListener("click", onClick);
     return b;
@@ -216,32 +274,19 @@
     return (Array.isArray(job.versions) && job.versions.length) ? job.versions[0] : null;
   }
 
-  function fileUrl(job) {
-    var v = latestVersion(job);
-    return v ? encPath(v.file) : "";
-  }
-
-  // 关卡覆盖条：图层规则 = 数组里先出现的表优先；levels 是权威覆盖，
-  // 空则退化为 [from, to) 连续区间；to=null → 到 MAX
+  // 与详情页一致：只画明确指定的关卡，重叠时先出现的表优先。
   function buildCoverageBar(coverage, maxLevel) {
     var frag = document.createDocumentFragment();
     var bar = el("div", "cov-bar");
-    frag.appendChild(bar);
     if (!Array.isArray(coverage) || !coverage.length) return frag;
-    var max = maxLevel || 149;
+    var max = Number.isInteger(maxLevel) && maxLevel > 0 && maxLevel <= 10000 ? maxLevel : 149;
     var owner = new Array(max + 1).fill(-1);
     coverage.forEach(function (c, ti) {
-      if (Array.isArray(c.levels) && c.levels.length) {
-        c.levels.forEach(function (lv) {
-          lv = Math.round(Number(lv));
-          if (lv >= 1 && lv <= max && owner[lv] === -1) owner[lv] = ti;
-        });
-      } else if (typeof c.from === "number") {
-        var t = (typeof c.to === "number") ? Math.min(c.to - 1, max) : max;
-        for (var u = Math.max(1, Math.round(c.from)); u <= t; u++) {
-          if (owner[u] === -1) owner[u] = ti;
-        }
-      }
+      if (!c || !Array.isArray(c.levels)) return;
+      c.levels.forEach(function (lv) {
+        lv = Number(lv);
+        if (Number.isInteger(lv) && lv >= 1 && lv <= max && owner[lv] === -1) owner[lv] = ti;
+      });
     });
     var u = 1;
     while (u <= max) {
@@ -252,70 +297,62 @@
         seg.className = "cov-seg";
         seg.style.left = ((u - 1) / max * 100) + "%";
         seg.style.width = ((v - u) / max * 100) + "%";
-        seg.style.background = COV_SHADES[o % COV_SHADES.length];
-        var c = coverage[o];
-        seg.title = "表" + (o + 1) + "：" + c.from + "~" +
-                    (typeof c.to === "number" ? (c.to - 1) : "MAX") + " 关";
+        seg.style.setProperty("--layer-index", String(o));
+        seg.title = "表" + (o + 1) + "：" + u + (v > u + 1 ? "~" + (v - 1) : "") + " 关";
         bar.appendChild(seg);
       }
       u = v;
     }
     var label = el("div", "cov-label");
     label.appendChild(el("span", null, "关卡覆盖"));
-    label.appendChild(el("span", null, "1 ~ " + max));
+    var covered = owner.filter(function (i) { return i >= 0; }).length;
+    label.appendChild(el("span", "cov-value", covered + " / " + max + " 关"));
     frag.appendChild(label);
+    frag.appendChild(bar);
     return frag;
   }
 
-  // 植物图标（稀有度底图垫底）；无图 → 文字块
   function plantSlot(name) {
     var slot = el("span", "plant-slot");
-    var rare = PLANT_RARE[name];
-    if (rare != null) {
-      slot.style.backgroundImage = "url(img/card_bg/rare_" + rare + ".webp)";
-    }
-    var en = PLANT_EN[name];
-    if (en) {
-      var img = document.createElement("img");
-      img.src = "img/plants/" + en + ".webp";
-      img.alt = String(name);
-      img.title = String(name);
-      img.loading = "lazy";
-      img.onerror = function () {
-        this.remove();
-        slot.appendChild(el("span", "plant-fallback", String(name).slice(0, 4)));
-      };
-      slot.appendChild(img);
-    } else {
-      slot.appendChild(el("span", "plant-fallback", String(name).slice(0, 4)));
-    }
+    slot.title = name;
+    var tile = el("span", "plant-tile");
+    var frame = JobMedia.frame(name);
+    if (frame) tile.style.setProperty("--frame", "url(" + frame + ")");
+    var img = JobMedia.plant(name);
+    function fallback() { tile.textContent = String(name).slice(0, 3); }
+    if (img) {
+      img.onerror = fallback;
+      tile.appendChild(img);
+    } else fallback();
+    slot.appendChild(tile);
+    slot.appendChild(el("span", "slot-name", name));
     return slot;
   }
 
   // —— 卡片三要素：基础信息 + 覆盖预览条 + 阵容植物图标排 ——
   function buildCard(job) {
-    var card = el("div", "card");
-    var band = worldBand(job.worlds);
-    if (band) card.style.setProperty("--band", band);
+    var card = el("article", "card");
+    var primary = primaryWorld(job);
+    var heading = el("div", "card-heading");
+    card.appendChild(heading);
+    heading.appendChild(Favorites.button(job.id, job.name || job.id, showToast));
 
     // 名称 = 详情页链接（作业集身份是「分组/名称」，不是 code）
-    var nameDiv = el("div", "name");
+    var nameDiv = el("h2", "name");
     var nameLink = el("a", null, job.name || job.code || job.id);
     nameLink.href = detailUrl(job);
     nameDiv.appendChild(nameLink);
-    card.appendChild(nameDiv);
+    heading.appendChild(nameDiv);
 
-    // code：名字下方小字 + 复制图标（最新的那一版）
-    var codeRow = el("div", "code-row");
-    codeRow.appendChild(el("span", "code-text", job.code || "（无 code）"));
     if (job.code) {
-      codeRow.appendChild(iconBtn(SVG_COPY, "复制 code", function () {
-        copyText(job.code, "已复制 code");
-      }));
+      var copy = iconBtn(SVG_COPY, "复制编号 " + job.code, function () {
+        copyText(job.code, "已复制编号 " + job.code);
+      });
+      copy.classList.add("copy-code");
+      nameDiv.appendChild(copy);
     }
-    card.appendChild(codeRow);
 
-    // 阵型标签（有阵型才显示）+ 主世界 + 作业集标签（紫色 #标签）
+    // 阵型、主世界和作者标签。
     var tagRow = el("div", "tags");
     var groupLabel = String(job.group_name || job.group || "").trim();
     if (job.group) {
@@ -325,14 +362,18 @@
       tagRow.appendChild(gTag);
     }
     // 世界只显示主世界：副世界是「这套方案也能用」的兼容信息，详情页里看
-    var primaryWorld = String(job.world_primary ||
-      (Array.isArray(job.worlds) && job.worlds.length ? job.worlds[0] : "") || "").trim();
-    if (primaryWorld && primaryWorld !== groupLabel) {
-      var wTag = el("span", "tag", primaryWorld);
+    if (primary && primary !== groupLabel) {
+      var wTag = el("span", "tag tag-world", primary);
+      if (window.Atlas) {
+        var mini = icon("world");
+        mini.classList.add("biome");
+        mini.firstChild.setAttribute("href", "design/biomes.svg#" + Atlas.biome(primary));
+        wTag.prepend(mini);
+      }
       if (Array.isArray(job.worlds) && job.worlds.length > 1) {
         wTag.title = "主世界（另有 " + (job.worlds.length - 1) + " 个副世界，详见详情页）";
       }
-      tagRow.appendChild(wTag);
+      tagRow.prepend(wTag);
     }
     if (Array.isArray(job.tags)) {
       job.tags.forEach(function (t) {
@@ -340,54 +381,74 @@
         if (name) tagRow.appendChild(el("span", "tag purple", "#" + name));
       });
     }
-    // 版本数徽标：点开详情页看历史版本
-    var vCount = Array.isArray(job.versions) ? job.versions.length : 1;
-    if (vCount > 1) {
-      var vTag = el("a", "tag tag-ver", "v" + vCount);
-      vTag.href = detailUrl(job);
-      vTag.title = "共 " + vCount + " 个版本（点开看历史）";
-      tagRow.appendChild(vTag);
-    }
-    if (tagRow.childNodes.length) card.appendChild(tagRow);
+    if (tagRow.childNodes.length) heading.prepend(tagRow);
 
-    // 关卡覆盖预览条
-    card.appendChild(buildCoverageBar(job.coverage, job.max_level));
+    var lineup = el("div", "lineup");
+    card.appendChild(lineup);
 
     // 阵容植物图标排（全量去重；空 = 编队换阵型）
     if (Array.isArray(job.plants) && job.plants.length) {
-      var strip = el("div", "plant-strip");
+      var strip = el("button", "plant-strip");
+      var total = job.plants.length;
+      strip.type = "button";
+      strip.setAttribute("aria-expanded", "false");
+      strip.setAttribute("aria-label", "查看 " + total + " 种植物的名称");
       job.plants.forEach(function (p) { strip.appendChild(plantSlot(p)); });
-      card.appendChild(strip);
+      if (total > 8) {
+        strip.classList.add("long");
+        strip.appendChild(el("span", "plant-more", "+" + (total - 7)));
+      }
+      strip.appendChild(el("span", "plant-less", "收起阵容"));
+      strip.addEventListener("click", function () {
+        var open = strip.classList.toggle("expanded");
+        strip.setAttribute("aria-expanded", String(open));
+        strip.setAttribute("aria-label", open ? job.plants.join("、") + "，点击收起" : "查看 " + total + " 种植物的名称");
+      });
+      lineup.appendChild(strip);
     } else {
-      card.appendChild(el("span", "deck-note", "编队换阵"));
+      lineup.appendChild(el("span", "deck-note", "编队换阵"));
     }
 
-    // 基础信息：作者（可多人）· 最新更新时间 · 版本数
+    var coverage = el("div", "coverage");
+    coverage.appendChild(buildCoverageBar(job.coverage, job.max_level));
+    if (coverage.childNodes.length) lineup.appendChild(coverage);
+
+    // 作者和更新时间
     var meta = el("div", "meta");
-    var parts = [];
     var authors = Array.isArray(job.authors) && job.authors.length
       ? job.authors.map(function (a) { return String(a == null ? "" : a).trim(); }).filter(Boolean)
       : (job.author ? [String(job.author).trim()] : []);
-    parts.push("作者：" + (authors.length ? authors.join("、") : "未知"));
-    parts.push("更新于 " + formatTime(job.updated));
-    if (vCount > 1) parts.push(vCount + " 个版本");
-    meta.appendChild(el("span", null, parts.join(" · ")));
-    if (job.desc) meta.appendChild(el("span", "desc", job.desc));
-    card.appendChild(meta);
+    var author = el("span", "byline", authors.join("、") || "未知作者");
+    author.title = "作者：" + author.textContent;
+    author.prepend(icon("user"));
+    var date = el("span", "updated", formatTime(job.updated).slice(0, 10));
+    date.title = "更新于 " + formatTime(job.updated);
+    date.prepend(icon("clock"));
+    meta.append(author, date);
+    if (Array.isArray(job.versions) && job.versions.length > 1) {
+      var vTag = el("a", "tag tag-ver", job.versions.length + " 个版本");
+      vTag.href = detailUrl(job) + "#j-ver-card";
+      vTag.title = "查看全部历史版本";
+      meta.appendChild(vTag);
+    }
+    heading.appendChild(meta);
+    if (job.desc) heading.appendChild(el("p", "desc", job.desc));
 
-    // 下载（最新版本，阳光黄）+ 详情/复制链接
+    // 下载最新版本、查看详情、复制链接
     var actions = el("div", "actions");
     var v = latestVersion(job);
     if (v) {
-      var dl = el("a", "btn primary", "下载 JSON");
+      var dl = el("a", "btn", "下载 JSON");
+      dl.prepend(icon("download"));
       dl.href = encPath(v.file);
       dl.setAttribute("download", (String(job.name || job.id).replace(/[\\/:*?"<>|]/g, "") || "作业集") +
-        "_" + (v.date || v.label || "latest") + ".json");
+        "_" + String(v.label || v.date || "latest").replace(/[\\/:*?"<>|]/g, "_") + ".json");
       actions.appendChild(dl);
     }
-    var detailBtn = el("a", "btn", "看详情");
+    var detailBtn = el("a", "btn primary enter-job", "查看详情");
+    detailBtn.appendChild(icon("next"));
     detailBtn.href = detailUrl(job);
-    actions.appendChild(detailBtn);
+    actions.prepend(detailBtn);
     if (v) {
       actions.appendChild(iconBtn(SVG_LINK, "复制下载链接", function () {
         copyText(new URL(encPath(v.file), location.href).href, "链接已复制");
@@ -408,7 +469,7 @@
   // 老数据只有单一 worlds 而没有 world_primary 时，退回那唯一一项。
   function primaryWorld(j) {
     var p = normWorld(j && j.world_primary != null ? j.world_primary : "").trim();
-    if (!p && j && Array.isArray(j.worlds) && j.worlds.length === 1) {
+    if (!p && j && !("world_primary" in j) && Array.isArray(j.worlds) && j.worlds.length === 1) {
       p = normWorld(j.worlds[0]).trim();
     }
     return p;
@@ -419,11 +480,11 @@
     var p = primaryWorld(j);
     if (w === "__none__") return !p;
     if (!p) return false;
-    var key = normWorld(w);
-    return p === key || p.indexOf(key) !== -1 || key.indexOf(p) !== -1;
+    return p === w;
   }
 
   function passFilters(j) {
+    if (favoritesOnly && !Favorites.has(j.id)) return false;
     // 分组：目录名就是分组，单选
     if (fGroup && String(j.group) !== fGroup) return false;
     // 世界：选了才过滤，按「主世界」匹配（理由见 setupFilters 的注释）
@@ -444,41 +505,117 @@
     return true;
   }
 
-  function render() {
-    var q = elSearch.value.trim().toLowerCase();
+  function updateFavorites() {
+    var count = jobs.filter(function (j) { return Favorites.has(j.id); }).length;
+    document.getElementById("favorite-count").textContent = count;
+    favoritesFilter.setAttribute("aria-pressed", String(favoritesOnly));
+    favoritesFilter.title = (favoritesOnly ? "取消只看收藏" : "只看收藏") + "（" + count + " 套）";
+    return count;
+  }
+  favoritesFilter.addEventListener("click", function () {
+    favoritesOnly = !favoritesOnly;
+    render();
+  });
+  window.addEventListener("favoriteschange", function () {
+    if (!jobs.length) return;
+    if (!favoritesOnly) { updateFavorites(); return; }
+    var focus = document.activeElement;
+    render();
+    if (focus && focus.classList.contains("favorite")) {
+      (focus.isConnected ? focus : favoritesFilter).focus({preventScroll:true});
+    }
+  });
+
+  function render(event) {
+    var q = normWorld(elSearch.value.trim()).toLowerCase();
+    var selected = Object.keys(fWorlds);
+    if (scenery) scenery.select(selected);
     var list = jobs.filter(function (j) {
       if (!passFilters(j)) return false;
       if (!q) return true;
-      var hay = [j.name, j.code, j.author, j.desc, j.group,
-                 (Array.isArray(j.tags) ? j.tags.join(" ") : ""),
-                 (Array.isArray(j.worlds) ? j.worlds.join(" ") : ""),
+      // 导出文件常把所有其它世界列为副世界，全文搜索也只匹配主世界。
+      var hay = [j.name, j.id, j.code, j.author, j.desc, j.group, j.group_name, primaryWorld(j),
+                 (Array.isArray(j.tags) ? j.tags.map(function (t) { return "#" + t; }).join(" ") : ""),
                  (Array.isArray(j.versions) ? j.versions.map(function (v) {
-                   return (v.author || "") + " " + (v.label || "") + " " + (v.note || "");
+                   return [v.name, v.code, v.author, v.label, v.note].join(" ");
                  }).join(" ") : "")]
         .filter(Boolean).join("\n").toLowerCase();
-      return hay.indexOf(q) !== -1;
+      return normWorld(hay).indexOf(q) !== -1;
     });
-    grid.innerHTML = "";
-    list.forEach(function (j) { grid.appendChild(buildCard(j)); });
+    if (sort.value === "versions") list.sort(function (a, b) { return b.version_count - a.version_count; });
+    if (sort.value === "plants") list.sort(function (a, b) { return (a.plants || []).length - (b.plants || []).length; });
+    if (sort.value === "name") list.sort(function (a, b) { return a.name.localeCompare(b.name, "zh-CN"); });
+    var favoriteCount = updateFavorites();
+    var filtered = !!(q || fGroup || favoritesOnly || selected.length || Object.keys(fPlants).length || fCostume !== "all");
+    document.getElementById("result-title").textContent = filtered ? "找到" : "共";
+    document.getElementById("result-count").textContent = list.length;
+    document.getElementById("stat-versions").textContent = list.reduce(function (total, job) {
+      return total + (Array.isArray(job.versions) ? job.versions.length : 0);
+    }, 0);
+    document.getElementById("reset").disabled = !filtered;
+    worldAll.classList.toggle("on", !Object.keys(fWorlds).length);
+    worldAll.setAttribute("aria-pressed", String(!Object.keys(fWorlds).length));
+    var fragment = document.createDocumentFragment();
+    list.forEach(function (j) {
+      if (!cards.has(j)) cards.set(j, buildCard(j));
+      fragment.appendChild(cards.get(j));
+    });
+    grid.replaceChildren(fragment);
     elEmpty.hidden = list.length !== 0;
+    if (event && event.type === "input") {
+      clearTimeout(saveTimer);
+      saveTimer = setTimeout(rememberFilters, 160);
+    } else {
+      rememberFilters();
+    }
+    if (!list.length && jobs.length) {
+      var noFavorites = favoritesOnly && !favoriteCount;
+      elEmpty.querySelector("use").setAttribute("href", "design/pixel-icons.svg#" + (noFavorites ? "heart-outline" : "search"));
+      elEmpty.querySelector("h3").textContent = noFavorites ? "还没有收藏的作业" : "没有匹配的作业集";
+      elEmpty.querySelector("span").textContent = noFavorites ? "点击作业上的爱心，就能在这里找到它。" : "换个关键词试试，或";
+      document.getElementById("clear-empty").textContent = noFavorites ? "浏览全部作业" : "清空所有条件";
+    }
   }
 
-  // —— 总分组：目录名即分组；收进「常见阵型」下拉，避免一排 chip 把页面撑臃肿 ——
-  var groupItemEls = {};
+  // 阵型和植物下拉框
+  var groupItemEls = Object.create(null);
+
+  function setPicker(picker, open) {
+    var panel = picker.querySelector(".picker-panel");
+    panel.hidden = !open;
+    picker.querySelector(".picker-toggle").setAttribute("aria-expanded", String(open));
+  }
+
+  function closeOtherPickers(ev) {
+    document.querySelectorAll(".picker").forEach(function (picker) {
+      if (!picker.contains(ev.target)) setPicker(picker, false);
+    });
+  }
+  document.addEventListener("click", closeOtherPickers);
+  document.addEventListener("focusin", closeOtherPickers);
+  document.addEventListener("keydown", function (ev) {
+    if (ev.key !== "Escape") return;
+    var panel = document.querySelector(".picker-panel:not([hidden])");
+    if (!panel) return;
+    ev.preventDefault();
+    var picker = panel.closest(".picker");
+    setPicker(picker, false);
+    picker.querySelector(".picker-toggle").focus();
+  });
 
   function setGroup(id, push) {
     fGroup = (id && GROUPS.some(function (g) { return g.id === id; })) ? id : "";
-    var allBtn = document.getElementById("group-all");
-    if (allBtn) allBtn.classList.toggle("on", !fGroup);
     Object.keys(groupItemEls).forEach(function (k) {
       groupItemEls[k].classList.toggle("on", k === fGroup);
+      groupItemEls[k].setAttribute("aria-pressed", String(k === fGroup));
     });
     var g = null;
     GROUPS.forEach(function (x) { if (x.id === fGroup) g = x; });
 
     // 下拉按钮显示当前选的阵型，便于一眼看出过滤状态
     var toggle = document.getElementById("group-toggle");
-    if (toggle) toggle.textContent = (g ? g.name : "常见阵型") + " ▾";
+    toggle.textContent = g ? g.name : "全部阵型";
+    toggle.classList.toggle("selected", !!g);
 
     var desc = document.getElementById("group-desc");
     if (desc) {
@@ -500,22 +637,18 @@
   function setupGroups() {
     var bar = document.getElementById("group-bar");
     var list = document.getElementById("group-list");
-    var allBtn = document.getElementById("group-all");
     var toggle = document.getElementById("group-toggle");
     var panel = document.getElementById("group-panel");
-    if (!bar || !list || !allBtn || !toggle || !panel) return;
-
-    allBtn.textContent = "全部（" + jobs.length + "）";
-    allBtn.addEventListener("click", function () { setGroup(""); });
-
     list.innerHTML = "";
     function addItem(id, label, title) {
-      var item = el("div", "picker-item" + (fGroup === id ? " on" : ""));
+      var item = el("button", "picker-item" + (fGroup === id ? " on" : ""));
+      item.type = "button";
       item.appendChild(el("span", null, label));
       if (title) item.title = title;
       item.addEventListener("click", function () {
         setGroup(id);
-        panel.hidden = true;
+        setPicker(toggle.parentElement, false);
+        toggle.focus();
       });
       groupItemEls[id] = item;
       list.appendChild(item);
@@ -525,13 +658,8 @@
       addItem(g.id, g.name + "（" + g.count + "）", g.desc || "");
     });
 
-    toggle.addEventListener("click", function (ev) {
-      ev.stopPropagation();
-      panel.hidden = !panel.hidden;
-    });
-    document.addEventListener("click", function (ev) {
-      var picker = document.getElementById("group-picker");
-      if (picker && !picker.contains(ev.target)) panel.hidden = true;
+    toggle.addEventListener("click", function () {
+      setPicker(toggle.parentElement, panel.hidden);
     });
     bar.hidden = false;
   }
@@ -542,13 +670,24 @@
     // 其余全部世界」（导出时按全量世界列表补齐），因此 index.json 里 worlds 的并集
     // 几乎人人都是 17 个世界 —— 按并集筛选，点任何世界都会命中 20+ 个作业集，等于没筛。
     // 主世界（world_primary）才是唯一有区分度的世界信息，所以 chips 也随之按数据生成。
-    // 末尾「无」命中未标注主世界的作业集。
+    // 末尾单列未标注主世界的作业集。
     var WORLDS = ["神秘埃及","海盗港湾","狂野西部","功夫世界","未来世界","黑暗时代",
                   "巨浪沙滩","冰河世界","天空之城","失落之城","摇滚年代","恐龙危机",
                   "摩登世界","蒸汽时代","复兴时代","童话世界","地宫无尽"];
     var box = document.getElementById("f-worlds");
+    var rail = document.getElementById("world-options");
+    function decorate(button, name, count) {
+      var art = icon("world");
+      art.classList.add("biome");
+      if (window.Atlas) art.firstChild.setAttribute("href", "design/biomes.svg#" + Atlas.biome(name));
+      var label = el("span", "world-name", name);
+      button.append(art, label);
+      button.setAttribute("aria-label", name + "，" + count + " 套作业");
+    }
+    worldAll.textContent = "";
+    decorate(worldAll, "全部世界", jobs.length);
     var chips = document.getElementById("world-chips");
-    var wcount = {};
+    var wcount = Object.create(null);
     var order = [];
     jobs.forEach(function (j) {
       var p = primaryWorld(j);
@@ -560,23 +699,54 @@
       var ia = WORLDS.indexOf(a), ib = WORLDS.indexOf(b);
       return (ia < 0 ? WORLDS.length : ia) - (ib < 0 ? WORLDS.length : ib);
     });
-    if (wcount.__none__) order.push("无");
-    order.forEach(function (w) {
-      var key = w === "无" ? "__none__" : w;
-      var c = el("button", "f-chip", w);
+    if (wcount.__none__) order.push("__none__");
+    order.forEach(function (key) {
+      var c = el("button", "f-chip");
+      decorate(c, key === "__none__" ? "未标注" : key, wcount[key]);
       c.type = "button";
-      c.title = (w === "无" ? "未标注主世界的作业集" : "主世界：" + w) +
+      if (Array.isArray(saved.worlds) && saved.worlds.includes(key)) {
+        fWorlds[key] = 1;
+        c.classList.add("on");
+      }
+      c.setAttribute("aria-pressed", String(!!fWorlds[key]));
+      c.title = (key === "__none__" ? "未标注主世界的作业集" : "主世界：" + key) +
                 "（共 " + wcount[key] + " 个作业集）";
       c.addEventListener("click", function () {
         if (fWorlds[key]) { delete fWorlds[key]; c.classList.remove("on"); }
         else { fWorlds[key] = 1; c.classList.add("on"); }
+        c.setAttribute("aria-pressed", String(!!fWorlds[key]));
+        if (c.offsetLeft < rail.scrollLeft || c.offsetLeft + c.offsetWidth > rail.scrollLeft + rail.clientWidth) {
+          rail.scrollLeft = c.offsetLeft;
+        }
+        arrows();
         render();
       });
       chips.appendChild(c);
     });
     box.hidden = false;
-
-    // 标签不再做筛选：作业集自带标签直接以紫色 #标签 铺在卡片上，并参与搜索
+    var prev = box.querySelector(".prev"), next = box.querySelector(".next");
+    function arrows() {
+      prev.disabled = rail.scrollLeft < 2;
+      next.disabled = rail.scrollWidth - rail.clientWidth - rail.scrollLeft < 2;
+      var picked = chips.querySelectorAll(".on");
+      var last = picked[picked.length - 1];
+      prev.classList.toggle("has-pick", !prev.disabled && !!last && picked[0].offsetLeft < rail.scrollLeft - 1);
+      next.classList.toggle("has-pick", !next.disabled && !!last && last.offsetLeft + last.offsetWidth > rail.scrollLeft + rail.clientWidth + 1);
+    }
+    function page(direction) {
+      rail.scrollBy({left: direction * (rail.clientWidth - 44), behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth"});
+    }
+    prev.addEventListener("click", function () { page(-1); });
+    next.addEventListener("click", function () { page(1); });
+    rail.addEventListener("scroll", arrows, { passive: true });
+    if (window.ResizeObserver) new ResizeObserver(arrows).observe(rail);
+    else window.addEventListener("resize", arrows);
+    requestAnimationFrame(function () {
+      var picked = chips.querySelector(".on");
+      if (Number.isFinite(saved.rail)) rail.scrollLeft = saved.rail;
+      else if (picked) rail.scrollLeft = picked.offsetLeft - worldAll.offsetLeft;
+      arrows();
+    });
 
     // 植物多选（可搜索）
     var plantSet = [];
@@ -593,86 +763,131 @@
 
     function refreshToggle() {
       var n = Object.keys(fPlants).length;
-      toggle.textContent = n ? ("已选 " + n + " 种植物 ▾") : "全部植物 ▾";
+      toggle.textContent = n ? ("植物 · " + n) : "全部植物";
+      toggle.classList.toggle("selected", n > 0);
+      toggle.title = Object.keys(fPlants).join("、");
+      document.getElementById("clear-plants").disabled = !n;
     }
+    if (Array.isArray(saved.plants)) saved.plants.forEach(function (p) {
+      if (plantSet.includes(p)) fPlants[p] = 1;
+    });
+    refreshToggle();
     function renderList() {
       var q = psearch.value.trim();
       plist.innerHTML = "";
       plantSet.forEach(function (p) {
         if (q && p.indexOf(q) === -1) return;
-        var item = el("div", "picker-item" + (fPlants[p] ? " on" : ""));
-        var en = PLANT_EN[p];
-        if (en) {
-          var img = document.createElement("img");
-          img.src = "img/plants/" + en + ".webp";
+        var item = el("button", "picker-item" + (fPlants[p] ? " on" : ""));
+        item.type = "button";
+        item.setAttribute("aria-pressed", String(!!fPlants[p]));
+        var img = JobMedia.plant(p);
+        if (img) {
           img.alt = "";
-          img.loading = "lazy";
-          img.onerror = function () { this.remove(); };
+          img.onerror = function () { img.remove(); };
           item.appendChild(img);
         }
         item.appendChild(el("span", null, p));
         item.addEventListener("click", function () {
           if (fPlants[p]) delete fPlants[p]; else fPlants[p] = 1;
           item.classList.toggle("on");
+          item.setAttribute("aria-pressed", String(!!fPlants[p]));
           refreshToggle();
           render();
         });
         plist.appendChild(item);
       });
+      if (!plist.childNodes.length) plist.appendChild(el("span", "picker-empty", "没有匹配的植物"));
     }
     toggle.addEventListener("click", function () {
-      panel.hidden = !panel.hidden;
-      if (!panel.hidden) { renderList(); psearch.focus(); }
+      setPicker(toggle.parentElement, panel.hidden);
+      if (!panel.hidden) { psearch.value = ""; renderList(); psearch.focus(); }
     });
     psearch.addEventListener("input", renderList);
-    document.addEventListener("click", function (ev) {
-      var picker = document.getElementById("plant-picker");
-      if (!picker.contains(ev.target)) panel.hidden = true;
-    });
 
     // 装扮三态
     var tri = document.getElementById("costume-tri");
-    tri.addEventListener("click", function (ev) {
-      var b = ev.target.closest("button");
-      if (!b) return;
-      fCostume = b.getAttribute("data-v");
-      tri.querySelectorAll("button").forEach(function (x) { x.classList.remove("on"); });
-      b.classList.add("on");
+    function setCostume(value) {
+      fCostume = value === "none" || value === "required" ? value : "all";
+      tri.value = fCostume;
+      tri.parentElement.classList.toggle("selected", fCostume !== "all");
+    }
+    setCostume(saved.costume);
+    tri.addEventListener("change", function () {
+      setCostume(tri.value);
       render();
     });
 
+    function clearWorlds() {
+      rail.scrollLeft = 0;
+      fWorlds = Object.create(null);
+      chips.querySelectorAll(".on").forEach(function (c) {
+        c.classList.remove("on");
+        c.setAttribute("aria-pressed", "false");
+      });
+      arrows();
+    }
+    function clearPlants() {
+      fPlants = Object.create(null);
+      psearch.value = "";
+      refreshToggle();
+      if (!panel.hidden) renderList();
+    }
+    worldAll.addEventListener("click", function () { clearWorlds(); render(); });
+    document.getElementById("clear-plants").addEventListener("click", function () { clearPlants(); render(); });
+    document.getElementById("close-plants").addEventListener("click", function () {
+      setPicker(toggle.parentElement, false);
+      toggle.focus();
+    });
+    function reset() {
+      elSearch.value = "";
+      favoritesOnly = false;
+      clearPlants();
+      clearWorlds();
+      setCostume("all");
+      setGroup("");
+    }
+    document.getElementById("reset").addEventListener("click", reset);
+    document.getElementById("clear-empty").addEventListener("click", reset);
     document.getElementById("filter-bar").hidden = false;
   }
 
-  elSearch.addEventListener("input", render);
-
+  function setView(view) {
+    grid.classList.toggle("compact", view === "list");
+    viewButtons.forEach(function (btn) { btn.setAttribute("aria-pressed", String(view === btn.dataset.view)); });
+  }
+  viewButtons.forEach(function (btn) {
+    btn.addEventListener("click", function () { setView(btn.dataset.view); rememberFilters(); });
+  });
+  setView(saved.view === "list" ? "list" : "grid");
+  if (saved.order) sort.value = saved.order;
+  sort.addEventListener("change", render);
+  document.addEventListener("keydown", function (ev) {
+    if (ev.key !== "/" || ev.ctrlKey || ev.metaKey || ev.altKey || ev.target.closest("input, select, textarea")) return;
+    ev.preventDefault();
+    elSearch.focus();
+    elSearch.select();
+  });
+  if (typeof saved.query === "string") elSearch.value = saved.query;
   Promise.all([
-    fetch("index.json", { cache: "no-store" }),
+    fetch("index.json", { cache: "no-store" }).then(function (r) {
+      if (!r.ok) throw new Error("HTTP " + r.status);
+      return r.json();
+    }),
     fetch("data/plants.json", { cache: "no-store" })
+      .then(function (r) { return r.ok ? r.json() : []; })
+      .catch(function () { return []; })
   ])
-    .then(function (rs) {
-      if (!rs[0].ok) throw new Error("HTTP " + rs[0].status);
-      return Promise.all([rs[0].json(), rs[1].ok ? rs[1].json() : []]);
-    })
     .then(function (pair) {
-      var data = pair[0], plants = pair[1];
-      if (Array.isArray(plants)) {
-        plants.forEach(function (p) {
-          if (p && p.name) {
-            if (p.en) PLANT_EN[p.name] = p.en;
-            if (p.rare != null) PLANT_RARE[p.name] = p.rare;
-          }
-        });
-      }
-      jobs = Array.isArray(data.jobs) ? data.jobs : [];
+      var data = pair[0];
+      JobMedia.register(pair[1]);
+      if (!data || !Array.isArray(data.jobs)) throw new Error("清单缺少 jobs 数组");
+      jobs = data.jobs;
       GROUPS = Array.isArray(data.groups) ? data.groups : [];
-      document.getElementById("stat-count").textContent =
-        data.count != null ? data.count : jobs.length;
-      document.getElementById("stat-versions").textContent =
-        data.version_count != null ? data.version_count : jobs.length;
       document.getElementById("stat-updated").textContent = formatTime(data.updated);
       elLoading.hidden = true;
+      elSearch.addEventListener("input", render);
       if (jobs.length) {
+        document.getElementById("results-bar").hidden = false;
         setupGroups();
         setupFilters();
         var want = "";
@@ -680,7 +895,9 @@
           want = new URLSearchParams(location.search).get("group") || "";
         } catch (e) { want = ""; }
         setGroup(want, false);
+        if (saved.scroll > 0 && !location.hash) window.scrollTo(0, saved.scroll);
       } else {
+        elEmpty.textContent = "暂时没有收录的作业集";
         render();
       }
     })

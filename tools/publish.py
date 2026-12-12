@@ -34,7 +34,7 @@ def cmd_list():
 def main(argv=None):
     parser = argparse.ArgumentParser(description="把作业集文件上架到 jobs/ 目录树")
     parser.add_argument("file", nargs="?", help="作业集 JSON 文件路径")
-    parser.add_argument("--group", help="总分组（不存在会自动创建），默认用主世界")
+    parser.add_argument("--group", help="阵型名（不存在会自动创建），默认不归入阵型")
     parser.add_argument("--job", help="作业集名（目录名），默认用作业集自带 name")
     parser.add_argument("--author", default="", help="作者名，多人用、分开（写进 作者.txt，一行一个）")
     parser.add_argument("--date", default="", help="版本日期 YYYY-MM-DD，默认今天")
@@ -63,8 +63,13 @@ def main(argv=None):
         return 1
 
     fields = joblib.job_fields(data, fallback_name=os.path.splitext(os.path.basename(path))[0])
-    group = args.group or ""          # 不传 --group 就「不归入阵型」
-    job = args.job or fields.get("name") or os.path.splitext(os.path.basename(path))[0]
+    group = joblib.group_id(args.group)
+    job = joblib.sanitize_component(args.job or fields.get("name") or os.path.splitext(os.path.basename(path))[0], "")
+    try:
+        joblib.validate_job_dir(group, job)
+    except ValueError as e:
+        print("[error] %s" % e)
+        return 1
     date = joblib.date_label_from(args.date) or joblib.today_label()
 
     # 同一个 code 不能出现在两个不同作业集里；否则会造出“看起来一模一样”的重复作业集

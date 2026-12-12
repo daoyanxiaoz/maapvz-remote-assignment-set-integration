@@ -4,100 +4,106 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>关于与维护指南 · MAAPVZ 作业集分享站</title>
-<link rel="icon" href="img/logo.png">
+<link rel="icon" href="img/logo.png" type="image/png">
+<script src="design/theme.js"></script>
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="design/loading.css">
+<script src="design/loading.js" defer></script>
 </head>
 <body>
 
 <header class="topbar">
   <div class="topbar-inner">
     <a class="brand" href="index.html">
-      <img src="img/logo.png" alt="MAAPVZ"
-           onerror="this.hidden=true;document.getElementById('title-emoji').hidden=false">
-      <span id="title-emoji" hidden>🌻</span>
-      MAAPVZ 作业集分享站
-      <small>植物大战僵尸2 · 无尽模式</small>
+      <img src="img/logo.png" alt="" width="44" height="44">
+      <strong>MAAPVZ</strong>
     </a>
-    <nav>
-      <a class="nav-link" href="index.html">首页</a>
+    <nav aria-label="主导航">
+      <a class="nav-link" href="index.html">作业库</a>
       <a class="nav-link" href="publish.html">上架作业集</a>
-      <a class="nav-link active" href="about.html">关于</a>
-      <a class="nav-link external" href="https://github.com/daoyanxiaoz/maapvz-remote-assignment-set-integration" target="_blank" rel="noopener">GitHub</a>
+      <a class="nav-link active" aria-current="page" href="about.html">关于</a>
     </nav>
+    <div class="nav-tools">
+      <a class="external" href="https://github.com/daoyanxiaoz/maapvz-remote-assignment-set-integration" target="_blank" rel="noopener" aria-label="GitHub 仓库（新窗口）"><svg class="ui-icon" aria-hidden="true"><use href="design/pixel-icons.svg#github"></use></svg><span>GitHub</span></a>
+      <button id="theme-switch" type="button" aria-label="切换主题"><svg class="ui-icon" aria-hidden="true"><use href="design/pixel-icons.svg#sun"></use></svg><svg class="ui-icon" aria-hidden="true"><use href="design/pixel-icons.svg#moon"></use></svg></button>
+    </div>
   </div>
 </header>
 
-<main class="page-narrow">
-  <div class="table-card">
-    <h3>这是什么</h3>
-    <div class="table-sub">玩家分享的 MAAPVZ 无尽模式作业集仓库。下载 JSON，导入编辑器即可复现别人的阵容与打法。</div>
-    <div class="pub-note">
-      站点是纯静态页面（无后端、无数据库、无 CDN），靠 GitHub Pages 托管；
-      全部数据来自仓库里的 <code>jobs/</code> 目录树。
+<main class="guide">
+  <header class="guide-header">
+    <h1>关于作业站</h1>
+    <p>这里收录玩家分享的《植物大战僵尸 2》无尽模式作业集。每套作业都可以下载，导入 MAAPVZ 编辑器后即可使用。</p>
+    <div class="actions">
+      <a href="index.html" class="btn primary"><svg class="ui-icon" aria-hidden="true"><use href="design/pixel-icons.svg#grid"></use></svg>浏览作业集</a>
+      <a href="publish.html" class="btn"><svg class="ui-icon" aria-hidden="true"><use href="design/pixel-icons.svg#upload"></use></svg>上架作业集</a>
     </div>
-  </div>
-
-  <div class="table-card">
-    <h3>站点怎么工作</h3>
-    <div class="pub-tree">jobs/&lt;阵型&gt;/&lt;作业集&gt;/&lt;版本日期&gt;/作业集文件 + 作者.txt
-     ↑ 阵型层可选：不归入阵型就是 jobs/&lt;作业集&gt;/&lt;版本日期&gt;/
-        ↓  tools/build_index.py（本地维护工具会自动跑）
-index.json  ← 站点唯一读的清单（阵型 / 作业集 / 版本历史 / 卡片字段）
-        ↓  fetch
-index.html / job.html / publish.html</div>
-    <div class="pub-note">
-      没有任何手写清单：<b>目录树就是数据源</b>。所以新人上架只需要放文件，不用改代码、不用改索引。
-    </div>
-  </div>
-
-  <div class="table-card">
-    <h3>上架一份作业集（三条路）</h3>
-    <div class="pub-steps">
-      <li><b>本地维护工具（最省事）</b>：双击仓库根目录的 <code>启动维护工具.bat</code> → 浏览器里拖文件、改作者/说明、重命名、删版本，改完 commit + push。</li>
-      <li><b>线上网页向导</b>：打开 <a href="publish.html">上架作业集</a> → 拖入文件 → 选「迭代」或「新建」→ 生成上架包 → 传到仓库 <code>inbox/</code>。</li>
-      <li><b>命令行 / 手动</b>：<code>python tools/publish.py 作业集.json --group 心塔 --author 你的名字</code>，或按目录约定直接放文件。</li>
-    </div>
-    <div class="pub-note">
-      上架时会自动规整：<b>局外选卡强制「自动选卡」</b>，候选池只保留这套作业集实际用到的植物（固定植物）。
-    </div>
-  </div>
-
-  <div class="table-card">
-    <h3>版本与历史</h3>
-    <div class="pub-note">
-      一份作业集可以有很多版本：每次「迭代」都会在作业集目录下新增一个<b>版本日期目录</b>，旧版本原样保留。
-      详情页的「版本历史」列出每一版的作者、日期、说明和大小，任意一版都能单独下载。
-    </div>
-  </div>
-
-  <div class="table-card">
-    <h3>约定（维护者请遵守）</h3>
-    <div class="pub-steps">
-      <li>阵型目录名 = 站点上的阵型名，例如 <code>心塔</code>、<code>失落之城</code>；可选 <code>_group.json</code> 补简介与排序。</li>
-      <li>版本目录用创建日期 <code>YYYY-MM-DD</code>；同一天重复上架会自动加 <code>_2</code>，不会覆盖。</li>
-      <li><code>作者.txt</code> 写一行作者名；<code>说明.txt</code> 写这一版改了什么（可选）。</li>
-      <li>作业集文件保持编辑器导出的样子即可，站点只用 <code>textContent</code> 渲染，不会执行里面的任何内容。</li>
-    </div>
-  </div>
-
-  <div class="table-card">
-    <h3>致谢</h3>
-    <div class="pub-note">
-      作业集格式由 <a href="https://github.com/daoyanxiaoz/MAAPVZ" target="_blank" rel="noopener">MAAPVZ</a> 编辑器导出；
-      站点素材与代码见 <a href="https://github.com/daoyanxiaoz/maapvz-remote-assignment-set-integration" target="_blank" rel="noopener">GitHub 仓库</a>（LICENSE 见仓库根目录）。
-    </div>
-  </div>
+  </header>
+  <nav class="guide-nav" aria-label="本页目录">
+    <strong>本页目录</strong>
+    <a href="#download">下载与版本</a>
+    <a href="#publish">分享作业集</a>
+    <a href="#storage">站点如何更新</a>
+    <a href="#conventions">目录与命名约定</a>
+    <a href="#credits">项目与致谢</a>
+  </nav>
+  <article class="table-card">
+    <section id="download">
+      <h2><svg class="ui-icon" aria-hidden="true"><use href="design/pixel-icons.svg#download"></use></svg>下载与版本</h2>
+      <p>在首页按世界、阵型、植物或装扮筛选，按 <kbd>/</kbd> 可以直接搜索。点作业集名称进入详情页，查看植物配置、覆盖的关卡和每张策略表。</p>
+      <p>点爱心收藏一套作业，再点首页的「收藏」可只看收藏。收藏记录保存在当前浏览器，清除网站数据后也会清空。</p>
+      <p>在「关卡覆盖」中点关卡号，或用方向键切换关卡。上方会显示该关阵容，点「查看表」就能跳到对应策略表。</p>
+      <p>首页的「下载 JSON」提供最新版。需要旧版时，在详情页的「版本历史」中按日期、作者和说明找到对应版本，点「下载」。每次迭代都会保留旧版。</p>
+    </section>
+    <section id="publish">
+      <h2><svg class="ui-icon" aria-hidden="true"><use href="design/pixel-icons.svg#upload"></use></svg>分享作业集</h2>
+      <dl>
+        <dt>网页上架</dt>
+        <dd>打开<a href="publish.html">上架向导</a>，拖入作业集，选择迭代或新建并生成上架包。将上架包提交到仓库的 <code>inbox/</code> 目录，或交给仓库管理员。</dd>
+        <dt>本地维护</dt>
+        <dd>双击仓库根目录的 <code>启动维护工具.bat</code>，在浏览器中上传作业、编辑作者和版本说明。确认预览后提交并推送改动。</dd>
+        <dt>命令行</dt>
+        <dd>在仓库根目录运行以下命令，替换文件名、阵型和作者名。也可以按下方约定手动放置文件。</dd>
+      </dl>
+      <pre class="pub-tree">python -X utf8 tools/publish.py 作业集.json --group 心塔 --author 你的名字</pre>
+      <div class="pub-note">通过上架工具发布时，局外选卡会设为「自动选卡」，候选池只保留作业实际用到的固定植物。</div>
+    </section>
+    <section id="storage">
+      <h2><svg class="ui-icon" aria-hidden="true"><use href="design/pixel-icons.svg#layers"></use></svg>站点如何更新</h2>
+      <p>作业站由 GitHub Pages 托管，全部数据来自仓库的 <code>jobs/</code> 目录。脚本扫描目录并生成 <code>index.json</code>，首页、详情页和上架向导都读取这份清单。</p>
+      <p>本地维护工具和上架包处理流程会自动重建清单。手动放置文件后，请运行以下命令并一并提交 <code>index.json</code>。</p>
+      <pre class="pub-tree">python -X utf8 tools/build_index.py</pre>
+    </section>
+    <section id="conventions">
+      <h2><svg class="ui-icon" aria-hidden="true"><use href="design/pixel-icons.svg#files"></use></svg>目录与命名约定</h2>
+      <pre class="pub-tree">jobs/g阵型名/作业集名/版本日期/
+  作业集.json
+  作者.txt
+  说明.txt（可选）</pre>
+      <ul class="pub-steps">
+        <li>新阵型目录以小写 <code>g</code> 开头，例如 <code>g心塔</code> 显示为「心塔」。旧目录可用 <code>_group.json</code> 标明阵型并设置显示名、简介与排序。</li>
+        <li>无阵型时使用 <code>jobs/作业集名/版本日期/</code>，作业集名不要以 <code>g</code> 或下划线开头。</li>
+        <li>版本目录使用创建日期 <code>YYYY-MM-DD</code>。同日再次上架会自动加上 <code>_2</code>，保留已有版本。</li>
+        <li><code>作者.txt</code> 每行写一位作者。<code>说明.txt</code> 可以记录这一版的改动。</li>
+        <li>使用编辑器导出的作业集文件即可。站点按纯文本显示其中的名称和说明。</li>
+      </ul>
+    </section>
+    <section id="credits">
+      <h2><svg class="ui-icon" aria-hidden="true"><use href="design/pixel-icons.svg#sprout"></use></svg>项目与致谢</h2>
+      <p>感谢分享阵容与打法的玩家。作业集由 <a href="https://github.com/daoyanxiaoz/MAAPVZ" target="_blank" rel="noopener">MAAPVZ 编辑器 <svg class="ui-icon" aria-hidden="true"><use href="design/pixel-icons.svg#external"></use></svg></a> 导出。站点代码、素材与许可说明见 <a href="https://github.com/daoyanxiaoz/maapvz-remote-assignment-set-integration" target="_blank" rel="noopener">GitHub 仓库 <svg class="ui-icon" aria-hidden="true"><use href="design/pixel-icons.svg#external"></use></svg></a>。</p>
+    </section>
+  </article>
 </main>
 
 <footer>
-  <div>
-    <a href="index.html">返回首页</a>
-    ·
-    <a href="publish.html">上架作业集</a>
-    ·
-    <a href="https://github.com/daoyanxiaoz/maapvz-remote-assignment-set-integration" target="_blank" rel="noopener">GitHub 仓库</a>
+  <div class="footer-inner">
+    <span>MAAPVZ 作业集分享站 · 植物大战僵尸 2 无尽模式</span>
+    <div>
+      <a href="index.html">首页</a>
+      <a href="https://github.com/daoyanxiaoz/MAAPVZ" target="_blank" rel="noopener">MAAPVZ 编辑器 <svg class="ui-icon" aria-hidden="true"><use href="design/pixel-icons.svg#external"></use></svg></a>
+      <a href="https://github.com/daoyanxiaoz/maapvz-remote-assignment-set-integration" target="_blank" rel="noopener">GitHub 仓库 <svg class="ui-icon" aria-hidden="true"><use href="design/pixel-icons.svg#external"></use></svg></a>
+    </div>
   </div>
-  <div>作业集格式由 <a href="https://github.com/daoyanxiaoz/MAAPVZ" target="_blank" rel="noopener">MAAPVZ</a> 编辑器导出</div>
 </footer>
 
 </body>
