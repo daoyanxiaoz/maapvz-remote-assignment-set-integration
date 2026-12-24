@@ -1,0 +1,5683 @@
+{
+  "code": "pvz_20261220_142011",
+  "name": "海盗原大桑葚",
+  "version": "1.0",
+  "max_level": 149,
+  "world": "海盗港湾",
+  "sub_worlds": [
+    "神秘埃及",
+    "狂野西部",
+    "功夫世界",
+    "未来世界",
+    "黑暗时代",
+    "巨浪沙滩",
+    "冰河世界",
+    "天空之城",
+    "失落之城",
+    "摇滚年代",
+    "恐龙危机",
+    "摩登世界",
+    "蒸汽时代",
+    "复兴时代",
+    "童话世界",
+    "地宫无尽"
+  ],
+  "plant_notes": {
+    "桑葚爆破手": {
+      "tier": 5
+    },
+    "芦荟医师": {
+      "tier": 3
+    },
+    "超级机枪射手": {
+      "tier": 5
+    }
+  },
+  "artifact_notes": {},
+  "tags": [],
+  "everyN": 10,
+  "outer_pick": {
+    "plants": [
+      "超级机枪射手",
+      "原始豌豆射手",
+      "桑葚爆破手",
+      "青蛇藤蔓",
+      "芦荟医师",
+      "气流水仙花",
+      "南瓜头",
+      "寒冰地刺"
+    ],
+    "mode": "auto",
+    "order": []
+  },
+  "reserved_version": 1,
+  "world_chains": {
+    "enable": false,
+    "items": []
+  },
+  "mode_check": {
+    "enable": false,
+    "expect": "ranked",
+    "on_missing": "warn"
+  },
+  "tables": [
+    {
+      "from_level": 1,
+      "to_level": 36,
+      "label": "",
+      "colorIdx": 0,
+      "iconMode": "auto",
+      "iconPlant": "",
+      "levels": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35
+      ],
+      "cover": {
+        "picks": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32,
+          33,
+          34,
+          35
+        ]
+      },
+      "lineup": {
+        "plants": [
+          "超级机枪射手",
+          "原始豌豆射手",
+          "桑葚爆破手",
+          "青蛇藤蔓",
+          "芦荟医师",
+          "气流水仙花",
+          "南瓜头",
+          "寒冰地刺"
+        ],
+        "deck": null,
+        "artifact": null
+      },
+      "boss_lineup": {
+        "plants": [
+          "超级机枪射手",
+          "原始豌豆射手",
+          "桑葚爆破手",
+          "青蛇藤蔓",
+          "芦荟医师",
+          "气流水仙花",
+          "南瓜头",
+          "寒冰地刺"
+        ],
+        "deck": null,
+        "artifact": null
+      },
+      "slots": {
+        "1": "超级机枪射手",
+        "2": "原始豌豆射手",
+        "3": "桑葚爆破手",
+        "4": "青蛇藤蔓",
+        "5": "芦荟医师",
+        "6": "气流水仙花",
+        "7": "南瓜头",
+        "8": "寒冰地刺"
+      },
+      "squad": null,
+      "boss_squad": null,
+      "bossLineupMode": "",
+      "bossDeckNo": 1,
+      "bossSlots": {},
+      "artifact": null,
+      "artifact_en": null,
+      "artifact_body": null,
+      "bossArtifact": null,
+      "boss_artifact_en": null,
+      "boss_artifact_body": null,
+      "artifact_verify": [],
+      "boss_artifact_verify": [],
+      "fail_after": "stop",
+      "on_restart": {
+        "count": 0,
+        "to": 0
+      },
+      "slotModes": {
+        "artifactswipe": "once",
+        "card1": "once",
+        "card2": "once",
+        "card3": "once",
+        "card4": "once",
+        "card5": "once",
+        "card6": "once",
+        "card7": "once",
+        "card8": "once",
+        "feed": "once",
+        "shovel": "once",
+        "skill": "once",
+        "tapcell": "once"
+      },
+      "slotOrder": [
+        {
+          "key": "ga:wave",
+          "ga": "wave",
+          "blockRef": "a7d3f210-f267-415d-b6da-9cdb6528061e",
+          "dsl": "click:下一波"
+        },
+        {
+          "key": "ga:speed",
+          "ga": "speed",
+          "blockRef": "1af5a6c0-c33e-4110-973d-b51c003d46b7",
+          "dsl": "click:加速"
+        },
+        {
+          "key": "card1",
+          "from": -1,
+          "to": -1,
+          "picked": [
+            0,
+            1,
+            2
+          ]
+        },
+        {
+          "key": "card3",
+          "from": -1,
+          "to": -1,
+          "picked": [
+            0,
+            1,
+            2
+          ]
+        },
+        {
+          "key": "card2",
+          "from": -1,
+          "to": -1,
+          "picked": [
+            0,
+            1,
+            2
+          ]
+        },
+        {
+          "key": "card4",
+          "from": -1,
+          "to": -1,
+          "picked": [
+            0,
+            1,
+            2
+          ]
+        },
+        {
+          "key": "card5",
+          "from": -1,
+          "to": -1,
+          "picked": [
+            0,
+            1,
+            2
+          ]
+        },
+        {
+          "key": "card6",
+          "from": -1,
+          "to": -1,
+          "picked": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ]
+        },
+        {
+          "key": "card7",
+          "from": -1,
+          "to": -1,
+          "picked": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ]
+        },
+        {
+          "key": "card1",
+          "from": -1,
+          "to": -1,
+          "picked": [
+            3,
+            4
+          ]
+        },
+        {
+          "key": "card3",
+          "from": -1,
+          "to": -1,
+          "picked": [
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ]
+        },
+        {
+          "key": "card4",
+          "from": -1,
+          "to": -1,
+          "picked": [
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ]
+        },
+        {
+          "key": "card8",
+          "from": -1,
+          "to": -1,
+          "picked": [
+            0,
+            1,
+            2
+          ]
+        }
+      ],
+      "loopOrder": [],
+      "endOrder": [],
+      "waitAfter": {},
+      "blockPlan": {
+        "version": 1,
+        "blocks": [
+          {
+            "id": "once",
+            "name": "单次链",
+            "enabled": true,
+            "loop": false,
+            "rule": "count",
+            "count": 3,
+            "seconds": 7,
+            "clock": "local",
+            "cut": "round",
+            "gap": 0,
+            "actions": [
+              {
+                "ref": "a7d3f210-f267-415d-b6da-9cdb6528061e",
+                "freq": "all",
+                "every": 1
+              },
+              {
+                "ref": "1af5a6c0-c33e-4110-973d-b51c003d46b7",
+                "freq": "all",
+                "every": 1
+              },
+              {
+                "ref": "ba40a3b6-7073-475d-b8a6-5d06370701b3",
+                "freq": "all",
+                "every": 1
+              },
+              {
+                "ref": "90d01f60-482a-4a98-9e43-9e84ca32b0e6",
+                "freq": "all",
+                "every": 1
+              },
+              {
+                "ref": "b270bef7-9020-427e-84eb-7b94d2fdc6c5",
+                "freq": "all",
+                "every": 1
+              },
+              {
+                "ref": "835d520b-0796-4097-80a6-acf08b9ffa4c",
+                "freq": "all",
+                "every": 1
+              },
+              {
+                "ref": "30976848-842d-47f6-bfa9-d8f2e561768d",
+                "freq": "all",
+                "every": 1
+              },
+              {
+                "ref": "cbf615a2-05f3-45f3-967d-64007f268f47",
+                "freq": "all",
+                "every": 1
+              },
+              {
+                "ref": "881fd52b-a93b-4f8b-8dc8-54a1e046c905",
+                "freq": "all",
+                "every": 1
+              },
+              {
+                "ref": "54bad177-3dcf-4c9d-a14e-130fb91c09cd",
+                "freq": "all",
+                "every": 1
+              },
+              {
+                "ref": "1c05b7ed-b7dd-48eb-b551-17e8b8f37a99",
+                "freq": "all",
+                "every": 1
+              },
+              {
+                "ref": "b592c537-fa0e-4a03-a3d3-b4261e85deea",
+                "freq": "all",
+                "every": 1
+              },
+              {
+                "ref": "dfb61c18-f7ea-4aac-9c68-6e3d30a1381a",
+                "freq": "all",
+                "every": 1
+              },
+              {
+                "ref": "2cb8e803-f49a-4092-a988-1193bd8ff750",
+                "freq": "all",
+                "every": 1
+              },
+              {
+                "ref": "b49dfdeb-f6d5-403f-b307-7d7d7d05e19b",
+                "freq": "all",
+                "every": 1
+              },
+              {
+                "ref": "d3707bc9-c8df-4825-ae21-160c8909e045",
+                "freq": "all",
+                "every": 1
+              },
+              {
+                "ref": "77a7dca9-74d2-464b-abf4-4df35eb3f9fd",
+                "freq": "all",
+                "every": 1
+              },
+              {
+                "ref": "77720187-38e7-46bf-bea3-1a03f08e99bb",
+                "freq": "all",
+                "every": 1
+              },
+              {
+                "ref": "d60e13bf-7fe5-463b-ae2f-7ef9c4ed6ca4",
+                "freq": "all",
+                "every": 1
+              },
+              {
+                "ref": "8248a176-443f-4cd3-849e-3b76837c1da9",
+                "freq": "all",
+                "every": 1
+              },
+              {
+                "ref": "7336a850-8851-415b-92a8-ccd18ac25088",
+                "freq": "all",
+                "every": 1
+              },
+              {
+                "ref": "1f76c3b5-28e0-43af-b622-65aec4b47437",
+                "freq": "all",
+                "every": 1
+              },
+              {
+                "ref": "9f550088-82a2-46b5-b863-f72ab611168f",
+                "freq": "all",
+                "every": 1
+              },
+              {
+                "ref": "bd53c65c-445a-4130-93c6-5e8beffcdbea",
+                "freq": "all",
+                "every": 1
+              },
+              {
+                "ref": "eaf9a579-cc43-44d7-8ec0-00d1797c1c7d",
+                "freq": "all",
+                "every": 1
+              },
+              {
+                "ref": "0820cd67-c48a-4ec2-9954-acd04d38b121",
+                "freq": "all",
+                "every": 1
+              },
+              {
+                "ref": "daab7dc8-e48f-44f3-9314-160f6b50bf16",
+                "freq": "all",
+                "every": 1
+              },
+              {
+                "ref": "d1817f0f-3a00-4c26-b5a4-740bd7ae3fbc",
+                "freq": "all",
+                "every": 1
+              },
+              {
+                "ref": "f63043d8-cda2-41f0-aee0-f91217cad95b",
+                "freq": "all",
+                "every": 1
+              },
+              {
+                "ref": "b52d3927-9385-4924-80c8-9026a024d8c1",
+                "freq": "all",
+                "every": 1
+              },
+              {
+                "ref": "8e91fe3c-1fea-4e97-9eb3-42e3192fb6b2",
+                "freq": "all",
+                "every": 1
+              },
+              {
+                "ref": "a3cc3350-7a0c-4f56-a545-d9138237ad86",
+                "freq": "all",
+                "every": 1
+              },
+              {
+                "ref": "81ba53ce-53b0-406b-b39d-361ed57d5398",
+                "freq": "all",
+                "every": 1
+              },
+              {
+                "ref": "63ebf23a-1da8-43b4-8fd8-2f09ba2414f4",
+                "freq": "all",
+                "every": 1
+              },
+              {
+                "ref": "d0e929ce-546e-4883-afa3-ccc8e9e40d8e",
+                "freq": "all",
+                "every": 1
+              },
+              {
+                "ref": "8cacb9f0-4c2f-4dff-88e9-3a526240c15a",
+                "freq": "all",
+                "every": 1
+              },
+              {
+                "ref": "89d46920-9e88-4ccc-850d-9f551680f3c1",
+                "freq": "all",
+                "every": 1
+              },
+              {
+                "ref": "f130ca98-16ea-4021-9089-f4881a156185",
+                "freq": "all",
+                "every": 1
+              },
+              {
+                "ref": "9c9aa1f9-2497-4a3f-80c4-e5ba115aa38a",
+                "freq": "all",
+                "every": 1
+              },
+              {
+                "ref": "8d43c38d-0572-4551-9836-a3ccf8d1a6e3",
+                "freq": "all",
+                "every": 1
+              },
+              {
+                "ref": "e44d1027-0f08-4250-b6af-d9fb107637bb",
+                "freq": "all",
+                "every": 1
+              },
+              {
+                "ref": "aa4f6ddf-e518-4510-a1aa-a5d88b52f483",
+                "freq": "all",
+                "every": 1
+              },
+              {
+                "ref": "91bc3b45-4b46-4721-9973-865f91ff9f29",
+                "freq": "all",
+                "every": 1
+              },
+              {
+                "ref": "65d230d4-127c-4156-9f39-cf8ff240e895",
+                "freq": "all",
+                "every": 1
+              }
+            ]
+          },
+          {
+            "id": "loop",
+            "name": "循环链",
+            "enabled": true,
+            "loop": true,
+            "rule": "forever",
+            "count": 3,
+            "seconds": 7,
+            "clock": "local",
+            "cut": "round",
+            "gap": 0,
+            "actions": [
+              {
+                "ref": "ba40a3b6-7073-475d-b8a6-5d06370701b3",
+                "freq": "all",
+                "every": 1
+              }
+            ]
+          },
+          {
+            "id": "end",
+            "name": "收尾链",
+            "enabled": true,
+            "loop": false,
+            "rule": "count",
+            "count": 3,
+            "seconds": 7,
+            "clock": "local",
+            "cut": "round",
+            "gap": 0,
+            "actions": []
+          }
+        ],
+        "end": {
+          "before": 0,
+          "wait": 15,
+          "type": "settle",
+          "to": "loop"
+        }
+      },
+      "endType": "detect",
+      "endPostDelay": 15000,
+      "endLoopCount": 3,
+      "endAfterAction": "sub",
+      "endSettleMs": 15000,
+      "endSubAction": "loop",
+      "bossSlotModes": {},
+      "bossSlotOrder": [
+        {
+          "dsl": "click:加速",
+          "ga": "speed",
+          "key": "ga:speed"
+        }
+      ],
+      "bossLoopOrder": [],
+      "bossEndOrder": [],
+      "bossEndAfterAction": null,
+      "bossEndSubAction": null,
+      "bossEndSettleMs": null,
+      "autoWave": null,
+      "zombieSpeed": null,
+      "battleWaitMs": 0,
+      "battle_wait_ms": 0,
+      "bossWaitAfter": {},
+      "supplyPicks": [
+        {
+          "id": "view",
+          "img": "查看.png",
+          "name": "查看",
+          "pinned": true
+        },
+        {
+          "id": "all",
+          "img": "全部植物.png",
+          "name": "全部植物"
+        },
+        {
+          "id": "orange",
+          "img": "橙色植物.png",
+          "name": "橙色植物"
+        },
+        {
+          "id": "purple",
+          "img": "紫色植物.png",
+          "name": "紫色植物"
+        },
+        {
+          "id": "blue",
+          "img": "蓝色植物.png",
+          "name": "蓝色植物"
+        },
+        {
+          "id": "green",
+          "img": "绿色植物.png",
+          "name": "绿色植物"
+        },
+        {
+          "id": "white",
+          "img": "白色植物.png",
+          "name": "白色植物"
+        },
+        {
+          "id": "artifact",
+          "img": "神器.png",
+          "name": "神器"
+        },
+        {
+          "id": "sun",
+          "img": "能量豆.png",
+          "name": "能量豆"
+        },
+        {
+          "id": "cucumber",
+          "img": "bomb.png",
+          "name": "黄瓜"
+        }
+      ],
+      "boardEarly": [
+        [
+          [
+            {
+              "blockRef": "f63043d8-cda2-41f0-aee0-f91217cad95b",
+              "col": 1,
+              "id": "card1",
+              "label": "超级机枪射手",
+              "mode": "once",
+              "ord": 26,
+              "plant": {
+                "img": "static/plant/megagatling.webp",
+                "name": "超级机枪射手",
+                "rare": 4
+              },
+              "row": 1,
+              "seq": 5,
+              "type": "plant"
+            }
+          ],
+          [
+            {
+              "blockRef": "835d520b-0796-4097-80a6-acf08b9ffa4c",
+              "col": 2,
+              "id": "card3",
+              "label": "桑葚爆破手",
+              "mode": "once",
+              "ord": 3,
+              "plant": {
+                "img": "static/plant/mulberry.webp",
+                "name": "桑葚爆破手",
+                "rare": 4
+              },
+              "row": 1,
+              "seq": 1,
+              "type": "plant"
+            },
+            {
+              "blockRef": "b592c537-fa0e-4a03-a3d3-b4261e85deea",
+              "col": 2,
+              "id": "card4",
+              "label": "青蛇藤蔓",
+              "mode": "once",
+              "ord": 9,
+              "plant": {
+                "img": "static/plant/poisonvine.webp",
+                "name": "青蛇藤蔓",
+                "rare": 4
+              },
+              "row": 1,
+              "seq": 1,
+              "type": "plant"
+            }
+          ],
+          [
+            {
+              "blockRef": "b49dfdeb-f6d5-403f-b307-7d7d7d05e19b",
+              "col": 3,
+              "id": "card5",
+              "label": "芦荟医师",
+              "mode": "once",
+              "ord": 12,
+              "plant": {
+                "img": "static/plant/aloes.webp",
+                "name": "芦荟医师",
+                "rare": 3
+              },
+              "row": 1,
+              "seq": 1,
+              "type": "plant"
+            }
+          ],
+          [
+            {
+              "blockRef": "77720187-38e7-46bf-bea3-1a03f08e99bb",
+              "col": 4,
+              "id": "card6",
+              "label": "气流水仙花",
+              "mode": "once",
+              "ord": 15,
+              "plant": {
+                "img": "static/plant/draftodil.webp",
+                "name": "气流水仙花",
+                "rare": 3
+              },
+              "row": 1,
+              "seq": 1,
+              "type": "plant"
+            },
+            {
+              "blockRef": "9f550088-82a2-46b5-b863-f72ab611168f",
+              "col": 4,
+              "id": "card7",
+              "label": "南瓜头",
+              "mode": "once",
+              "ord": 20,
+              "plant": {
+                "img": "static/plant/pumpkin.webp",
+                "name": "南瓜头",
+                "rare": 2
+              },
+              "row": 1,
+              "seq": 1,
+              "type": "plant"
+            }
+          ],
+          [
+            {
+              "blockRef": "aa4f6ddf-e518-4510-a1aa-a5d88b52f483",
+              "col": 5,
+              "id": "card8",
+              "label": "寒冰地刺",
+              "mode": "once",
+              "ord": 39,
+              "plant": {
+                "img": "static/plant/iceweed.webp",
+                "name": "寒冰地刺",
+                "rare": 4
+              },
+              "row": 1,
+              "seq": 1,
+              "type": "plant"
+            }
+          ],
+          [],
+          [],
+          [],
+          []
+        ],
+        [
+          [
+            {
+              "blockRef": "d1817f0f-3a00-4c26-b5a4-740bd7ae3fbc",
+              "col": 1,
+              "id": "card1",
+              "label": "超级机枪射手",
+              "mode": "once",
+              "ord": 25,
+              "plant": {
+                "img": "static/plant/megagatling.webp",
+                "name": "超级机枪射手",
+                "rare": 4
+              },
+              "row": 2,
+              "seq": 4,
+              "type": "plant"
+            }
+          ],
+          [
+            {
+              "blockRef": "30976848-842d-47f6-bfa9-d8f2e561768d",
+              "col": 2,
+              "id": "card3",
+              "label": "桑葚爆破手",
+              "mode": "once",
+              "ord": 4,
+              "plant": {
+                "img": "static/plant/mulberry.webp",
+                "name": "桑葚爆破手",
+                "rare": 4
+              },
+              "row": 2,
+              "seq": 2,
+              "type": "plant"
+            },
+            {
+              "blockRef": "dfb61c18-f7ea-4aac-9c68-6e3d30a1381a",
+              "col": 2,
+              "id": "card4",
+              "label": "青蛇藤蔓",
+              "mode": "once",
+              "ord": 10,
+              "plant": {
+                "img": "static/plant/poisonvine.webp",
+                "name": "青蛇藤蔓",
+                "rare": 4
+              },
+              "row": 2,
+              "seq": 2,
+              "type": "plant"
+            }
+          ],
+          [
+            {
+              "blockRef": "a3cc3350-7a0c-4f56-a545-d9138237ad86",
+              "col": 3,
+              "id": "card3",
+              "label": "桑葚爆破手",
+              "mode": "once",
+              "ord": 31,
+              "plant": {
+                "img": "static/plant/mulberry.webp",
+                "name": "桑葚爆破手",
+                "rare": 4
+              },
+              "row": 2,
+              "seq": 6,
+              "type": "plant"
+            },
+            {
+              "blockRef": "f130ca98-16ea-4021-9089-f4881a156185",
+              "col": 3,
+              "id": "card4",
+              "label": "青蛇藤蔓",
+              "mode": "once",
+              "ord": 33,
+              "plant": {
+                "img": "static/plant/poisonvine.webp",
+                "name": "青蛇藤蔓",
+                "rare": 4
+              },
+              "row": 2,
+              "seq": 6,
+              "type": "plant"
+            }
+          ],
+          [
+            {
+              "blockRef": "63ebf23a-1da8-43b4-8fd8-2f09ba2414f4",
+              "col": 4,
+              "id": "card3",
+              "label": "桑葚爆破手",
+              "mode": "once",
+              "ord": 35,
+              "plant": {
+                "img": "static/plant/mulberry.webp",
+                "name": "桑葚爆破手",
+                "rare": 4
+              },
+              "row": 2,
+              "seq": 8,
+              "type": "plant"
+            },
+            {
+              "blockRef": "8d43c38d-0572-4551-9836-a3ccf8d1a6e3",
+              "col": 4,
+              "id": "card4",
+              "label": "青蛇藤蔓",
+              "mode": "once",
+              "ord": 37,
+              "plant": {
+                "img": "static/plant/poisonvine.webp",
+                "name": "青蛇藤蔓",
+                "rare": 4
+              },
+              "row": 2,
+              "seq": 8,
+              "type": "plant"
+            }
+          ],
+          [
+            {
+              "blockRef": "d60e13bf-7fe5-463b-ae2f-7ef9c4ed6ca4",
+              "col": 5,
+              "id": "card6",
+              "label": "气流水仙花",
+              "mode": "once",
+              "ord": 16,
+              "plant": {
+                "img": "static/plant/draftodil.webp",
+                "name": "气流水仙花",
+                "rare": 3
+              },
+              "row": 2,
+              "seq": 2,
+              "type": "plant"
+            },
+            {
+              "blockRef": "bd53c65c-445a-4130-93c6-5e8beffcdbea",
+              "col": 5,
+              "id": "card7",
+              "label": "南瓜头",
+              "mode": "once",
+              "ord": 21,
+              "plant": {
+                "img": "static/plant/pumpkin.webp",
+                "name": "南瓜头",
+                "rare": 2
+              },
+              "row": 2,
+              "seq": 2,
+              "type": "plant"
+            }
+          ],
+          [],
+          [],
+          [],
+          []
+        ],
+        [
+          [
+            {
+              "blockRef": "b270bef7-9020-427e-84eb-7b94d2fdc6c5",
+              "col": 1,
+              "id": "card1",
+              "label": "超级机枪射手",
+              "mode": "once",
+              "ord": 2,
+              "plant": {
+                "img": "static/plant/megagatling.webp",
+                "name": "超级机枪射手",
+                "rare": 4
+              },
+              "row": 3,
+              "seq": 3,
+              "type": "plant"
+            },
+            {
+              "blockRef": "1c05b7ed-b7dd-48eb-b551-17e8b8f37a99",
+              "col": 1,
+              "id": "card2",
+              "label": "原始豌豆射手",
+              "mode": "once",
+              "ord": 8,
+              "plant": {
+                "img": "static/plant/primalpeashooter.webp",
+                "name": "原始豌豆射手",
+                "rare": 2
+              },
+              "row": 3,
+              "seq": 3,
+              "type": "plant"
+            }
+          ],
+          [
+            {
+              "blockRef": "cbf615a2-05f3-45f3-967d-64007f268f47",
+              "col": 2,
+              "id": "card3",
+              "label": "桑葚爆破手",
+              "mode": "once",
+              "ord": 5,
+              "plant": {
+                "img": "static/plant/mulberry.webp",
+                "name": "桑葚爆破手",
+                "rare": 4
+              },
+              "row": 3,
+              "seq": 3,
+              "type": "plant"
+            },
+            {
+              "blockRef": "2cb8e803-f49a-4092-a988-1193bd8ff750",
+              "col": 2,
+              "id": "card4",
+              "label": "青蛇藤蔓",
+              "mode": "once",
+              "ord": 11,
+              "plant": {
+                "img": "static/plant/poisonvine.webp",
+                "name": "青蛇藤蔓",
+                "rare": 4
+              },
+              "row": 3,
+              "seq": 3,
+              "type": "plant"
+            }
+          ],
+          [
+            {
+              "blockRef": "d3707bc9-c8df-4825-ae21-160c8909e045",
+              "col": 3,
+              "id": "card5",
+              "label": "芦荟医师",
+              "mode": "once",
+              "ord": 13,
+              "plant": {
+                "img": "static/plant/aloes.webp",
+                "name": "芦荟医师",
+                "rare": 3
+              },
+              "row": 3,
+              "seq": 2,
+              "type": "plant"
+            }
+          ],
+          [
+            {
+              "blockRef": "8248a176-443f-4cd3-849e-3b76837c1da9",
+              "col": 4,
+              "id": "card6",
+              "label": "气流水仙花",
+              "mode": "once",
+              "ord": 17,
+              "plant": {
+                "img": "static/plant/draftodil.webp",
+                "name": "气流水仙花",
+                "rare": 3
+              },
+              "row": 3,
+              "seq": 3,
+              "type": "plant"
+            },
+            {
+              "blockRef": "eaf9a579-cc43-44d7-8ec0-00d1797c1c7d",
+              "col": 4,
+              "id": "card7",
+              "label": "南瓜头",
+              "mode": "once",
+              "ord": 22,
+              "plant": {
+                "img": "static/plant/pumpkin.webp",
+                "name": "南瓜头",
+                "rare": 2
+              },
+              "row": 3,
+              "seq": 3,
+              "type": "plant"
+            }
+          ],
+          [
+            {
+              "blockRef": "91bc3b45-4b46-4721-9973-865f91ff9f29",
+              "col": 5,
+              "id": "card8",
+              "label": "寒冰地刺",
+              "mode": "once",
+              "ord": 40,
+              "plant": {
+                "img": "static/plant/iceweed.webp",
+                "name": "寒冰地刺",
+                "rare": 4
+              },
+              "row": 3,
+              "seq": 2,
+              "type": "plant"
+            }
+          ],
+          [],
+          [],
+          [],
+          []
+        ],
+        [
+          [
+            {
+              "blockRef": "90d01f60-482a-4a98-9e43-9e84ca32b0e6",
+              "col": 1,
+              "id": "card1",
+              "label": "超级机枪射手",
+              "mode": "once",
+              "ord": 1,
+              "plant": {
+                "img": "static/plant/megagatling.webp",
+                "name": "超级机枪射手",
+                "rare": 4
+              },
+              "row": 4,
+              "seq": 2,
+              "type": "plant"
+            },
+            {
+              "blockRef": "54bad177-3dcf-4c9d-a14e-130fb91c09cd",
+              "col": 1,
+              "id": "card2",
+              "label": "原始豌豆射手",
+              "mode": "once",
+              "ord": 7,
+              "plant": {
+                "img": "static/plant/primalpeashooter.webp",
+                "name": "原始豌豆射手",
+                "rare": 2
+              },
+              "row": 4,
+              "seq": 2,
+              "type": "plant"
+            }
+          ],
+          [
+            {
+              "blockRef": "b52d3927-9385-4924-80c8-9026a024d8c1",
+              "col": 2,
+              "id": "card3",
+              "label": "桑葚爆破手",
+              "mode": "once",
+              "ord": 27,
+              "plant": {
+                "img": "static/plant/mulberry.webp",
+                "name": "桑葚爆破手",
+                "rare": 4
+              },
+              "row": 4,
+              "seq": 4,
+              "type": "plant"
+            },
+            {
+              "blockRef": "8cacb9f0-4c2f-4dff-88e9-3a526240c15a",
+              "col": 2,
+              "id": "card4",
+              "label": "青蛇藤蔓",
+              "mode": "once",
+              "ord": 29,
+              "plant": {
+                "img": "static/plant/poisonvine.webp",
+                "name": "青蛇藤蔓",
+                "rare": 4
+              },
+              "row": 4,
+              "seq": 4,
+              "type": "plant"
+            }
+          ],
+          [
+            {
+              "blockRef": "81ba53ce-53b0-406b-b39d-361ed57d5398",
+              "col": 3,
+              "id": "card3",
+              "label": "桑葚爆破手",
+              "mode": "once",
+              "ord": 32,
+              "plant": {
+                "img": "static/plant/mulberry.webp",
+                "name": "桑葚爆破手",
+                "rare": 4
+              },
+              "row": 4,
+              "seq": 7,
+              "type": "plant"
+            },
+            {
+              "blockRef": "9c9aa1f9-2497-4a3f-80c4-e5ba115aa38a",
+              "col": 3,
+              "id": "card4",
+              "label": "青蛇藤蔓",
+              "mode": "once",
+              "ord": 34,
+              "plant": {
+                "img": "static/plant/poisonvine.webp",
+                "name": "青蛇藤蔓",
+                "rare": 4
+              },
+              "row": 4,
+              "seq": 7,
+              "type": "plant"
+            }
+          ],
+          [
+            {
+              "blockRef": "d0e929ce-546e-4883-afa3-ccc8e9e40d8e",
+              "col": 4,
+              "id": "card3",
+              "label": "桑葚爆破手",
+              "mode": "once",
+              "ord": 36,
+              "plant": {
+                "img": "static/plant/mulberry.webp",
+                "name": "桑葚爆破手",
+                "rare": 4
+              },
+              "row": 4,
+              "seq": 9,
+              "type": "plant"
+            },
+            {
+              "blockRef": "e44d1027-0f08-4250-b6af-d9fb107637bb",
+              "col": 4,
+              "id": "card4",
+              "label": "青蛇藤蔓",
+              "mode": "once",
+              "ord": 38,
+              "plant": {
+                "img": "static/plant/poisonvine.webp",
+                "name": "青蛇藤蔓",
+                "rare": 4
+              },
+              "row": 4,
+              "seq": 9,
+              "type": "plant"
+            }
+          ],
+          [
+            {
+              "blockRef": "7336a850-8851-415b-92a8-ccd18ac25088",
+              "col": 5,
+              "id": "card6",
+              "label": "气流水仙花",
+              "mode": "once",
+              "ord": 18,
+              "plant": {
+                "img": "static/plant/draftodil.webp",
+                "name": "气流水仙花",
+                "rare": 3
+              },
+              "row": 4,
+              "seq": 4,
+              "type": "plant"
+            },
+            {
+              "blockRef": "0820cd67-c48a-4ec2-9954-acd04d38b121",
+              "col": 5,
+              "id": "card7",
+              "label": "南瓜头",
+              "mode": "once",
+              "ord": 23,
+              "plant": {
+                "img": "static/plant/pumpkin.webp",
+                "name": "南瓜头",
+                "rare": 2
+              },
+              "row": 4,
+              "seq": 4,
+              "type": "plant"
+            }
+          ],
+          [],
+          [],
+          [],
+          []
+        ],
+        [
+          [
+            {
+              "blockRef": "ba40a3b6-7073-475d-b8a6-5d06370701b3",
+              "col": 1,
+              "id": "card1",
+              "label": "超级机枪射手",
+              "mode": "once",
+              "ord": 0,
+              "plant": {
+                "img": "static/plant/megagatling.webp",
+                "name": "超级机枪射手",
+                "rare": 4
+              },
+              "row": 5,
+              "seq": 1,
+              "type": "plant"
+            },
+            {
+              "blockRef": "881fd52b-a93b-4f8b-8dc8-54a1e046c905",
+              "col": 1,
+              "id": "card2",
+              "label": "原始豌豆射手",
+              "mode": "once",
+              "ord": 6,
+              "plant": {
+                "img": "static/plant/primalpeashooter.webp",
+                "name": "原始豌豆射手",
+                "rare": 2
+              },
+              "row": 5,
+              "seq": 1,
+              "type": "plant"
+            }
+          ],
+          [
+            {
+              "blockRef": "8e91fe3c-1fea-4e97-9eb3-42e3192fb6b2",
+              "col": 2,
+              "id": "card3",
+              "label": "桑葚爆破手",
+              "mode": "once",
+              "ord": 28,
+              "plant": {
+                "img": "static/plant/mulberry.webp",
+                "name": "桑葚爆破手",
+                "rare": 4
+              },
+              "row": 5,
+              "seq": 5,
+              "type": "plant"
+            },
+            {
+              "blockRef": "89d46920-9e88-4ccc-850d-9f551680f3c1",
+              "col": 2,
+              "id": "card4",
+              "label": "青蛇藤蔓",
+              "mode": "once",
+              "ord": 30,
+              "plant": {
+                "img": "static/plant/poisonvine.webp",
+                "name": "青蛇藤蔓",
+                "rare": 4
+              },
+              "row": 5,
+              "seq": 5,
+              "type": "plant"
+            }
+          ],
+          [
+            {
+              "blockRef": "77a7dca9-74d2-464b-abf4-4df35eb3f9fd",
+              "col": 3,
+              "id": "card5",
+              "label": "芦荟医师",
+              "mode": "once",
+              "ord": 14,
+              "plant": {
+                "img": "static/plant/aloes.webp",
+                "name": "芦荟医师",
+                "rare": 3
+              },
+              "row": 5,
+              "seq": 3,
+              "type": "plant"
+            }
+          ],
+          [
+            {
+              "blockRef": "1f76c3b5-28e0-43af-b622-65aec4b47437",
+              "col": 4,
+              "id": "card6",
+              "label": "气流水仙花",
+              "mode": "once",
+              "ord": 19,
+              "plant": {
+                "img": "static/plant/draftodil.webp",
+                "name": "气流水仙花",
+                "rare": 3
+              },
+              "row": 5,
+              "seq": 5,
+              "type": "plant"
+            },
+            {
+              "blockRef": "daab7dc8-e48f-44f3-9314-160f6b50bf16",
+              "col": 4,
+              "id": "card7",
+              "label": "南瓜头",
+              "mode": "once",
+              "ord": 24,
+              "plant": {
+                "img": "static/plant/pumpkin.webp",
+                "name": "南瓜头",
+                "rare": 2
+              },
+              "row": 5,
+              "seq": 5,
+              "type": "plant"
+            }
+          ],
+          [
+            {
+              "blockRef": "65d230d4-127c-4156-9f39-cf8ff240e895",
+              "col": 5,
+              "id": "card8",
+              "label": "寒冰地刺",
+              "mode": "once",
+              "ord": 41,
+              "plant": {
+                "img": "static/plant/iceweed.webp",
+                "name": "寒冰地刺",
+                "rare": 4
+              },
+              "row": 5,
+              "seq": 3,
+              "type": "plant"
+            }
+          ],
+          [],
+          [],
+          [],
+          []
+        ]
+      ],
+      "boardLate": [
+        [
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          []
+        ],
+        [
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          []
+        ],
+        [
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          []
+        ],
+        [
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          []
+        ],
+        [
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          []
+        ]
+      ],
+      "pre_battle": [],
+      "pick_favorite": false,
+      "pick_tiers": {},
+      "non_boss": {
+        "plant": [
+          {
+            "slot": "1",
+            "cells": [
+              "格子1_1",
+              "格子1_2",
+              "格子1_3",
+              "格子1_4",
+              "格子1_5"
+            ]
+          },
+          {
+            "slot": "2",
+            "cells": [
+              "格子1_3",
+              "格子1_4",
+              "格子1_5"
+            ]
+          },
+          {
+            "slot": "3",
+            "cells": [
+              "格子2_1",
+              "格子2_2",
+              "格子3_2",
+              "格子4_2",
+              "格子2_3",
+              "格子2_4",
+              "格子3_4",
+              "格子4_4",
+              "格子2_5"
+            ]
+          },
+          {
+            "slot": "4",
+            "cells": [
+              "格子2_1",
+              "格子2_2",
+              "格子3_2",
+              "格子4_2",
+              "格子2_3",
+              "格子2_4",
+              "格子3_4",
+              "格子4_4",
+              "格子2_5"
+            ]
+          },
+          {
+            "slot": "5",
+            "cells": [
+              "格子3_1",
+              "格子3_3",
+              "格子3_5"
+            ]
+          },
+          {
+            "slot": "6",
+            "cells": [
+              "格子4_1",
+              "格子5_2",
+              "格子4_3",
+              "格子5_4",
+              "格子4_5"
+            ]
+          },
+          {
+            "slot": "7",
+            "cells": [
+              "格子4_1",
+              "格子5_2",
+              "格子4_3",
+              "格子5_4",
+              "格子4_5"
+            ]
+          },
+          {
+            "slot": "8",
+            "cells": [
+              "格子5_1",
+              "格子5_3",
+              "格子5_5"
+            ]
+          }
+        ],
+        "feed": [],
+        "shovel": [],
+        "wave": false,
+        "auto_wave": null,
+        "zombie_speed": null,
+        "once_chain": [
+          {
+            "key": "ga:wave",
+            "slot": null,
+            "type": "action",
+            "action": "wave",
+            "label": "点波",
+            "mode": "once",
+            "cells": [],
+            "dsl": "click:下一波"
+          },
+          {
+            "key": "ga:speed",
+            "slot": null,
+            "type": "action",
+            "action": "speed",
+            "label": "加速",
+            "mode": "once",
+            "cells": [],
+            "dsl": "click:加速"
+          },
+          {
+            "key": "card1",
+            "slot": 1,
+            "type": "plant",
+            "label": "超级机枪射手",
+            "mode": "once",
+            "cells": [
+              "格子1_5",
+              "格子1_4",
+              "格子1_3"
+            ]
+          },
+          {
+            "key": "card3",
+            "slot": 3,
+            "type": "plant",
+            "label": "桑葚爆破手",
+            "mode": "once",
+            "cells": [
+              "格子2_1",
+              "格子2_2",
+              "格子2_3"
+            ]
+          },
+          {
+            "key": "card2",
+            "slot": 2,
+            "type": "plant",
+            "label": "原始豌豆射手",
+            "mode": "once",
+            "cells": [
+              "格子1_5",
+              "格子1_4",
+              "格子1_3"
+            ]
+          },
+          {
+            "key": "card4",
+            "slot": 4,
+            "type": "plant",
+            "label": "青蛇藤蔓",
+            "mode": "once",
+            "cells": [
+              "格子2_1",
+              "格子2_2",
+              "格子2_3"
+            ]
+          },
+          {
+            "key": "card5",
+            "slot": 5,
+            "type": "plant",
+            "label": "芦荟医师",
+            "mode": "once",
+            "cells": [
+              "格子3_1",
+              "格子3_3",
+              "格子3_5"
+            ]
+          },
+          {
+            "key": "card6",
+            "slot": 6,
+            "type": "plant",
+            "label": "气流水仙花",
+            "mode": "once",
+            "cells": [
+              "格子4_1",
+              "格子5_2",
+              "格子4_3",
+              "格子5_4",
+              "格子4_5"
+            ]
+          },
+          {
+            "key": "card7",
+            "slot": 7,
+            "type": "plant",
+            "label": "南瓜头",
+            "mode": "once",
+            "cells": [
+              "格子4_1",
+              "格子5_2",
+              "格子4_3",
+              "格子5_4",
+              "格子4_5"
+            ]
+          },
+          {
+            "key": "card1",
+            "slot": 1,
+            "type": "plant",
+            "label": "超级机枪射手",
+            "mode": "once",
+            "cells": [
+              "格子1_2",
+              "格子1_1"
+            ]
+          },
+          {
+            "key": "card3",
+            "slot": 3,
+            "type": "plant",
+            "label": "桑葚爆破手",
+            "mode": "once",
+            "cells": [
+              "格子2_4",
+              "格子2_5",
+              "格子3_2",
+              "格子3_4",
+              "格子4_2",
+              "格子4_4"
+            ]
+          },
+          {
+            "key": "card4",
+            "slot": 4,
+            "type": "plant",
+            "label": "青蛇藤蔓",
+            "mode": "once",
+            "cells": [
+              "格子2_4",
+              "格子2_5",
+              "格子3_2",
+              "格子3_4",
+              "格子4_2",
+              "格子4_4"
+            ]
+          },
+          {
+            "key": "card8",
+            "slot": 8,
+            "type": "plant",
+            "label": "寒冰地刺",
+            "mode": "once",
+            "cells": [
+              "格子5_1",
+              "格子5_3",
+              "格子5_5"
+            ]
+          }
+        ],
+        "loop_chain": [],
+        "end_chain": [],
+        "sequence": [
+          {
+            "slot": 1,
+            "order": 1,
+            "type": "plant",
+            "label": "超级机枪射手",
+            "cell": "格子1_5",
+            "mode": "once"
+          },
+          {
+            "slot": 1,
+            "order": 2,
+            "type": "plant",
+            "label": "超级机枪射手",
+            "cell": "格子1_4",
+            "mode": "once"
+          },
+          {
+            "slot": 1,
+            "order": 3,
+            "type": "plant",
+            "label": "超级机枪射手",
+            "cell": "格子1_3",
+            "mode": "once"
+          },
+          {
+            "slot": 3,
+            "order": 1,
+            "type": "plant",
+            "label": "桑葚爆破手",
+            "cell": "格子2_1",
+            "mode": "once"
+          },
+          {
+            "slot": 3,
+            "order": 2,
+            "type": "plant",
+            "label": "桑葚爆破手",
+            "cell": "格子2_2",
+            "mode": "once"
+          },
+          {
+            "slot": 3,
+            "order": 3,
+            "type": "plant",
+            "label": "桑葚爆破手",
+            "cell": "格子2_3",
+            "mode": "once"
+          },
+          {
+            "slot": 2,
+            "order": 1,
+            "type": "plant",
+            "label": "原始豌豆射手",
+            "cell": "格子1_5",
+            "mode": "once"
+          },
+          {
+            "slot": 2,
+            "order": 2,
+            "type": "plant",
+            "label": "原始豌豆射手",
+            "cell": "格子1_4",
+            "mode": "once"
+          },
+          {
+            "slot": 2,
+            "order": 3,
+            "type": "plant",
+            "label": "原始豌豆射手",
+            "cell": "格子1_3",
+            "mode": "once"
+          },
+          {
+            "slot": 4,
+            "order": 1,
+            "type": "plant",
+            "label": "青蛇藤蔓",
+            "cell": "格子2_1",
+            "mode": "once"
+          },
+          {
+            "slot": 4,
+            "order": 2,
+            "type": "plant",
+            "label": "青蛇藤蔓",
+            "cell": "格子2_2",
+            "mode": "once"
+          },
+          {
+            "slot": 4,
+            "order": 3,
+            "type": "plant",
+            "label": "青蛇藤蔓",
+            "cell": "格子2_3",
+            "mode": "once"
+          },
+          {
+            "slot": 5,
+            "order": 1,
+            "type": "plant",
+            "label": "芦荟医师",
+            "cell": "格子3_1",
+            "mode": "once"
+          },
+          {
+            "slot": 5,
+            "order": 2,
+            "type": "plant",
+            "label": "芦荟医师",
+            "cell": "格子3_3",
+            "mode": "once"
+          },
+          {
+            "slot": 5,
+            "order": 3,
+            "type": "plant",
+            "label": "芦荟医师",
+            "cell": "格子3_5",
+            "mode": "once"
+          },
+          {
+            "slot": 6,
+            "order": 1,
+            "type": "plant",
+            "label": "气流水仙花",
+            "cell": "格子4_1",
+            "mode": "once"
+          },
+          {
+            "slot": 6,
+            "order": 2,
+            "type": "plant",
+            "label": "气流水仙花",
+            "cell": "格子5_2",
+            "mode": "once"
+          },
+          {
+            "slot": 6,
+            "order": 3,
+            "type": "plant",
+            "label": "气流水仙花",
+            "cell": "格子4_3",
+            "mode": "once"
+          },
+          {
+            "slot": 6,
+            "order": 4,
+            "type": "plant",
+            "label": "气流水仙花",
+            "cell": "格子5_4",
+            "mode": "once"
+          },
+          {
+            "slot": 6,
+            "order": 5,
+            "type": "plant",
+            "label": "气流水仙花",
+            "cell": "格子4_5",
+            "mode": "once"
+          },
+          {
+            "slot": 7,
+            "order": 1,
+            "type": "plant",
+            "label": "南瓜头",
+            "cell": "格子4_1",
+            "mode": "once"
+          },
+          {
+            "slot": 7,
+            "order": 2,
+            "type": "plant",
+            "label": "南瓜头",
+            "cell": "格子5_2",
+            "mode": "once"
+          },
+          {
+            "slot": 7,
+            "order": 3,
+            "type": "plant",
+            "label": "南瓜头",
+            "cell": "格子4_3",
+            "mode": "once"
+          },
+          {
+            "slot": 7,
+            "order": 4,
+            "type": "plant",
+            "label": "南瓜头",
+            "cell": "格子5_4",
+            "mode": "once"
+          },
+          {
+            "slot": 7,
+            "order": 5,
+            "type": "plant",
+            "label": "南瓜头",
+            "cell": "格子4_5",
+            "mode": "once"
+          },
+          {
+            "slot": 1,
+            "order": 1,
+            "type": "plant",
+            "label": "超级机枪射手",
+            "cell": "格子1_2",
+            "mode": "once"
+          },
+          {
+            "slot": 1,
+            "order": 2,
+            "type": "plant",
+            "label": "超级机枪射手",
+            "cell": "格子1_1",
+            "mode": "once"
+          },
+          {
+            "slot": 3,
+            "order": 1,
+            "type": "plant",
+            "label": "桑葚爆破手",
+            "cell": "格子2_4",
+            "mode": "once"
+          },
+          {
+            "slot": 3,
+            "order": 2,
+            "type": "plant",
+            "label": "桑葚爆破手",
+            "cell": "格子2_5",
+            "mode": "once"
+          },
+          {
+            "slot": 3,
+            "order": 3,
+            "type": "plant",
+            "label": "桑葚爆破手",
+            "cell": "格子3_2",
+            "mode": "once"
+          },
+          {
+            "slot": 3,
+            "order": 4,
+            "type": "plant",
+            "label": "桑葚爆破手",
+            "cell": "格子3_4",
+            "mode": "once"
+          },
+          {
+            "slot": 3,
+            "order": 5,
+            "type": "plant",
+            "label": "桑葚爆破手",
+            "cell": "格子4_2",
+            "mode": "once"
+          },
+          {
+            "slot": 3,
+            "order": 6,
+            "type": "plant",
+            "label": "桑葚爆破手",
+            "cell": "格子4_4",
+            "mode": "once"
+          },
+          {
+            "slot": 4,
+            "order": 1,
+            "type": "plant",
+            "label": "青蛇藤蔓",
+            "cell": "格子2_4",
+            "mode": "once"
+          },
+          {
+            "slot": 4,
+            "order": 2,
+            "type": "plant",
+            "label": "青蛇藤蔓",
+            "cell": "格子2_5",
+            "mode": "once"
+          },
+          {
+            "slot": 4,
+            "order": 3,
+            "type": "plant",
+            "label": "青蛇藤蔓",
+            "cell": "格子3_2",
+            "mode": "once"
+          },
+          {
+            "slot": 4,
+            "order": 4,
+            "type": "plant",
+            "label": "青蛇藤蔓",
+            "cell": "格子3_4",
+            "mode": "once"
+          },
+          {
+            "slot": 4,
+            "order": 5,
+            "type": "plant",
+            "label": "青蛇藤蔓",
+            "cell": "格子4_2",
+            "mode": "once"
+          },
+          {
+            "slot": 4,
+            "order": 6,
+            "type": "plant",
+            "label": "青蛇藤蔓",
+            "cell": "格子4_4",
+            "mode": "once"
+          },
+          {
+            "slot": 8,
+            "order": 1,
+            "type": "plant",
+            "label": "寒冰地刺",
+            "cell": "格子5_1",
+            "mode": "once"
+          },
+          {
+            "slot": 8,
+            "order": 2,
+            "type": "plant",
+            "label": "寒冰地刺",
+            "cell": "格子5_3",
+            "mode": "once"
+          },
+          {
+            "slot": 8,
+            "order": 3,
+            "type": "plant",
+            "label": "寒冰地刺",
+            "cell": "格子5_5",
+            "mode": "once"
+          }
+        ],
+        "chain_blocks": {
+          "version": 1,
+          "blocks": [
+            {
+              "id": "once",
+              "name": "单次链",
+              "enabled": true,
+              "loop": false,
+              "rule": "count",
+              "count": 3,
+              "seconds": 7,
+              "clock": "local",
+              "cut": "round",
+              "gap": 0,
+              "actions": [
+                {
+                  "key": "ga:wave",
+                  "slot": null,
+                  "type": "action",
+                  "action": "wave",
+                  "label": "点波",
+                  "mode": "once",
+                  "cells": [],
+                  "dsl": "click:下一波",
+                  "freq": "all",
+                  "every": 1
+                },
+                {
+                  "key": "ga:speed",
+                  "slot": null,
+                  "type": "action",
+                  "action": "speed",
+                  "label": "加速",
+                  "mode": "once",
+                  "cells": [],
+                  "dsl": "click:加速",
+                  "freq": "all",
+                  "every": 1
+                },
+                {
+                  "key": "card1",
+                  "slot": 1,
+                  "type": "plant",
+                  "label": "超级机枪射手",
+                  "mode": "once",
+                  "cells": [
+                    "格子1_5"
+                  ],
+                  "waitAfter": 0,
+                  "freq": "all",
+                  "every": 1
+                },
+                {
+                  "key": "card1",
+                  "slot": 1,
+                  "type": "plant",
+                  "label": "超级机枪射手",
+                  "mode": "once",
+                  "cells": [
+                    "格子1_4"
+                  ],
+                  "waitAfter": 0,
+                  "freq": "all",
+                  "every": 1
+                },
+                {
+                  "key": "card1",
+                  "slot": 1,
+                  "type": "plant",
+                  "label": "超级机枪射手",
+                  "mode": "once",
+                  "cells": [
+                    "格子1_3"
+                  ],
+                  "waitAfter": 0,
+                  "freq": "all",
+                  "every": 1
+                },
+                {
+                  "key": "card3",
+                  "slot": 3,
+                  "type": "plant",
+                  "label": "桑葚爆破手",
+                  "mode": "once",
+                  "cells": [
+                    "格子2_1"
+                  ],
+                  "waitAfter": 0,
+                  "freq": "all",
+                  "every": 1
+                },
+                {
+                  "key": "card3",
+                  "slot": 3,
+                  "type": "plant",
+                  "label": "桑葚爆破手",
+                  "mode": "once",
+                  "cells": [
+                    "格子2_2"
+                  ],
+                  "waitAfter": 0,
+                  "freq": "all",
+                  "every": 1
+                },
+                {
+                  "key": "card3",
+                  "slot": 3,
+                  "type": "plant",
+                  "label": "桑葚爆破手",
+                  "mode": "once",
+                  "cells": [
+                    "格子2_3"
+                  ],
+                  "waitAfter": 0,
+                  "freq": "all",
+                  "every": 1
+                },
+                {
+                  "key": "card2",
+                  "slot": 2,
+                  "type": "plant",
+                  "label": "原始豌豆射手",
+                  "mode": "once",
+                  "cells": [
+                    "格子1_5"
+                  ],
+                  "waitAfter": 0,
+                  "freq": "all",
+                  "every": 1
+                },
+                {
+                  "key": "card2",
+                  "slot": 2,
+                  "type": "plant",
+                  "label": "原始豌豆射手",
+                  "mode": "once",
+                  "cells": [
+                    "格子1_4"
+                  ],
+                  "waitAfter": 0,
+                  "freq": "all",
+                  "every": 1
+                },
+                {
+                  "key": "card2",
+                  "slot": 2,
+                  "type": "plant",
+                  "label": "原始豌豆射手",
+                  "mode": "once",
+                  "cells": [
+                    "格子1_3"
+                  ],
+                  "waitAfter": 0,
+                  "freq": "all",
+                  "every": 1
+                },
+                {
+                  "key": "card4",
+                  "slot": 4,
+                  "type": "plant",
+                  "label": "青蛇藤蔓",
+                  "mode": "once",
+                  "cells": [
+                    "格子2_1"
+                  ],
+                  "waitAfter": 0,
+                  "freq": "all",
+                  "every": 1
+                },
+                {
+                  "key": "card4",
+                  "slot": 4,
+                  "type": "plant",
+                  "label": "青蛇藤蔓",
+                  "mode": "once",
+                  "cells": [
+                    "格子2_2"
+                  ],
+                  "waitAfter": 0,
+                  "freq": "all",
+                  "every": 1
+                },
+                {
+                  "key": "card4",
+                  "slot": 4,
+                  "type": "plant",
+                  "label": "青蛇藤蔓",
+                  "mode": "once",
+                  "cells": [
+                    "格子2_3"
+                  ],
+                  "waitAfter": 0,
+                  "freq": "all",
+                  "every": 1
+                },
+                {
+                  "key": "card5",
+                  "slot": 5,
+                  "type": "plant",
+                  "label": "芦荟医师",
+                  "mode": "once",
+                  "cells": [
+                    "格子3_1"
+                  ],
+                  "waitAfter": 0,
+                  "freq": "all",
+                  "every": 1
+                },
+                {
+                  "key": "card5",
+                  "slot": 5,
+                  "type": "plant",
+                  "label": "芦荟医师",
+                  "mode": "once",
+                  "cells": [
+                    "格子3_3"
+                  ],
+                  "waitAfter": 0,
+                  "freq": "all",
+                  "every": 1
+                },
+                {
+                  "key": "card5",
+                  "slot": 5,
+                  "type": "plant",
+                  "label": "芦荟医师",
+                  "mode": "once",
+                  "cells": [
+                    "格子3_5"
+                  ],
+                  "waitAfter": 0,
+                  "freq": "all",
+                  "every": 1
+                },
+                {
+                  "key": "card6",
+                  "slot": 6,
+                  "type": "plant",
+                  "label": "气流水仙花",
+                  "mode": "once",
+                  "cells": [
+                    "格子4_1"
+                  ],
+                  "waitAfter": 0,
+                  "freq": "all",
+                  "every": 1
+                },
+                {
+                  "key": "card6",
+                  "slot": 6,
+                  "type": "plant",
+                  "label": "气流水仙花",
+                  "mode": "once",
+                  "cells": [
+                    "格子5_2"
+                  ],
+                  "waitAfter": 0,
+                  "freq": "all",
+                  "every": 1
+                },
+                {
+                  "key": "card6",
+                  "slot": 6,
+                  "type": "plant",
+                  "label": "气流水仙花",
+                  "mode": "once",
+                  "cells": [
+                    "格子4_3"
+                  ],
+                  "waitAfter": 0,
+                  "freq": "all",
+                  "every": 1
+                },
+                {
+                  "key": "card6",
+                  "slot": 6,
+                  "type": "plant",
+                  "label": "气流水仙花",
+                  "mode": "once",
+                  "cells": [
+                    "格子5_4"
+                  ],
+                  "waitAfter": 0,
+                  "freq": "all",
+                  "every": 1
+                },
+                {
+                  "key": "card6",
+                  "slot": 6,
+                  "type": "plant",
+                  "label": "气流水仙花",
+                  "mode": "once",
+                  "cells": [
+                    "格子4_5"
+                  ],
+                  "waitAfter": 0,
+                  "freq": "all",
+                  "every": 1
+                },
+                {
+                  "key": "card7",
+                  "slot": 7,
+                  "type": "plant",
+                  "label": "南瓜头",
+                  "mode": "once",
+                  "cells": [
+                    "格子4_1"
+                  ],
+                  "waitAfter": 0,
+                  "freq": "all",
+                  "every": 1
+                },
+                {
+                  "key": "card7",
+                  "slot": 7,
+                  "type": "plant",
+                  "label": "南瓜头",
+                  "mode": "once",
+                  "cells": [
+                    "格子5_2"
+                  ],
+                  "waitAfter": 0,
+                  "freq": "all",
+                  "every": 1
+                },
+                {
+                  "key": "card7",
+                  "slot": 7,
+                  "type": "plant",
+                  "label": "南瓜头",
+                  "mode": "once",
+                  "cells": [
+                    "格子4_3"
+                  ],
+                  "waitAfter": 0,
+                  "freq": "all",
+                  "every": 1
+                },
+                {
+                  "key": "card7",
+                  "slot": 7,
+                  "type": "plant",
+                  "label": "南瓜头",
+                  "mode": "once",
+                  "cells": [
+                    "格子5_4"
+                  ],
+                  "waitAfter": 0,
+                  "freq": "all",
+                  "every": 1
+                },
+                {
+                  "key": "card7",
+                  "slot": 7,
+                  "type": "plant",
+                  "label": "南瓜头",
+                  "mode": "once",
+                  "cells": [
+                    "格子4_5"
+                  ],
+                  "waitAfter": 0,
+                  "freq": "all",
+                  "every": 1
+                },
+                {
+                  "key": "card1",
+                  "slot": 1,
+                  "type": "plant",
+                  "label": "超级机枪射手",
+                  "mode": "once",
+                  "cells": [
+                    "格子1_2"
+                  ],
+                  "waitAfter": 0,
+                  "freq": "all",
+                  "every": 1
+                },
+                {
+                  "key": "card1",
+                  "slot": 1,
+                  "type": "plant",
+                  "label": "超级机枪射手",
+                  "mode": "once",
+                  "cells": [
+                    "格子1_1"
+                  ],
+                  "waitAfter": 0,
+                  "freq": "all",
+                  "every": 1
+                },
+                {
+                  "key": "card3",
+                  "slot": 3,
+                  "type": "plant",
+                  "label": "桑葚爆破手",
+                  "mode": "once",
+                  "cells": [
+                    "格子2_4"
+                  ],
+                  "waitAfter": 0,
+                  "freq": "all",
+                  "every": 1
+                },
+                {
+                  "key": "card3",
+                  "slot": 3,
+                  "type": "plant",
+                  "label": "桑葚爆破手",
+                  "mode": "once",
+                  "cells": [
+                    "格子2_5"
+                  ],
+                  "waitAfter": 0,
+                  "freq": "all",
+                  "every": 1
+                },
+                {
+                  "key": "card3",
+                  "slot": 3,
+                  "type": "plant",
+                  "label": "桑葚爆破手",
+                  "mode": "once",
+                  "cells": [
+                    "格子3_2"
+                  ],
+                  "waitAfter": 0,
+                  "freq": "all",
+                  "every": 1
+                },
+                {
+                  "key": "card3",
+                  "slot": 3,
+                  "type": "plant",
+                  "label": "桑葚爆破手",
+                  "mode": "once",
+                  "cells": [
+                    "格子3_4"
+                  ],
+                  "waitAfter": 0,
+                  "freq": "all",
+                  "every": 1
+                },
+                {
+                  "key": "card3",
+                  "slot": 3,
+                  "type": "plant",
+                  "label": "桑葚爆破手",
+                  "mode": "once",
+                  "cells": [
+                    "格子4_2"
+                  ],
+                  "waitAfter": 0,
+                  "freq": "all",
+                  "every": 1
+                },
+                {
+                  "key": "card3",
+                  "slot": 3,
+                  "type": "plant",
+                  "label": "桑葚爆破手",
+                  "mode": "once",
+                  "cells": [
+                    "格子4_4"
+                  ],
+                  "waitAfter": 0,
+                  "freq": "all",
+                  "every": 1
+                },
+                {
+                  "key": "card4",
+                  "slot": 4,
+                  "type": "plant",
+                  "label": "青蛇藤蔓",
+                  "mode": "once",
+                  "cells": [
+                    "格子2_4"
+                  ],
+                  "waitAfter": 0,
+                  "freq": "all",
+                  "every": 1
+                },
+                {
+                  "key": "card4",
+                  "slot": 4,
+                  "type": "plant",
+                  "label": "青蛇藤蔓",
+                  "mode": "once",
+                  "cells": [
+                    "格子2_5"
+                  ],
+                  "waitAfter": 0,
+                  "freq": "all",
+                  "every": 1
+                },
+                {
+                  "key": "card4",
+                  "slot": 4,
+                  "type": "plant",
+                  "label": "青蛇藤蔓",
+                  "mode": "once",
+                  "cells": [
+                    "格子3_2"
+                  ],
+                  "waitAfter": 0,
+                  "freq": "all",
+                  "every": 1
+                },
+                {
+                  "key": "card4",
+                  "slot": 4,
+                  "type": "plant",
+                  "label": "青蛇藤蔓",
+                  "mode": "once",
+                  "cells": [
+                    "格子3_4"
+                  ],
+                  "waitAfter": 0,
+                  "freq": "all",
+                  "every": 1
+                },
+                {
+                  "key": "card4",
+                  "slot": 4,
+                  "type": "plant",
+                  "label": "青蛇藤蔓",
+                  "mode": "once",
+                  "cells": [
+                    "格子4_2"
+                  ],
+                  "waitAfter": 0,
+                  "freq": "all",
+                  "every": 1
+                },
+                {
+                  "key": "card4",
+                  "slot": 4,
+                  "type": "plant",
+                  "label": "青蛇藤蔓",
+                  "mode": "once",
+                  "cells": [
+                    "格子4_4"
+                  ],
+                  "waitAfter": 0,
+                  "freq": "all",
+                  "every": 1
+                },
+                {
+                  "key": "card8",
+                  "slot": 8,
+                  "type": "plant",
+                  "label": "寒冰地刺",
+                  "mode": "once",
+                  "cells": [
+                    "格子5_1"
+                  ],
+                  "waitAfter": 0,
+                  "freq": "all",
+                  "every": 1
+                },
+                {
+                  "key": "card8",
+                  "slot": 8,
+                  "type": "plant",
+                  "label": "寒冰地刺",
+                  "mode": "once",
+                  "cells": [
+                    "格子5_3"
+                  ],
+                  "waitAfter": 0,
+                  "freq": "all",
+                  "every": 1
+                },
+                {
+                  "key": "card8",
+                  "slot": 8,
+                  "type": "plant",
+                  "label": "寒冰地刺",
+                  "mode": "once",
+                  "cells": [
+                    "格子5_5"
+                  ],
+                  "waitAfter": 0,
+                  "freq": "all",
+                  "every": 1
+                }
+              ]
+            },
+            {
+              "id": "loop",
+              "name": "循环链",
+              "enabled": true,
+              "loop": true,
+              "rule": "forever",
+              "count": 3,
+              "seconds": 7,
+              "clock": "local",
+              "cut": "round",
+              "gap": 0,
+              "actions": [
+                {
+                  "key": "card1",
+                  "slot": 1,
+                  "type": "plant",
+                  "label": "超级机枪射手",
+                  "mode": "once",
+                  "cells": [
+                    "格子1_5"
+                  ],
+                  "waitAfter": 0,
+                  "freq": "all",
+                  "every": 1
+                }
+              ]
+            },
+            {
+              "id": "end",
+              "name": "收尾链",
+              "enabled": true,
+              "loop": false,
+              "rule": "count",
+              "count": 3,
+              "seconds": 7,
+              "clock": "local",
+              "cut": "round",
+              "gap": 0,
+              "actions": []
+            }
+          ],
+          "end": {
+            "before": 0,
+            "wait": 15,
+            "type": "settle",
+            "to": "loop"
+          }
+        }
+      },
+      "boss": {
+        "plant": [],
+        "feed": [],
+        "shovel": [],
+        "wave": false,
+        "once_chain": [
+          {
+            "key": "ga:speed",
+            "slot": null,
+            "type": "action",
+            "action": "speed",
+            "label": "加速",
+            "mode": "once",
+            "cells": [],
+            "dsl": "click:加速"
+          }
+        ],
+        "loop_chain": [],
+        "end_chain": [],
+        "sequence": []
+      }
+    },
+    {
+      "from_level": 36,
+      "to_level": 150,
+      "label": "",
+      "colorIdx": 1,
+      "iconMode": "auto",
+      "iconPlant": "",
+      "levels": [
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59,
+        60,
+        61,
+        62,
+        63,
+        64,
+        65,
+        66,
+        67,
+        68,
+        69,
+        70,
+        71,
+        72,
+        73,
+        74,
+        75,
+        76,
+        77,
+        78,
+        79,
+        80,
+        81,
+        82,
+        83,
+        84,
+        85,
+        86,
+        87,
+        88,
+        89,
+        90,
+        91,
+        92,
+        93,
+        94,
+        95,
+        96,
+        97,
+        98,
+        99,
+        100,
+        101,
+        102,
+        103,
+        104,
+        105,
+        106,
+        107,
+        108,
+        109,
+        110,
+        111,
+        112,
+        113,
+        114,
+        115,
+        116,
+        117,
+        118,
+        119,
+        120,
+        121,
+        122,
+        123,
+        124,
+        125,
+        126,
+        127,
+        128,
+        129,
+        130,
+        131,
+        132,
+        133,
+        134,
+        135,
+        136,
+        137,
+        138,
+        139,
+        140,
+        141,
+        142,
+        143,
+        144,
+        145,
+        146,
+        147,
+        148,
+        149
+      ],
+      "cover": {
+        "picks": [
+          36,
+          37,
+          38,
+          39,
+          40,
+          41,
+          42,
+          43,
+          44,
+          45,
+          46,
+          47,
+          48,
+          49,
+          50,
+          51,
+          52,
+          53,
+          54,
+          55,
+          56,
+          57,
+          58,
+          59,
+          60,
+          61,
+          62,
+          63,
+          64,
+          65,
+          66,
+          67,
+          68,
+          69,
+          70,
+          71,
+          72,
+          73,
+          74,
+          75,
+          76,
+          77,
+          78,
+          79,
+          80,
+          81,
+          82,
+          83,
+          84,
+          85,
+          86,
+          87,
+          88,
+          89,
+          90,
+          91,
+          92,
+          93,
+          94,
+          95,
+          96,
+          97,
+          98,
+          99,
+          100,
+          101,
+          102,
+          103,
+          104,
+          105,
+          106,
+          107,
+          108,
+          109,
+          110,
+          111,
+          112,
+          113,
+          114,
+          115,
+          116,
+          117,
+          118,
+          119,
+          120,
+          121,
+          122,
+          123,
+          124,
+          125,
+          126,
+          127,
+          128,
+          129,
+          130,
+          131,
+          132,
+          133,
+          134,
+          135,
+          136,
+          137,
+          138,
+          139,
+          140,
+          141,
+          142,
+          143,
+          144,
+          145,
+          146,
+          147,
+          148,
+          149
+        ]
+      },
+      "lineup": {
+        "plants": [
+          "超级机枪射手",
+          "原始豌豆射手",
+          "桑葚爆破手",
+          "青蛇藤蔓",
+          "芦荟医师",
+          "气流水仙花",
+          "南瓜头",
+          "寒冰地刺"
+        ],
+        "deck": null,
+        "artifact": null
+      },
+      "boss_lineup": {
+        "plants": [
+          "超级机枪射手",
+          "原始豌豆射手",
+          "桑葚爆破手",
+          "青蛇藤蔓",
+          "芦荟医师",
+          "气流水仙花",
+          "南瓜头",
+          "寒冰地刺"
+        ],
+        "deck": null,
+        "artifact": null
+      },
+      "slots": {
+        "1": "超级机枪射手",
+        "2": "原始豌豆射手",
+        "3": "桑葚爆破手",
+        "4": "青蛇藤蔓",
+        "5": "芦荟医师",
+        "6": "气流水仙花",
+        "7": "南瓜头",
+        "8": "寒冰地刺"
+      },
+      "squad": null,
+      "boss_squad": null,
+      "bossLineupMode": "",
+      "bossDeckNo": 1,
+      "bossSlots": {},
+      "artifact": null,
+      "artifact_en": null,
+      "artifact_body": null,
+      "bossArtifact": null,
+      "boss_artifact_en": null,
+      "boss_artifact_body": null,
+      "artifact_verify": [],
+      "boss_artifact_verify": [],
+      "fail_after": "stop",
+      "on_restart": {
+        "count": 0,
+        "to": 0
+      },
+      "slotModes": {
+        "artifactswipe": "once",
+        "card1": "once",
+        "card2": "once",
+        "card3": "once",
+        "card4": "once",
+        "card5": "once",
+        "card6": "once",
+        "card7": "once",
+        "card8": "once",
+        "feed": "once",
+        "shovel": "once",
+        "skill": "once",
+        "tapcell": "once"
+      },
+      "slotOrder": [
+        {
+          "key": "ga:wave",
+          "ga": "wave",
+          "blockRef": "a7d3f210-f267-415d-b6da-9cdb6528061e",
+          "dsl": "click:下一波"
+        },
+        {
+          "key": "ga:speed",
+          "ga": "speed",
+          "blockRef": "1af5a6c0-c33e-4110-973d-b51c003d46b7",
+          "dsl": "click:加速"
+        },
+        {
+          "key": "card1",
+          "from": -1,
+          "to": -1,
+          "picked": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ]
+        },
+        {
+          "key": "card2",
+          "from": -1,
+          "to": -1,
+          "picked": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ]
+        },
+        {
+          "key": "card3",
+          "from": -1,
+          "to": -1,
+          "picked": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ]
+        },
+        {
+          "key": "card4",
+          "from": -1,
+          "to": -1,
+          "picked": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ]
+        },
+        {
+          "key": "card5",
+          "from": -1,
+          "to": -1,
+          "picked": [
+            0,
+            1,
+            2
+          ]
+        },
+        {
+          "key": "card6",
+          "from": -1,
+          "to": -1,
+          "picked": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ]
+        },
+        {
+          "key": "card7",
+          "from": -1,
+          "to": -1,
+          "picked": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ]
+        },
+        {
+          "key": "card8",
+          "from": -1,
+          "to": -1,
+          "picked": [
+            0,
+            1,
+            2
+          ]
+        }
+      ],
+      "loopOrder": [],
+      "endOrder": [],
+      "waitAfter": {},
+      "blockPlan": {
+        "version": 1,
+        "blocks": [
+          {
+            "id": "once",
+            "name": "单次链",
+            "enabled": true,
+            "loop": false,
+            "rule": "count",
+            "count": 3,
+            "seconds": 7,
+            "clock": "local",
+            "cut": "round",
+            "gap": 0,
+            "actions": [
+              {
+                "ref": "a7d3f210-f267-415d-b6da-9cdb6528061e",
+                "freq": "all",
+                "every": 1
+              },
+              {
+                "ref": "1af5a6c0-c33e-4110-973d-b51c003d46b7",
+                "freq": "all",
+                "every": 1
+              },
+              {
+                "ref": "d98da04a-499f-4711-aa88-55e7c110b4f5",
+                "freq": "all",
+                "every": 1
+              },
+              {
+                "ref": "3e19966e-e06f-4a4d-8858-e719ffb9a20c",
+                "freq": "all",
+                "every": 1
+              },
+              {
+                "ref": "8a333b0a-1ff4-46e6-80a0-e2ae164b5e47",
+                "freq": "all",
+                "every": 1
+              },
+              {
+                "ref": "6bc6162e-8e4d-4d30-86b1-eca70bea836e",
+                "freq": "all",
+                "every": 1
+              },
+              {
+                "ref": "5e02fa0e-6174-48ac-aa0c-9adf8828a158",
+                "freq": "all",
+                "every": 1
+              },
+              {
+                "ref": "398aa617-3b0c-4914-b084-ed2864b1c67b",
+                "freq": "all",
+                "every": 1
+              },
+              {
+                "ref": "2d374d11-9e47-4cd9-834a-7349b3d4f750",
+                "freq": "all",
+                "every": 1
+              },
+              {
+                "ref": "cfa71613-c9d3-4d97-b52d-1dd377a6876a",
+                "freq": "all",
+                "every": 1
+              },
+              {
+                "ref": "bb3d1d38-6e28-45fa-b8d9-37189a961868",
+                "freq": "all",
+                "every": 1
+              },
+              {
+                "ref": "a1a8b9af-bc7b-499b-8d3f-f888686365ff",
+                "freq": "all",
+                "every": 1
+              },
+              {
+                "ref": "4a484083-6ec8-4dc4-9c37-037bec83d772",
+                "freq": "all",
+                "every": 1
+              },
+              {
+                "ref": "ef0f1ab6-e8b7-402b-b26f-40475e25839b",
+                "freq": "all",
+                "every": 1
+              },
+              {
+                "ref": "ba4202b0-8f91-4209-9132-b85d395bd5b3",
+                "freq": "all",
+                "every": 1
+              },
+              {
+                "ref": "34d0be33-3fc5-4f6c-8866-4950a74d48e9",
+                "freq": "all",
+                "every": 1
+              },
+              {
+                "ref": "d92f4d83-318a-4d54-b894-3b0533edb22f",
+                "freq": "all",
+                "every": 1
+              },
+              {
+                "ref": "5e7a5728-2c25-4bd3-a043-8bd7637d6b12",
+                "freq": "all",
+                "every": 1
+              },
+              {
+                "ref": "f18244be-e75c-4d9e-9ee2-f16b9b1d4138",
+                "freq": "all",
+                "every": 1
+              },
+              {
+                "ref": "275d27ce-c218-4310-8d65-c1aa9973da39",
+                "freq": "all",
+                "every": 1
+              },
+              {
+                "ref": "3db7c162-aaad-44f0-8890-51da2e43cf8d",
+                "freq": "all",
+                "every": 1
+              },
+              {
+                "ref": "9d203f0a-3fc3-42cb-bea6-f6849aed3149",
+                "freq": "all",
+                "every": 1
+              },
+              {
+                "ref": "8975d8c0-0d66-4c0f-adc4-8e5cb3113446",
+                "freq": "all",
+                "every": 1
+              },
+              {
+                "ref": "c05cacdc-c307-4b3a-b9b2-227db2f62242",
+                "freq": "all",
+                "every": 1
+              },
+              {
+                "ref": "ef44fe83-5fdd-4ed2-98c4-351b136fe1e1",
+                "freq": "all",
+                "every": 1
+              },
+              {
+                "ref": "8311c4ce-e98b-4799-a41f-468ce818717a",
+                "freq": "all",
+                "every": 1
+              },
+              {
+                "ref": "707eb0e8-9764-4745-a7d1-9a68948bcf5e",
+                "freq": "all",
+                "every": 1
+              },
+              {
+                "ref": "82f3559a-d8f1-4f76-8cfe-10b7098caeee",
+                "freq": "all",
+                "every": 1
+              },
+              {
+                "ref": "0b419902-4b43-4ef4-b7e4-977dfebe6e9e",
+                "freq": "all",
+                "every": 1
+              },
+              {
+                "ref": "9b01bcc7-e7f7-421e-9a05-40e59159c4d3",
+                "freq": "all",
+                "every": 1
+              },
+              {
+                "ref": "6209a8e0-c799-4e1c-929f-4ed1522b6b63",
+                "freq": "all",
+                "every": 1
+              },
+              {
+                "ref": "79d69dbf-0ed2-4e92-a959-e13b55870c30",
+                "freq": "all",
+                "every": 1
+              },
+              {
+                "ref": "4ce684ff-faa1-4a78-b288-8bef8004de20",
+                "freq": "all",
+                "every": 1
+              },
+              {
+                "ref": "71659967-d7a8-489e-a0fb-5d27dab2feb1",
+                "freq": "all",
+                "every": 1
+              },
+              {
+                "ref": "033704d1-903a-4f4b-9c60-6564aed009f6",
+                "freq": "all",
+                "every": 1
+              },
+              {
+                "ref": "6eb2eb41-c50e-4625-8bf1-e2d8fe6efa8e",
+                "freq": "all",
+                "every": 1
+              },
+              {
+                "ref": "ca7f2602-859e-4497-82fa-8d5d5fcedba8",
+                "freq": "all",
+                "every": 1
+              },
+              {
+                "ref": "2b3bef3d-b40b-46c4-b8ae-0db296227eaf",
+                "freq": "all",
+                "every": 1
+              },
+              {
+                "ref": "651654a1-9a4a-48f3-9ed4-cceeee8beefb",
+                "freq": "all",
+                "every": 1
+              },
+              {
+                "ref": "09cdeb61-90d0-4ec8-864b-2cf6a95beb97",
+                "freq": "all",
+                "every": 1
+              },
+              {
+                "ref": "2c1cd9cc-b59c-433a-b4d2-902d0e8998a7",
+                "freq": "all",
+                "every": 1
+              },
+              {
+                "ref": "f3f1110b-9e98-4b3d-a2c0-b956ec9a5579",
+                "freq": "all",
+                "every": 1
+              },
+              {
+                "ref": "d7e87e67-cfff-4986-a6b5-74621dba286e",
+                "freq": "all",
+                "every": 1
+              },
+              {
+                "ref": "429a3b23-eb39-4f6c-bcb8-c3a9ea4ae19b",
+                "freq": "all",
+                "every": 1
+              },
+              {
+                "ref": "b68ea9db-757b-4a43-b486-96d244c51ce4",
+                "freq": "all",
+                "every": 1
+              },
+              {
+                "ref": "24ecc225-0aba-4cd4-9b67-31ac7cc5d758",
+                "freq": "all",
+                "every": 1
+              }
+            ]
+          },
+          {
+            "id": "loop",
+            "name": "循环链",
+            "enabled": true,
+            "loop": true,
+            "rule": "forever",
+            "count": 3,
+            "seconds": 7,
+            "clock": "local",
+            "cut": "round",
+            "gap": 0,
+            "actions": [
+              {
+                "ref": "d98da04a-499f-4711-aa88-55e7c110b4f5",
+                "freq": "all",
+                "every": 1
+              }
+            ]
+          },
+          {
+            "id": "end",
+            "name": "收尾链",
+            "enabled": true,
+            "loop": false,
+            "rule": "count",
+            "count": 3,
+            "seconds": 7,
+            "clock": "local",
+            "cut": "round",
+            "gap": 0,
+            "actions": []
+          }
+        ],
+        "end": {
+          "before": 0,
+          "wait": 15,
+          "type": "settle",
+          "to": "loop"
+        }
+      },
+      "endType": "detect",
+      "endPostDelay": 15000,
+      "endLoopCount": 3,
+      "endAfterAction": "sub",
+      "endSettleMs": 15000,
+      "endSubAction": "loop",
+      "bossSlotModes": {},
+      "bossSlotOrder": [
+        {
+          "dsl": "click:加速",
+          "ga": "speed",
+          "key": "ga:speed"
+        }
+      ],
+      "bossLoopOrder": [],
+      "bossEndOrder": [],
+      "bossEndAfterAction": null,
+      "bossEndSubAction": null,
+      "bossEndSettleMs": null,
+      "autoWave": null,
+      "zombieSpeed": null,
+      "battleWaitMs": 0,
+      "battle_wait_ms": 0,
+      "bossWaitAfter": {},
+      "supplyPicks": [
+        {
+          "id": "view",
+          "img": "查看.png",
+          "name": "查看",
+          "pinned": true
+        },
+        {
+          "id": "all",
+          "img": "全部植物.png",
+          "name": "全部植物"
+        },
+        {
+          "id": "orange",
+          "img": "橙色植物.png",
+          "name": "橙色植物"
+        },
+        {
+          "id": "purple",
+          "img": "紫色植物.png",
+          "name": "紫色植物"
+        },
+        {
+          "id": "blue",
+          "img": "蓝色植物.png",
+          "name": "蓝色植物"
+        },
+        {
+          "id": "green",
+          "img": "绿色植物.png",
+          "name": "绿色植物"
+        },
+        {
+          "id": "white",
+          "img": "白色植物.png",
+          "name": "白色植物"
+        },
+        {
+          "id": "artifact",
+          "img": "神器.png",
+          "name": "神器"
+        },
+        {
+          "id": "sun",
+          "img": "能量豆.png",
+          "name": "能量豆"
+        },
+        {
+          "id": "cucumber",
+          "img": "bomb.png",
+          "name": "黄瓜"
+        }
+      ],
+      "boardEarly": [
+        [
+          [
+            {
+              "blockRef": "5e02fa0e-6174-48ac-aa0c-9adf8828a158",
+              "col": 1,
+              "id": "card1",
+              "label": "超级机枪射手",
+              "mode": "once",
+              "ord": 4,
+              "plant": {
+                "img": "static/plant/megagatling.webp",
+                "name": "超级机枪射手",
+                "rare": 4
+              },
+              "row": 1,
+              "seq": 5,
+              "type": "plant"
+            },
+            {
+              "blockRef": "a1a8b9af-bc7b-499b-8d3f-f888686365ff",
+              "col": 1,
+              "id": "card2",
+              "label": "原始豌豆射手",
+              "mode": "once",
+              "ord": 9,
+              "plant": {
+                "img": "static/plant/primalpeashooter.webp",
+                "name": "原始豌豆射手",
+                "rare": 2
+              },
+              "row": 1,
+              "seq": 5,
+              "type": "plant"
+            }
+          ],
+          [
+            {
+              "blockRef": "4a484083-6ec8-4dc4-9c37-037bec83d772",
+              "col": 2,
+              "id": "card3",
+              "label": "桑葚爆破手",
+              "mode": "once",
+              "ord": 10,
+              "plant": {
+                "img": "static/plant/mulberry.webp",
+                "name": "桑葚爆破手",
+                "rare": 4
+              },
+              "row": 1,
+              "seq": 1,
+              "type": "plant"
+            },
+            {
+              "blockRef": "9d203f0a-3fc3-42cb-bea6-f6849aed3149",
+              "col": 2,
+              "id": "card4",
+              "label": "青蛇藤蔓",
+              "mode": "once",
+              "ord": 15,
+              "plant": {
+                "img": "static/plant/poisonvine.webp",
+                "name": "青蛇藤蔓",
+                "rare": 4
+              },
+              "row": 1,
+              "seq": 1,
+              "type": "plant"
+            }
+          ],
+          [
+            {
+              "blockRef": "6209a8e0-c799-4e1c-929f-4ed1522b6b63",
+              "col": 3,
+              "id": "card5",
+              "label": "芦荟医师",
+              "mode": "once",
+              "ord": 20,
+              "plant": {
+                "img": "static/plant/aloes.webp",
+                "name": "芦荟医师",
+                "rare": 3
+              },
+              "row": 1,
+              "seq": 1,
+              "type": "plant"
+            }
+          ],
+          [
+            {
+              "blockRef": "71659967-d7a8-489e-a0fb-5d27dab2feb1",
+              "col": 4,
+              "id": "card6",
+              "label": "气流水仙花",
+              "mode": "once",
+              "ord": 23,
+              "plant": {
+                "img": "static/plant/draftodil.webp",
+                "name": "气流水仙花",
+                "rare": 3
+              },
+              "row": 1,
+              "seq": 1,
+              "type": "plant"
+            },
+            {
+              "blockRef": "651654a1-9a4a-48f3-9ed4-cceeee8beefb",
+              "col": 4,
+              "id": "card7",
+              "label": "南瓜头",
+              "mode": "once",
+              "ord": 28,
+              "plant": {
+                "img": "static/plant/pumpkin.webp",
+                "name": "南瓜头",
+                "rare": 2
+              },
+              "row": 1,
+              "seq": 1,
+              "type": "plant"
+            }
+          ],
+          [
+            {
+              "blockRef": "429a3b23-eb39-4f6c-bcb8-c3a9ea4ae19b",
+              "col": 5,
+              "id": "card8",
+              "label": "寒冰地刺",
+              "mode": "once",
+              "ord": 41,
+              "plant": {
+                "img": "static/plant/iceweed.webp",
+                "name": "寒冰地刺",
+                "rare": 4
+              },
+              "row": 1,
+              "seq": 1,
+              "type": "plant"
+            }
+          ],
+          [],
+          [],
+          [],
+          []
+        ],
+        [
+          [
+            {
+              "blockRef": "6bc6162e-8e4d-4d30-86b1-eca70bea836e",
+              "col": 1,
+              "id": "card1",
+              "label": "超级机枪射手",
+              "mode": "once",
+              "ord": 3,
+              "plant": {
+                "img": "static/plant/megagatling.webp",
+                "name": "超级机枪射手",
+                "rare": 4
+              },
+              "row": 2,
+              "seq": 4,
+              "type": "plant"
+            },
+            {
+              "blockRef": "bb3d1d38-6e28-45fa-b8d9-37189a961868",
+              "col": 1,
+              "id": "card2",
+              "label": "原始豌豆射手",
+              "mode": "once",
+              "ord": 8,
+              "plant": {
+                "img": "static/plant/primalpeashooter.webp",
+                "name": "原始豌豆射手",
+                "rare": 2
+              },
+              "row": 2,
+              "seq": 4,
+              "type": "plant"
+            }
+          ],
+          [
+            {
+              "blockRef": "ef0f1ab6-e8b7-402b-b26f-40475e25839b",
+              "col": 2,
+              "id": "card3",
+              "label": "桑葚爆破手",
+              "mode": "once",
+              "ord": 11,
+              "plant": {
+                "img": "static/plant/mulberry.webp",
+                "name": "桑葚爆破手",
+                "rare": 4
+              },
+              "row": 2,
+              "seq": 2,
+              "type": "plant"
+            },
+            {
+              "blockRef": "8975d8c0-0d66-4c0f-adc4-8e5cb3113446",
+              "col": 2,
+              "id": "card4",
+              "label": "青蛇藤蔓",
+              "mode": "once",
+              "ord": 16,
+              "plant": {
+                "img": "static/plant/poisonvine.webp",
+                "name": "青蛇藤蔓",
+                "rare": 4
+              },
+              "row": 2,
+              "seq": 2,
+              "type": "plant"
+            }
+          ],
+          [
+            {
+              "blockRef": "5e7a5728-2c25-4bd3-a043-8bd7637d6b12",
+              "col": 3,
+              "id": "card3",
+              "label": "桑葚爆破手",
+              "mode": "once",
+              "ord": 33,
+              "plant": {
+                "img": "static/plant/mulberry.webp",
+                "name": "桑葚爆破手",
+                "rare": 4
+              },
+              "row": 2,
+              "seq": 6,
+              "type": "plant"
+            },
+            {
+              "blockRef": "82f3559a-d8f1-4f76-8cfe-10b7098caeee",
+              "col": 3,
+              "id": "card4",
+              "label": "青蛇藤蔓",
+              "mode": "once",
+              "ord": 37,
+              "plant": {
+                "img": "static/plant/poisonvine.webp",
+                "name": "青蛇藤蔓",
+                "rare": 4
+              },
+              "row": 2,
+              "seq": 6,
+              "type": "plant"
+            }
+          ],
+          [
+            {
+              "blockRef": "275d27ce-c218-4310-8d65-c1aa9973da39",
+              "col": 4,
+              "id": "card3",
+              "label": "桑葚爆破手",
+              "mode": "once",
+              "ord": 35,
+              "plant": {
+                "img": "static/plant/mulberry.webp",
+                "name": "桑葚爆破手",
+                "rare": 4
+              },
+              "row": 2,
+              "seq": 8,
+              "type": "plant"
+            },
+            {
+              "blockRef": "707eb0e8-9764-4745-a7d1-9a68948bcf5e",
+              "col": 4,
+              "id": "card4",
+              "label": "青蛇藤蔓",
+              "mode": "once",
+              "ord": 38,
+              "plant": {
+                "img": "static/plant/poisonvine.webp",
+                "name": "青蛇藤蔓",
+                "rare": 4
+              },
+              "row": 2,
+              "seq": 7,
+              "type": "plant"
+            }
+          ],
+          [
+            {
+              "blockRef": "033704d1-903a-4f4b-9c60-6564aed009f6",
+              "col": 5,
+              "id": "card6",
+              "label": "气流水仙花",
+              "mode": "once",
+              "ord": 24,
+              "plant": {
+                "img": "static/plant/draftodil.webp",
+                "name": "气流水仙花",
+                "rare": 3
+              },
+              "row": 2,
+              "seq": 2,
+              "type": "plant"
+            },
+            {
+              "blockRef": "09cdeb61-90d0-4ec8-864b-2cf6a95beb97",
+              "col": 5,
+              "id": "card7",
+              "label": "南瓜头",
+              "mode": "once",
+              "ord": 29,
+              "plant": {
+                "img": "static/plant/pumpkin.webp",
+                "name": "南瓜头",
+                "rare": 2
+              },
+              "row": 2,
+              "seq": 2,
+              "type": "plant"
+            }
+          ],
+          [],
+          [],
+          [],
+          []
+        ],
+        [
+          [
+            {
+              "blockRef": "8a333b0a-1ff4-46e6-80a0-e2ae164b5e47",
+              "col": 1,
+              "id": "card1",
+              "label": "超级机枪射手",
+              "mode": "once",
+              "ord": 2,
+              "plant": {
+                "img": "static/plant/megagatling.webp",
+                "name": "超级机枪射手",
+                "rare": 4
+              },
+              "row": 3,
+              "seq": 3,
+              "type": "plant"
+            },
+            {
+              "blockRef": "cfa71613-c9d3-4d97-b52d-1dd377a6876a",
+              "col": 1,
+              "id": "card2",
+              "label": "原始豌豆射手",
+              "mode": "once",
+              "ord": 7,
+              "plant": {
+                "img": "static/plant/primalpeashooter.webp",
+                "name": "原始豌豆射手",
+                "rare": 2
+              },
+              "row": 3,
+              "seq": 3,
+              "type": "plant"
+            }
+          ],
+          [
+            {
+              "blockRef": "ba4202b0-8f91-4209-9132-b85d395bd5b3",
+              "col": 2,
+              "id": "card3",
+              "label": "桑葚爆破手",
+              "mode": "once",
+              "ord": 12,
+              "plant": {
+                "img": "static/plant/mulberry.webp",
+                "name": "桑葚爆破手",
+                "rare": 4
+              },
+              "row": 3,
+              "seq": 3,
+              "type": "plant"
+            },
+            {
+              "blockRef": "c05cacdc-c307-4b3a-b9b2-227db2f62242",
+              "col": 2,
+              "id": "card4",
+              "label": "青蛇藤蔓",
+              "mode": "once",
+              "ord": 17,
+              "plant": {
+                "img": "static/plant/poisonvine.webp",
+                "name": "青蛇藤蔓",
+                "rare": 4
+              },
+              "row": 3,
+              "seq": 3,
+              "type": "plant"
+            }
+          ],
+          [
+            {
+              "blockRef": "79d69dbf-0ed2-4e92-a959-e13b55870c30",
+              "col": 3,
+              "id": "card5",
+              "label": "芦荟医师",
+              "mode": "once",
+              "ord": 21,
+              "plant": {
+                "img": "static/plant/aloes.webp",
+                "name": "芦荟医师",
+                "rare": 3
+              },
+              "row": 3,
+              "seq": 2,
+              "type": "plant"
+            }
+          ],
+          [
+            {
+              "blockRef": "6eb2eb41-c50e-4625-8bf1-e2d8fe6efa8e",
+              "col": 4,
+              "id": "card6",
+              "label": "气流水仙花",
+              "mode": "once",
+              "ord": 25,
+              "plant": {
+                "img": "static/plant/draftodil.webp",
+                "name": "气流水仙花",
+                "rare": 3
+              },
+              "row": 3,
+              "seq": 3,
+              "type": "plant"
+            },
+            {
+              "blockRef": "2c1cd9cc-b59c-433a-b4d2-902d0e8998a7",
+              "col": 4,
+              "id": "card7",
+              "label": "南瓜头",
+              "mode": "once",
+              "ord": 30,
+              "plant": {
+                "img": "static/plant/pumpkin.webp",
+                "name": "南瓜头",
+                "rare": 2
+              },
+              "row": 3,
+              "seq": 3,
+              "type": "plant"
+            }
+          ],
+          [
+            {
+              "blockRef": "b68ea9db-757b-4a43-b486-96d244c51ce4",
+              "col": 5,
+              "id": "card8",
+              "label": "寒冰地刺",
+              "mode": "once",
+              "ord": 42,
+              "plant": {
+                "img": "static/plant/iceweed.webp",
+                "name": "寒冰地刺",
+                "rare": 4
+              },
+              "row": 3,
+              "seq": 2,
+              "type": "plant"
+            }
+          ],
+          [],
+          [],
+          [],
+          []
+        ],
+        [
+          [
+            {
+              "blockRef": "3e19966e-e06f-4a4d-8858-e719ffb9a20c",
+              "col": 1,
+              "id": "card1",
+              "label": "超级机枪射手",
+              "mode": "once",
+              "ord": 1,
+              "plant": {
+                "img": "static/plant/megagatling.webp",
+                "name": "超级机枪射手",
+                "rare": 4
+              },
+              "row": 4,
+              "seq": 2,
+              "type": "plant"
+            },
+            {
+              "blockRef": "2d374d11-9e47-4cd9-834a-7349b3d4f750",
+              "col": 1,
+              "id": "card2",
+              "label": "原始豌豆射手",
+              "mode": "once",
+              "ord": 6,
+              "plant": {
+                "img": "static/plant/primalpeashooter.webp",
+                "name": "原始豌豆射手",
+                "rare": 2
+              },
+              "row": 4,
+              "seq": 2,
+              "type": "plant"
+            }
+          ],
+          [
+            {
+              "blockRef": "34d0be33-3fc5-4f6c-8866-4950a74d48e9",
+              "col": 2,
+              "id": "card3",
+              "label": "桑葚爆破手",
+              "mode": "once",
+              "ord": 13,
+              "plant": {
+                "img": "static/plant/mulberry.webp",
+                "name": "桑葚爆破手",
+                "rare": 4
+              },
+              "row": 4,
+              "seq": 4,
+              "type": "plant"
+            },
+            {
+              "blockRef": "ef44fe83-5fdd-4ed2-98c4-351b136fe1e1",
+              "col": 2,
+              "id": "card4",
+              "label": "青蛇藤蔓",
+              "mode": "once",
+              "ord": 18,
+              "plant": {
+                "img": "static/plant/poisonvine.webp",
+                "name": "青蛇藤蔓",
+                "rare": 4
+              },
+              "row": 4,
+              "seq": 4,
+              "type": "plant"
+            }
+          ],
+          [
+            {
+              "blockRef": "f18244be-e75c-4d9e-9ee2-f16b9b1d4138",
+              "col": 3,
+              "id": "card3",
+              "label": "桑葚爆破手",
+              "mode": "once",
+              "ord": 34,
+              "plant": {
+                "img": "static/plant/mulberry.webp",
+                "name": "桑葚爆破手",
+                "rare": 4
+              },
+              "row": 4,
+              "seq": 7,
+              "type": "plant"
+            },
+            {
+              "blockRef": "0b419902-4b43-4ef4-b7e4-977dfebe6e9e",
+              "col": 3,
+              "id": "card4",
+              "label": "青蛇藤蔓",
+              "mode": "once",
+              "ord": 39,
+              "plant": {
+                "img": "static/plant/poisonvine.webp",
+                "name": "青蛇藤蔓",
+                "rare": 4
+              },
+              "row": 4,
+              "seq": 8,
+              "type": "plant"
+            }
+          ],
+          [
+            {
+              "blockRef": "3db7c162-aaad-44f0-8890-51da2e43cf8d",
+              "col": 4,
+              "id": "card3",
+              "label": "桑葚爆破手",
+              "mode": "once",
+              "ord": 36,
+              "plant": {
+                "img": "static/plant/mulberry.webp",
+                "name": "桑葚爆破手",
+                "rare": 4
+              },
+              "row": 4,
+              "seq": 9,
+              "type": "plant"
+            },
+            {
+              "blockRef": "9b01bcc7-e7f7-421e-9a05-40e59159c4d3",
+              "col": 4,
+              "id": "card4",
+              "label": "青蛇藤蔓",
+              "mode": "once",
+              "ord": 40,
+              "plant": {
+                "img": "static/plant/poisonvine.webp",
+                "name": "青蛇藤蔓",
+                "rare": 4
+              },
+              "row": 4,
+              "seq": 9,
+              "type": "plant"
+            }
+          ],
+          [
+            {
+              "blockRef": "ca7f2602-859e-4497-82fa-8d5d5fcedba8",
+              "col": 5,
+              "id": "card6",
+              "label": "气流水仙花",
+              "mode": "once",
+              "ord": 26,
+              "plant": {
+                "img": "static/plant/draftodil.webp",
+                "name": "气流水仙花",
+                "rare": 3
+              },
+              "row": 4,
+              "seq": 4,
+              "type": "plant"
+            },
+            {
+              "blockRef": "f3f1110b-9e98-4b3d-a2c0-b956ec9a5579",
+              "col": 5,
+              "id": "card7",
+              "label": "南瓜头",
+              "mode": "once",
+              "ord": 31,
+              "plant": {
+                "img": "static/plant/pumpkin.webp",
+                "name": "南瓜头",
+                "rare": 2
+              },
+              "row": 4,
+              "seq": 4,
+              "type": "plant"
+            }
+          ],
+          [],
+          [],
+          [],
+          []
+        ],
+        [
+          [
+            {
+              "blockRef": "d98da04a-499f-4711-aa88-55e7c110b4f5",
+              "col": 1,
+              "id": "card1",
+              "label": "超级机枪射手",
+              "mode": "once",
+              "ord": 0,
+              "plant": {
+                "img": "static/plant/megagatling.webp",
+                "name": "超级机枪射手",
+                "rare": 4
+              },
+              "row": 5,
+              "seq": 1,
+              "type": "plant"
+            },
+            {
+              "blockRef": "398aa617-3b0c-4914-b084-ed2864b1c67b",
+              "col": 1,
+              "id": "card2",
+              "label": "原始豌豆射手",
+              "mode": "once",
+              "ord": 5,
+              "plant": {
+                "img": "static/plant/primalpeashooter.webp",
+                "name": "原始豌豆射手",
+                "rare": 2
+              },
+              "row": 5,
+              "seq": 1,
+              "type": "plant"
+            }
+          ],
+          [
+            {
+              "blockRef": "d92f4d83-318a-4d54-b894-3b0533edb22f",
+              "col": 2,
+              "id": "card3",
+              "label": "桑葚爆破手",
+              "mode": "once",
+              "ord": 14,
+              "plant": {
+                "img": "static/plant/mulberry.webp",
+                "name": "桑葚爆破手",
+                "rare": 4
+              },
+              "row": 5,
+              "seq": 5,
+              "type": "plant"
+            },
+            {
+              "blockRef": "8311c4ce-e98b-4799-a41f-468ce818717a",
+              "col": 2,
+              "id": "card4",
+              "label": "青蛇藤蔓",
+              "mode": "once",
+              "ord": 19,
+              "plant": {
+                "img": "static/plant/poisonvine.webp",
+                "name": "青蛇藤蔓",
+                "rare": 4
+              },
+              "row": 5,
+              "seq": 5,
+              "type": "plant"
+            }
+          ],
+          [
+            {
+              "blockRef": "4ce684ff-faa1-4a78-b288-8bef8004de20",
+              "col": 3,
+              "id": "card5",
+              "label": "芦荟医师",
+              "mode": "once",
+              "ord": 22,
+              "plant": {
+                "img": "static/plant/aloes.webp",
+                "name": "芦荟医师",
+                "rare": 3
+              },
+              "row": 5,
+              "seq": 3,
+              "type": "plant"
+            }
+          ],
+          [
+            {
+              "blockRef": "2b3bef3d-b40b-46c4-b8ae-0db296227eaf",
+              "col": 4,
+              "id": "card6",
+              "label": "气流水仙花",
+              "mode": "once",
+              "ord": 27,
+              "plant": {
+                "img": "static/plant/draftodil.webp",
+                "name": "气流水仙花",
+                "rare": 3
+              },
+              "row": 5,
+              "seq": 5,
+              "type": "plant"
+            },
+            {
+              "blockRef": "d7e87e67-cfff-4986-a6b5-74621dba286e",
+              "col": 4,
+              "id": "card7",
+              "label": "南瓜头",
+              "mode": "once",
+              "ord": 32,
+              "plant": {
+                "img": "static/plant/pumpkin.webp",
+                "name": "南瓜头",
+                "rare": 2
+              },
+              "row": 5,
+              "seq": 5,
+              "type": "plant"
+            }
+          ],
+          [
+            {
+              "blockRef": "24ecc225-0aba-4cd4-9b67-31ac7cc5d758",
+              "col": 5,
+              "id": "card8",
+              "label": "寒冰地刺",
+              "mode": "once",
+              "ord": 43,
+              "plant": {
+                "img": "static/plant/iceweed.webp",
+                "name": "寒冰地刺",
+                "rare": 4
+              },
+              "row": 5,
+              "seq": 3,
+              "type": "plant"
+            }
+          ],
+          [],
+          [],
+          [],
+          []
+        ]
+      ],
+      "boardLate": [
+        [
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          []
+        ],
+        [
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          []
+        ],
+        [
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          []
+        ],
+        [
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          []
+        ],
+        [
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          []
+        ]
+      ],
+      "pre_battle": [],
+      "pick_favorite": false,
+      "pick_tiers": {},
+      "non_boss": {
+        "plant": [
+          {
+            "slot": "1",
+            "cells": [
+              "格子1_1",
+              "格子1_2",
+              "格子1_3",
+              "格子1_4",
+              "格子1_5"
+            ]
+          },
+          {
+            "slot": "2",
+            "cells": [
+              "格子1_1",
+              "格子1_2",
+              "格子1_3",
+              "格子1_4",
+              "格子1_5"
+            ]
+          },
+          {
+            "slot": "3",
+            "cells": [
+              "格子2_1",
+              "格子2_2",
+              "格子3_2",
+              "格子4_2",
+              "格子2_3",
+              "格子2_4",
+              "格子3_4",
+              "格子4_4",
+              "格子2_5"
+            ]
+          },
+          {
+            "slot": "4",
+            "cells": [
+              "格子2_1",
+              "格子2_2",
+              "格子3_2",
+              "格子4_2",
+              "格子2_3",
+              "格子2_4",
+              "格子3_4",
+              "格子4_4",
+              "格子2_5"
+            ]
+          },
+          {
+            "slot": "5",
+            "cells": [
+              "格子3_1",
+              "格子3_3",
+              "格子3_5"
+            ]
+          },
+          {
+            "slot": "6",
+            "cells": [
+              "格子4_1",
+              "格子5_2",
+              "格子4_3",
+              "格子5_4",
+              "格子4_5"
+            ]
+          },
+          {
+            "slot": "7",
+            "cells": [
+              "格子4_1",
+              "格子5_2",
+              "格子4_3",
+              "格子5_4",
+              "格子4_5"
+            ]
+          },
+          {
+            "slot": "8",
+            "cells": [
+              "格子5_1",
+              "格子5_3",
+              "格子5_5"
+            ]
+          }
+        ],
+        "feed": [],
+        "shovel": [],
+        "wave": false,
+        "auto_wave": null,
+        "zombie_speed": null,
+        "once_chain": [
+          {
+            "key": "ga:wave",
+            "slot": null,
+            "type": "action",
+            "action": "wave",
+            "label": "点波",
+            "mode": "once",
+            "cells": [],
+            "dsl": "click:下一波"
+          },
+          {
+            "key": "ga:speed",
+            "slot": null,
+            "type": "action",
+            "action": "speed",
+            "label": "加速",
+            "mode": "once",
+            "cells": [],
+            "dsl": "click:加速"
+          },
+          {
+            "key": "card1",
+            "slot": 1,
+            "type": "plant",
+            "label": "超级机枪射手",
+            "mode": "once",
+            "cells": [
+              "格子1_5",
+              "格子1_4",
+              "格子1_3",
+              "格子1_2",
+              "格子1_1"
+            ]
+          },
+          {
+            "key": "card2",
+            "slot": 2,
+            "type": "plant",
+            "label": "原始豌豆射手",
+            "mode": "once",
+            "cells": [
+              "格子1_5",
+              "格子1_4",
+              "格子1_3",
+              "格子1_2",
+              "格子1_1"
+            ]
+          },
+          {
+            "key": "card3",
+            "slot": 3,
+            "type": "plant",
+            "label": "桑葚爆破手",
+            "mode": "once",
+            "cells": [
+              "格子2_1",
+              "格子2_2",
+              "格子2_3",
+              "格子2_4",
+              "格子2_5",
+              "格子3_2",
+              "格子3_4",
+              "格子4_2",
+              "格子4_4"
+            ]
+          },
+          {
+            "key": "card4",
+            "slot": 4,
+            "type": "plant",
+            "label": "青蛇藤蔓",
+            "mode": "once",
+            "cells": [
+              "格子2_1",
+              "格子2_2",
+              "格子2_3",
+              "格子2_4",
+              "格子2_5",
+              "格子3_2",
+              "格子4_2",
+              "格子3_4",
+              "格子4_4"
+            ]
+          },
+          {
+            "key": "card5",
+            "slot": 5,
+            "type": "plant",
+            "label": "芦荟医师",
+            "mode": "once",
+            "cells": [
+              "格子3_1",
+              "格子3_3",
+              "格子3_5"
+            ]
+          },
+          {
+            "key": "card6",
+            "slot": 6,
+            "type": "plant",
+            "label": "气流水仙花",
+            "mode": "once",
+            "cells": [
+              "格子4_1",
+              "格子5_2",
+              "格子4_3",
+              "格子5_4",
+              "格子4_5"
+            ]
+          },
+          {
+            "key": "card7",
+            "slot": 7,
+            "type": "plant",
+            "label": "南瓜头",
+            "mode": "once",
+            "cells": [
+              "格子4_1",
+              "格子5_2",
+              "格子4_3",
+              "格子5_4",
+              "格子4_5"
+            ]
+          },
+          {
+            "key": "card8",
+            "slot": 8,
+            "type": "plant",
+            "label": "寒冰地刺",
+            "mode": "once",
+            "cells": [
+              "格子5_1",
+              "格子5_3",
+              "格子5_5"
+            ]
+          }
+        ],
+        "loop_chain": [],
+        "end_chain": [],
+        "sequence": [
+          {
+            "slot": 1,
+            "order": 1,
+            "type": "plant",
+            "label": "超级机枪射手",
+            "cell": "格子1_5",
+            "mode": "once"
+          },
+          {
+            "slot": 1,
+            "order": 2,
+            "type": "plant",
+            "label": "超级机枪射手",
+            "cell": "格子1_4",
+            "mode": "once"
+          },
+          {
+            "slot": 1,
+            "order": 3,
+            "type": "plant",
+            "label": "超级机枪射手",
+            "cell": "格子1_3",
+            "mode": "once"
+          },
+          {
+            "slot": 1,
+            "order": 4,
+            "type": "plant",
+            "label": "超级机枪射手",
+            "cell": "格子1_2",
+            "mode": "once"
+          },
+          {
+            "slot": 1,
+            "order": 5,
+            "type": "plant",
+            "label": "超级机枪射手",
+            "cell": "格子1_1",
+            "mode": "once"
+          },
+          {
+            "slot": 2,
+            "order": 1,
+            "type": "plant",
+            "label": "原始豌豆射手",
+            "cell": "格子1_5",
+            "mode": "once"
+          },
+          {
+            "slot": 2,
+            "order": 2,
+            "type": "plant",
+            "label": "原始豌豆射手",
+            "cell": "格子1_4",
+            "mode": "once"
+          },
+          {
+            "slot": 2,
+            "order": 3,
+            "type": "plant",
+            "label": "原始豌豆射手",
+            "cell": "格子1_3",
+            "mode": "once"
+          },
+          {
+            "slot": 2,
+            "order": 4,
+            "type": "plant",
+            "label": "原始豌豆射手",
+            "cell": "格子1_2",
+            "mode": "once"
+          },
+          {
+            "slot": 2,
+            "order": 5,
+            "type": "plant",
+            "label": "原始豌豆射手",
+            "cell": "格子1_1",
+            "mode": "once"
+          },
+          {
+            "slot": 3,
+            "order": 1,
+            "type": "plant",
+            "label": "桑葚爆破手",
+            "cell": "格子2_1",
+            "mode": "once"
+          },
+          {
+            "slot": 3,
+            "order": 2,
+            "type": "plant",
+            "label": "桑葚爆破手",
+            "cell": "格子2_2",
+            "mode": "once"
+          },
+          {
+            "slot": 3,
+            "order": 3,
+            "type": "plant",
+            "label": "桑葚爆破手",
+            "cell": "格子2_3",
+            "mode": "once"
+          },
+          {
+            "slot": 3,
+            "order": 4,
+            "type": "plant",
+            "label": "桑葚爆破手",
+            "cell": "格子2_4",
+            "mode": "once"
+          },
+          {
+            "slot": 3,
+            "order": 5,
+            "type": "plant",
+            "label": "桑葚爆破手",
+            "cell": "格子2_5",
+            "mode": "once"
+          },
+          {
+            "slot": 3,
+            "order": 6,
+            "type": "plant",
+            "label": "桑葚爆破手",
+            "cell": "格子3_2",
+            "mode": "once"
+          },
+          {
+            "slot": 3,
+            "order": 7,
+            "type": "plant",
+            "label": "桑葚爆破手",
+            "cell": "格子3_4",
+            "mode": "once"
+          },
+          {
+            "slot": 3,
+            "order": 8,
+            "type": "plant",
+            "label": "桑葚爆破手",
+            "cell": "格子4_2",
+            "mode": "once"
+          },
+          {
+            "slot": 3,
+            "order": 9,
+            "type": "plant",
+            "label": "桑葚爆破手",
+            "cell": "格子4_4",
+            "mode": "once"
+          },
+          {
+            "slot": 4,
+            "order": 1,
+            "type": "plant",
+            "label": "青蛇藤蔓",
+            "cell": "格子2_1",
+            "mode": "once"
+          },
+          {
+            "slot": 4,
+            "order": 2,
+            "type": "plant",
+            "label": "青蛇藤蔓",
+            "cell": "格子2_2",
+            "mode": "once"
+          },
+          {
+            "slot": 4,
+            "order": 3,
+            "type": "plant",
+            "label": "青蛇藤蔓",
+            "cell": "格子2_3",
+            "mode": "once"
+          },
+          {
+            "slot": 4,
+            "order": 4,
+            "type": "plant",
+            "label": "青蛇藤蔓",
+            "cell": "格子2_4",
+            "mode": "once"
+          },
+          {
+            "slot": 4,
+            "order": 5,
+            "type": "plant",
+            "label": "青蛇藤蔓",
+            "cell": "格子2_5",
+            "mode": "once"
+          },
+          {
+            "slot": 4,
+            "order": 6,
+            "type": "plant",
+            "label": "青蛇藤蔓",
+            "cell": "格子3_2",
+            "mode": "once"
+          },
+          {
+            "slot": 4,
+            "order": 7,
+            "type": "plant",
+            "label": "青蛇藤蔓",
+            "cell": "格子4_2",
+            "mode": "once"
+          },
+          {
+            "slot": 4,
+            "order": 8,
+            "type": "plant",
+            "label": "青蛇藤蔓",
+            "cell": "格子3_4",
+            "mode": "once"
+          },
+          {
+            "slot": 4,
+            "order": 9,
+            "type": "plant",
+            "label": "青蛇藤蔓",
+            "cell": "格子4_4",
+            "mode": "once"
+          },
+          {
+            "slot": 5,
+            "order": 1,
+            "type": "plant",
+            "label": "芦荟医师",
+            "cell": "格子3_1",
+            "mode": "once"
+          },
+          {
+            "slot": 5,
+            "order": 2,
+            "type": "plant",
+            "label": "芦荟医师",
+            "cell": "格子3_3",
+            "mode": "once"
+          },
+          {
+            "slot": 5,
+            "order": 3,
+            "type": "plant",
+            "label": "芦荟医师",
+            "cell": "格子3_5",
+            "mode": "once"
+          },
+          {
+            "slot": 6,
+            "order": 1,
+            "type": "plant",
+            "label": "气流水仙花",
+            "cell": "格子4_1",
+            "mode": "once"
+          },
+          {
+            "slot": 6,
+            "order": 2,
+            "type": "plant",
+            "label": "气流水仙花",
+            "cell": "格子5_2",
+            "mode": "once"
+          },
+          {
+            "slot": 6,
+            "order": 3,
+            "type": "plant",
+            "label": "气流水仙花",
+            "cell": "格子4_3",
+            "mode": "once"
+          },
+          {
+            "slot": 6,
+            "order": 4,
+            "type": "plant",
+            "label": "气流水仙花",
+            "cell": "格子5_4",
+            "mode": "once"
+          },
+          {
+            "slot": 6,
+            "order": 5,
+            "type": "plant",
+            "label": "气流水仙花",
+            "cell": "格子4_5",
+            "mode": "once"
+          },
+          {
+            "slot": 7,
+            "order": 1,
+            "type": "plant",
+            "label": "南瓜头",
+            "cell": "格子4_1",
+            "mode": "once"
+          },
+          {
+            "slot": 7,
+            "order": 2,
+            "type": "plant",
+            "label": "南瓜头",
+            "cell": "格子5_2",
+            "mode": "once"
+          },
+          {
+            "slot": 7,
+            "order": 3,
+            "type": "plant",
+            "label": "南瓜头",
+            "cell": "格子4_3",
+            "mode": "once"
+          },
+          {
+            "slot": 7,
+            "order": 4,
+            "type": "plant",
+            "label": "南瓜头",
+            "cell": "格子5_4",
+            "mode": "once"
+          },
+          {
+            "slot": 7,
+            "order": 5,
+            "type": "plant",
+            "label": "南瓜头",
+            "cell": "格子4_5",
+            "mode": "once"
+          },
+          {
+            "slot": 8,
+            "order": 1,
+            "type": "plant",
+            "label": "寒冰地刺",
+            "cell": "格子5_1",
+            "mode": "once"
+          },
+          {
+            "slot": 8,
+            "order": 2,
+            "type": "plant",
+            "label": "寒冰地刺",
+            "cell": "格子5_3",
+            "mode": "once"
+          },
+          {
+            "slot": 8,
+            "order": 3,
+            "type": "plant",
+            "label": "寒冰地刺",
+            "cell": "格子5_5",
+            "mode": "once"
+          }
+        ],
+        "chain_blocks": {
+          "version": 1,
+          "blocks": [
+            {
+              "id": "once",
+              "name": "单次链",
+              "enabled": true,
+              "loop": false,
+              "rule": "count",
+              "count": 3,
+              "seconds": 7,
+              "clock": "local",
+              "cut": "round",
+              "gap": 0,
+              "actions": [
+                {
+                  "key": "ga:wave",
+                  "slot": null,
+                  "type": "action",
+                  "action": "wave",
+                  "label": "点波",
+                  "mode": "once",
+                  "cells": [],
+                  "dsl": "click:下一波",
+                  "freq": "all",
+                  "every": 1
+                },
+                {
+                  "key": "ga:speed",
+                  "slot": null,
+                  "type": "action",
+                  "action": "speed",
+                  "label": "加速",
+                  "mode": "once",
+                  "cells": [],
+                  "dsl": "click:加速",
+                  "freq": "all",
+                  "every": 1
+                },
+                {
+                  "key": "card1",
+                  "slot": 1,
+                  "type": "plant",
+                  "label": "超级机枪射手",
+                  "mode": "once",
+                  "cells": [
+                    "格子1_5"
+                  ],
+                  "waitAfter": 0,
+                  "freq": "all",
+                  "every": 1
+                },
+                {
+                  "key": "card1",
+                  "slot": 1,
+                  "type": "plant",
+                  "label": "超级机枪射手",
+                  "mode": "once",
+                  "cells": [
+                    "格子1_4"
+                  ],
+                  "waitAfter": 0,
+                  "freq": "all",
+                  "every": 1
+                },
+                {
+                  "key": "card1",
+                  "slot": 1,
+                  "type": "plant",
+                  "label": "超级机枪射手",
+                  "mode": "once",
+                  "cells": [
+                    "格子1_3"
+                  ],
+                  "waitAfter": 0,
+                  "freq": "all",
+                  "every": 1
+                },
+                {
+                  "key": "card1",
+                  "slot": 1,
+                  "type": "plant",
+                  "label": "超级机枪射手",
+                  "mode": "once",
+                  "cells": [
+                    "格子1_2"
+                  ],
+                  "waitAfter": 0,
+                  "freq": "all",
+                  "every": 1
+                },
+                {
+                  "key": "card1",
+                  "slot": 1,
+                  "type": "plant",
+                  "label": "超级机枪射手",
+                  "mode": "once",
+                  "cells": [
+                    "格子1_1"
+                  ],
+                  "waitAfter": 0,
+                  "freq": "all",
+                  "every": 1
+                },
+                {
+                  "key": "card2",
+                  "slot": 2,
+                  "type": "plant",
+                  "label": "原始豌豆射手",
+                  "mode": "once",
+                  "cells": [
+                    "格子1_5"
+                  ],
+                  "waitAfter": 0,
+                  "freq": "all",
+                  "every": 1
+                },
+                {
+                  "key": "card2",
+                  "slot": 2,
+                  "type": "plant",
+                  "label": "原始豌豆射手",
+                  "mode": "once",
+                  "cells": [
+                    "格子1_4"
+                  ],
+                  "waitAfter": 0,
+                  "freq": "all",
+                  "every": 1
+                },
+                {
+                  "key": "card2",
+                  "slot": 2,
+                  "type": "plant",
+                  "label": "原始豌豆射手",
+                  "mode": "once",
+                  "cells": [
+                    "格子1_3"
+                  ],
+                  "waitAfter": 0,
+                  "freq": "all",
+                  "every": 1
+                },
+                {
+                  "key": "card2",
+                  "slot": 2,
+                  "type": "plant",
+                  "label": "原始豌豆射手",
+                  "mode": "once",
+                  "cells": [
+                    "格子1_2"
+                  ],
+                  "waitAfter": 0,
+                  "freq": "all",
+                  "every": 1
+                },
+                {
+                  "key": "card2",
+                  "slot": 2,
+                  "type": "plant",
+                  "label": "原始豌豆射手",
+                  "mode": "once",
+                  "cells": [
+                    "格子1_1"
+                  ],
+                  "waitAfter": 0,
+                  "freq": "all",
+                  "every": 1
+                },
+                {
+                  "key": "card3",
+                  "slot": 3,
+                  "type": "plant",
+                  "label": "桑葚爆破手",
+                  "mode": "once",
+                  "cells": [
+                    "格子2_1"
+                  ],
+                  "waitAfter": 0,
+                  "freq": "all",
+                  "every": 1
+                },
+                {
+                  "key": "card3",
+                  "slot": 3,
+                  "type": "plant",
+                  "label": "桑葚爆破手",
+                  "mode": "once",
+                  "cells": [
+                    "格子2_2"
+                  ],
+                  "waitAfter": 0,
+                  "freq": "all",
+                  "every": 1
+                },
+                {
+                  "key": "card3",
+                  "slot": 3,
+                  "type": "plant",
+                  "label": "桑葚爆破手",
+                  "mode": "once",
+                  "cells": [
+                    "格子2_3"
+                  ],
+                  "waitAfter": 0,
+                  "freq": "all",
+                  "every": 1
+                },
+                {
+                  "key": "card3",
+                  "slot": 3,
+                  "type": "plant",
+                  "label": "桑葚爆破手",
+                  "mode": "once",
+                  "cells": [
+                    "格子2_4"
+                  ],
+                  "waitAfter": 0,
+                  "freq": "all",
+                  "every": 1
+                },
+                {
+                  "key": "card3",
+                  "slot": 3,
+                  "type": "plant",
+                  "label": "桑葚爆破手",
+                  "mode": "once",
+                  "cells": [
+                    "格子2_5"
+                  ],
+                  "waitAfter": 0,
+                  "freq": "all",
+                  "every": 1
+                },
+                {
+                  "key": "card3",
+                  "slot": 3,
+                  "type": "plant",
+                  "label": "桑葚爆破手",
+                  "mode": "once",
+                  "cells": [
+                    "格子3_2"
+                  ],
+                  "waitAfter": 0,
+                  "freq": "all",
+                  "every": 1
+                },
+                {
+                  "key": "card3",
+                  "slot": 3,
+                  "type": "plant",
+                  "label": "桑葚爆破手",
+                  "mode": "once",
+                  "cells": [
+                    "格子3_4"
+                  ],
+                  "waitAfter": 0,
+                  "freq": "all",
+                  "every": 1
+                },
+                {
+                  "key": "card3",
+                  "slot": 3,
+                  "type": "plant",
+                  "label": "桑葚爆破手",
+                  "mode": "once",
+                  "cells": [
+                    "格子4_2"
+                  ],
+                  "waitAfter": 0,
+                  "freq": "all",
+                  "every": 1
+                },
+                {
+                  "key": "card3",
+                  "slot": 3,
+                  "type": "plant",
+                  "label": "桑葚爆破手",
+                  "mode": "once",
+                  "cells": [
+                    "格子4_4"
+                  ],
+                  "waitAfter": 0,
+                  "freq": "all",
+                  "every": 1
+                },
+                {
+                  "key": "card4",
+                  "slot": 4,
+                  "type": "plant",
+                  "label": "青蛇藤蔓",
+                  "mode": "once",
+                  "cells": [
+                    "格子2_1"
+                  ],
+                  "waitAfter": 0,
+                  "freq": "all",
+                  "every": 1
+                },
+                {
+                  "key": "card4",
+                  "slot": 4,
+                  "type": "plant",
+                  "label": "青蛇藤蔓",
+                  "mode": "once",
+                  "cells": [
+                    "格子2_2"
+                  ],
+                  "waitAfter": 0,
+                  "freq": "all",
+                  "every": 1
+                },
+                {
+                  "key": "card4",
+                  "slot": 4,
+                  "type": "plant",
+                  "label": "青蛇藤蔓",
+                  "mode": "once",
+                  "cells": [
+                    "格子2_3"
+                  ],
+                  "waitAfter": 0,
+                  "freq": "all",
+                  "every": 1
+                },
+                {
+                  "key": "card4",
+                  "slot": 4,
+                  "type": "plant",
+                  "label": "青蛇藤蔓",
+                  "mode": "once",
+                  "cells": [
+                    "格子2_4"
+                  ],
+                  "waitAfter": 0,
+                  "freq": "all",
+                  "every": 1
+                },
+                {
+                  "key": "card4",
+                  "slot": 4,
+                  "type": "plant",
+                  "label": "青蛇藤蔓",
+                  "mode": "once",
+                  "cells": [
+                    "格子2_5"
+                  ],
+                  "waitAfter": 0,
+                  "freq": "all",
+                  "every": 1
+                },
+                {
+                  "key": "card4",
+                  "slot": 4,
+                  "type": "plant",
+                  "label": "青蛇藤蔓",
+                  "mode": "once",
+                  "cells": [
+                    "格子4_2"
+                  ],
+                  "waitAfter": 0,
+                  "freq": "all",
+                  "every": 1
+                },
+                {
+                  "key": "card4",
+                  "slot": 4,
+                  "type": "plant",
+                  "label": "青蛇藤蔓",
+                  "mode": "once",
+                  "cells": [
+                    "格子3_2"
+                  ],
+                  "waitAfter": 0,
+                  "freq": "all",
+                  "every": 1
+                },
+                {
+                  "key": "card4",
+                  "slot": 4,
+                  "type": "plant",
+                  "label": "青蛇藤蔓",
+                  "mode": "once",
+                  "cells": [
+                    "格子3_4"
+                  ],
+                  "waitAfter": 0,
+                  "freq": "all",
+                  "every": 1
+                },
+                {
+                  "key": "card4",
+                  "slot": 4,
+                  "type": "plant",
+                  "label": "青蛇藤蔓",
+                  "mode": "once",
+                  "cells": [
+                    "格子4_4"
+                  ],
+                  "waitAfter": 0,
+                  "freq": "all",
+                  "every": 1
+                },
+                {
+                  "key": "card5",
+                  "slot": 5,
+                  "type": "plant",
+                  "label": "芦荟医师",
+                  "mode": "once",
+                  "cells": [
+                    "格子3_1"
+                  ],
+                  "waitAfter": 0,
+                  "freq": "all",
+                  "every": 1
+                },
+                {
+                  "key": "card5",
+                  "slot": 5,
+                  "type": "plant",
+                  "label": "芦荟医师",
+                  "mode": "once",
+                  "cells": [
+                    "格子3_3"
+                  ],
+                  "waitAfter": 0,
+                  "freq": "all",
+                  "every": 1
+                },
+                {
+                  "key": "card5",
+                  "slot": 5,
+                  "type": "plant",
+                  "label": "芦荟医师",
+                  "mode": "once",
+                  "cells": [
+                    "格子3_5"
+                  ],
+                  "waitAfter": 0,
+                  "freq": "all",
+                  "every": 1
+                },
+                {
+                  "key": "card6",
+                  "slot": 6,
+                  "type": "plant",
+                  "label": "气流水仙花",
+                  "mode": "once",
+                  "cells": [
+                    "格子4_1"
+                  ],
+                  "waitAfter": 0,
+                  "freq": "all",
+                  "every": 1
+                },
+                {
+                  "key": "card6",
+                  "slot": 6,
+                  "type": "plant",
+                  "label": "气流水仙花",
+                  "mode": "once",
+                  "cells": [
+                    "格子5_2"
+                  ],
+                  "waitAfter": 0,
+                  "freq": "all",
+                  "every": 1
+                },
+                {
+                  "key": "card6",
+                  "slot": 6,
+                  "type": "plant",
+                  "label": "气流水仙花",
+                  "mode": "once",
+                  "cells": [
+                    "格子4_3"
+                  ],
+                  "waitAfter": 0,
+                  "freq": "all",
+                  "every": 1
+                },
+                {
+                  "key": "card6",
+                  "slot": 6,
+                  "type": "plant",
+                  "label": "气流水仙花",
+                  "mode": "once",
+                  "cells": [
+                    "格子5_4"
+                  ],
+                  "waitAfter": 0,
+                  "freq": "all",
+                  "every": 1
+                },
+                {
+                  "key": "card6",
+                  "slot": 6,
+                  "type": "plant",
+                  "label": "气流水仙花",
+                  "mode": "once",
+                  "cells": [
+                    "格子4_5"
+                  ],
+                  "waitAfter": 0,
+                  "freq": "all",
+                  "every": 1
+                },
+                {
+                  "key": "card7",
+                  "slot": 7,
+                  "type": "plant",
+                  "label": "南瓜头",
+                  "mode": "once",
+                  "cells": [
+                    "格子4_1"
+                  ],
+                  "waitAfter": 0,
+                  "freq": "all",
+                  "every": 1
+                },
+                {
+                  "key": "card7",
+                  "slot": 7,
+                  "type": "plant",
+                  "label": "南瓜头",
+                  "mode": "once",
+                  "cells": [
+                    "格子5_2"
+                  ],
+                  "waitAfter": 0,
+                  "freq": "all",
+                  "every": 1
+                },
+                {
+                  "key": "card7",
+                  "slot": 7,
+                  "type": "plant",
+                  "label": "南瓜头",
+                  "mode": "once",
+                  "cells": [
+                    "格子4_3"
+                  ],
+                  "waitAfter": 0,
+                  "freq": "all",
+                  "every": 1
+                },
+                {
+                  "key": "card7",
+                  "slot": 7,
+                  "type": "plant",
+                  "label": "南瓜头",
+                  "mode": "once",
+                  "cells": [
+                    "格子5_4"
+                  ],
+                  "waitAfter": 0,
+                  "freq": "all",
+                  "every": 1
+                },
+                {
+                  "key": "card7",
+                  "slot": 7,
+                  "type": "plant",
+                  "label": "南瓜头",
+                  "mode": "once",
+                  "cells": [
+                    "格子4_5"
+                  ],
+                  "waitAfter": 0,
+                  "freq": "all",
+                  "every": 1
+                },
+                {
+                  "key": "card8",
+                  "slot": 8,
+                  "type": "plant",
+                  "label": "寒冰地刺",
+                  "mode": "once",
+                  "cells": [
+                    "格子5_1"
+                  ],
+                  "waitAfter": 0,
+                  "freq": "all",
+                  "every": 1
+                },
+                {
+                  "key": "card8",
+                  "slot": 8,
+                  "type": "plant",
+                  "label": "寒冰地刺",
+                  "mode": "once",
+                  "cells": [
+                    "格子5_3"
+                  ],
+                  "waitAfter": 0,
+                  "freq": "all",
+                  "every": 1
+                },
+                {
+                  "key": "card8",
+                  "slot": 8,
+                  "type": "plant",
+                  "label": "寒冰地刺",
+                  "mode": "once",
+                  "cells": [
+                    "格子5_5"
+                  ],
+                  "waitAfter": 0,
+                  "freq": "all",
+                  "every": 1
+                }
+              ]
+            },
+            {
+              "id": "loop",
+              "name": "循环链",
+              "enabled": true,
+              "loop": true,
+              "rule": "forever",
+              "count": 3,
+              "seconds": 7,
+              "clock": "local",
+              "cut": "round",
+              "gap": 0,
+              "actions": [
+                {
+                  "key": "card1",
+                  "slot": 1,
+                  "type": "plant",
+                  "label": "超级机枪射手",
+                  "mode": "once",
+                  "cells": [
+                    "格子1_5"
+                  ],
+                  "waitAfter": 0,
+                  "freq": "all",
+                  "every": 1
+                }
+              ]
+            },
+            {
+              "id": "end",
+              "name": "收尾链",
+              "enabled": true,
+              "loop": false,
+              "rule": "count",
+              "count": 3,
+              "seconds": 7,
+              "clock": "local",
+              "cut": "round",
+              "gap": 0,
+              "actions": []
+            }
+          ],
+          "end": {
+            "before": 0,
+            "wait": 15,
+            "type": "settle",
+            "to": "loop"
+          }
+        }
+      },
+      "boss": {
+        "plant": [],
+        "feed": [],
+        "shovel": [],
+        "wave": false,
+        "once_chain": [
+          {
+            "key": "ga:speed",
+            "slot": null,
+            "type": "action",
+            "action": "speed",
+            "label": "加速",
+            "mode": "once",
+            "cells": [],
+            "dsl": "click:加速"
+          }
+        ],
+        "loop_chain": [],
+        "end_chain": [],
+        "sequence": []
+      }
+    }
+  ]
+}
