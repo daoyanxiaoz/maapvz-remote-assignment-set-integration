@@ -1022,6 +1022,20 @@
         "img": "static/plant/nagasalak.webp"
     },
     {
+        "name": "聚焦芒果",
+        "en": "mangofier",
+        "rarity": "橙",
+        "rare": 4,
+        "img": "static/plant/mangofier.webp"
+    },
+    {
+        "name": "扫地岩须",
+        "en": "sweep_heather",
+        "rarity": "橙",
+        "rare": 4,
+        "img": "static/plant/sweep_heather.webp"
+    },
+    {
         "name": "刺果流星锤",
         "en": "byttneriameteorhammer",
         "rarity": "紫",
