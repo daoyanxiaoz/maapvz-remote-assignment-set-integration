@@ -1,107 +1,67 @@
 /* 作业详情。主题变量、按钮和列表由 style.css 提供。 */
 .job-nav, .job-nav nav, .job-back, .job-section-head, .job-section-head h2,
-.strategy-head, .strategy-head h3, .boss-key, .job-title, .job-hero .code-row,
+.strategy-head, .strategy-head h3, .boss-key, .job-hero .code-row,
 .hero-info, .job-hero .actions, .ov-arts, .artifact-row, .job-supplies {
   display: flex; align-items: center; gap: 8px;
 }
 .job-nav, .strategy-head { justify-content: space-between; margin-bottom: 12px; }
 .job-nav a, .strategy-back {
-  padding-block: 5px; font-size: 13px; color: var(--ink-muted); font-weight: 500;
+  padding-block: 7px; font-size: 14px; color: var(--ink-muted); font-weight: 500;
 }
-.job-nav nav { gap: clamp(12px, 2vw, 24px); }
+.job-nav nav { gap: clamp(20px, 2.5vw, 34px); }
 .job-nav a:hover, .job-nav .job-back, .strategy-back:hover { color: var(--accent); }
 .job-back .ui-icon { transform: rotate(180deg); width: 16px; }
-.job-page:has(#j-tables:empty) a[href="#j-tables"],
 #j-ov-card:not(:has(.plant-grid)) .table-sub { display: none; }
 
 .job-hero {
-  --ink: #f8fbff;
-  --ink-muted: #c7d8f3;
-  --paper: #121e37;
-  --line: #485d7f;
-  --accent: #8af3ad;
-  --on-accent: #0d3020;
-  --soft: #263e52;
-  --surface: #223453;
-  --hover: #b5ffcc;
-  --cool: #b4e3ff;
-  --heart: #ff94ab;
-  position: relative; isolation: isolate; overflow: hidden;
-  display: flex; align-items: center; min-height: 294px;
-  padding: 24px 30px; margin-bottom: 19px; color: var(--ink);
-  background: var(--paper); border-radius: 8px; box-shadow: var(--card-shadow);
+  display: grid; grid-template-columns: minmax(0, 1fr) 336px; align-items: start;
+  gap: clamp(24px, 4vw, 56px); padding: 22px 0 28px; border-bottom: 1px solid var(--line);
 }
-.world-art { position: absolute; inset: 0; z-index: -2; }
-.job-hero::before {
-  content: ""; position: absolute; inset: 0; z-index: -1;
-  background: linear-gradient(90deg,#121e37 4%,#121e37ee 29%,#121e37a6 48%,transparent 66%);
+#j-name {
+  color: var(--ink); margin: 0; font-size: clamp(24px, 2.4vw, 34px);
+  font-weight: 730; letter-spacing: -.025em; line-height: 1.35;
 }
-.hero-body { width: 56%; min-width: 0; }
-.hero-progress {
-  display: flex; align-items: center; gap: 8px; margin-top: 15px;
-  width: min(100%,365px); font-weight: 600; font-size: 13px; color: var(--ink);
-}
-.hero-progress .ui-icon { color: var(--accent); width: 16px; height: 16px; }
-.hero-progress b { font-size: 12px; font-variant-numeric: tabular-nums; }
-.meter {
-  flex: 1; position: relative; background: #0a1529; height: 12px; overflow: hidden;
-  border: 2px solid #0a1529; outline: 1px solid #677796; border-radius: 2px;
-}
-.meter::after { content: ""; position: absolute; inset: 0; background: repeating-linear-gradient(90deg,transparent 0 9%,#0a1529 9% 10%); }
-#hero-meter { display: block; height: 100%; background: var(--accent); box-shadow: inset 0 -2px #45c892; transform-origin: left; }
-.hero-progress:hover .meter { outline-color: var(--accent); }
-#j-tables .strategy-active { border-color: var(--accent); box-shadow: inset 4px 0 var(--accent); }
-.job-page .table-card { border-radius: 8px; }
-@keyframes arrive { from { opacity: 0; transform: translateY(12px); } }
-@keyframes run-in { from { opacity: 0; translate: 32px; } 30% { opacity: 1; } }
-@keyframes uncover { from { clip-path: inset(0 0 0 100%); } to { clip-path: inset(0); } }
-@keyframes fill-meter { from { transform: scaleX(0); } }
-@keyframes slot-in {
-  0% { opacity: 0; transform: translateY(9px); }
-  72% { transform: translateY(-2px); }
-}
-@media (prefers-reduced-motion: no-preference) {
-  html:not(.motion-off) .entering .world-art { animation: uncover .48s steps(18) backwards; }
-  html:not(.motion-off) .entering .scene-mouse { animation: run-in .44s steps(9) .16s backwards; }
-  html:not(.motion-off) .entering .hero-body { animation: arrive .35s ease-out backwards; }
-  html:not(.motion-off) .entering #hero-meter { animation: fill-meter .76s steps(20) .18s backwards; }
-  html:not(.motion-off) .entering #j-ov-card { animation: arrive .32s ease-out .1s backwards; }
-  html:not(.motion-off) .entering #j-ov-detail .plant-cell {
-    animation: slot-in .3s ease-out calc(.18s + var(--slot, 0) * 34ms) backwards;
-  }
-}
-#j-worlds:not(:empty) { margin-bottom: 10px; }
+#j-worlds:not(:empty) { margin-top: 14px; }
 #j-worlds .primary-world { display: inline-flex; align-items: center; gap: 5px; padding-block: 1px; }
-#j-worlds .primary-world img { width: 19px; height: 30px; object-fit: contain; }
-.job-title { flex-wrap: wrap; gap: 7px 14px; }
-.job-title h1 {
-  color: var(--ink); margin: 0; font-size: clamp(22px, 2.25vw, 30px);
-  font-weight: 730; letter-spacing: -.025em; line-height: 1.3;
-}
-.job-hero .code-row {
-  gap: 4px; min-width: 0; padding-left: 8px; border: 1px solid var(--line);
-  background: var(--surface); color: var(--ink-muted); border-radius: 6px;
-}
-#j-code { font: 12px/1.45 var(--mono); }
-#j-copy-code { width: 26px; height: 26px; color: var(--ink-muted); background: none; border: 0; }
-#j-copy-code:hover { color: var(--accent); background: var(--soft); }
-#j-copy-code .ui-icon { width: 15px; height: 15px; }
-.hero-meta { margin-top: 11px; color: var(--ink-muted); font-size: 12.5px; line-height: 1.65; }
+#j-worlds .primary-world img { width: 19px; height: 26px; object-fit: contain; }
+#j-worlds .tag { min-height: 28px; }
+.hero-meta { margin-top: 14px; color: var(--ink-muted); font-size: 13px; line-height: 1.8; }
 .hero-info { flex-wrap: wrap; gap: 0; }
-.hero-info:first-child { font-size: 13.5px; color: var(--ink); margin-bottom: 4px; }
+.hero-info:first-child { font-size: 14px; color: var(--ink); margin-bottom: 4px; }
 .hero-info span:not(:last-child)::after { content: "·"; margin-inline: 8px; color: var(--ink-muted); }
-.hero-desc { white-space: pre-line; margin-top: 10px; font-size: 14px; line-height: 1.65; }
-.job-hero .actions { flex-wrap: wrap; margin-top: 17px; padding: 0; }
-.job-hero .actions .btn { flex: none; min-height: 39px; padding-inline: 16px; }
+.hero-desc { white-space: pre-line; margin-top: 10px; font-size: 14px; line-height: 1.7; }
+.hero-tools { display: grid; gap: 12px; align-content: start; min-width: 0; }
+.job-hero .actions { flex-wrap: nowrap; }
+.job-hero .actions .btn { flex: 1 0 auto; min-height: 42px; padding-inline: 12px; }
 .job-hero .actions .ui-icon { width: 16px; height: 16px; }
-.job-hero .actions .favorite { width: 39px; height: 39px; border: 1px solid var(--line); background-color: #121e37bb; }
+.job-hero .actions .favorite { width: 42px; height: 42px; border: 1px solid var(--line); border-radius: 8px; }
 .job-hero .actions .favorite:hover { border-color: var(--heart); }
 .job-hero .actions .favorite .ui-icon { width: 19px; height: 19px; }
-
+.job-hero .code-row { gap: 4px; min-width: 0; color: var(--ink-muted); }
+#j-code { font: 13px/1.45 var(--mono); }
+#j-copy-code { width: 30px; height: 30px; color: var(--ink-muted); background: none; border: 0; }
+#j-copy-code:hover { color: var(--accent); background: var(--soft); }
+#j-copy-code .ui-icon { width: 15px; height: 15px; }
+.hero-progress {
+  display: flex; align-items: center; gap: 10px; padding-block: 6px;
+  font-weight: 600; font-size: 13px; color: var(--ink);
+}
+.hero-progress .ui-icon { color: var(--accent); width: 16px; height: 16px; }
+.hero-progress b { font-size: 13px; font-variant-numeric: tabular-nums; color: var(--accent); }
+.meter { flex: 1; height: 6px; border-radius: 6px; overflow: hidden; background: var(--line); }
+#hero-meter { display: block; height: 100%; background: var(--accent); transform-origin: left; }
+.job-page #job-root > .table-card, #j-tables {
+  margin: 0; padding: 28px 0; border: 0; border-bottom: 1px solid var(--line);
+  border-radius: 0; box-shadow: none; background: transparent;
+}
+#j-tables { border: 0; padding-bottom: 0; }
+#j-tables .strategy-active, #j-tables .table-card:target {
+  border-color: var(--accent); box-shadow: inset 3px 0 var(--accent);
+}
 /* 配置与策略表 */
 .job-section-head { flex-wrap: wrap; gap: 5px 14px; margin-bottom: 15px; }
-.job-section-head h2 { margin: 0; color: var(--ink); font-size: 17px; line-height: 1.4; }
-.job-section-head .ui-icon { color: var(--accent); width: 19px; height: 19px; }
+.job-section-head h2 { margin: 0; color: var(--ink); font-size: 20px; line-height: 1.4; }
+.job-section-head .ui-icon { color: var(--accent); width: 20px; height: 20px; }
 .job-section-head .table-sub, .strategy-head h3 { margin: 0; }
 .strategy-head h3 { gap: 10px; }
 .strategy-id, #j-cov-count {
@@ -109,7 +69,7 @@
   font-weight: 600; border-radius: 5px; font-variant-numeric: tabular-nums;
   background: var(--soft); color: var(--accent);
 }
-#j-tables .strategy-back { flex: none; color: var(--ink-muted); text-decoration: none; }
+#j-tables .strategy-back { flex: none; color: var(--ink-muted); text-decoration: none; font-size: 13px; }
 #j-tables .strategy-back:hover { color: var(--accent); }
 .table-details {
   display: flex; flex-wrap: wrap; gap: 12px 24px; margin-top: 15px;
@@ -142,13 +102,16 @@ ol.job-supplies li::before {
 #j-versions .ver-actions { flex-wrap: wrap; }
 
 /* 植物卡面和弹窗只在对应的内容位置展示原植物及稀有度素材。 */
-.plant-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(164px, 1fr)); gap: 8px; }
+.plant-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(176px, 1fr)); gap: 10px; }
 .plant-cell {
-  display: flex; align-items: center; gap: 10px; min-height: 62px; min-width: 0; padding: 9px 11px;
-  border: 1px solid var(--line); border-radius: 8px; background: var(--surface); color: var(--ink);
+  display: flex; align-items: center; gap: 11px; min-height: 66px; min-width: 0; padding: 10px 12px;
+  border: 1px solid var(--line); border-radius: 9px; background: var(--paper); color: var(--ink);
 }
-.plant-cell.is-clickable { cursor: pointer; transition: background-color .15s, border-color .15s; }
-.plant-cell.is-clickable:hover { border-color: var(--accent); background: var(--soft); }
+.plant-cell.is-clickable { cursor: pointer; }
+.plant-cell.is-clickable:is(:focus-visible, :active) { border-color: var(--accent); background: var(--soft); }
+@media (hover:hover) {
+  .plant-cell.is-clickable:hover { border-color: var(--accent); background: var(--soft); }
+}
 .plant-cell:focus-visible, .layer-item:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .plant-fig, .pcfg-head .pf {
   display: flex; align-items: center; justify-content: center; flex: none; width: 40px; height: 40px;
@@ -159,7 +122,7 @@ ol.job-supplies li::before {
   display: block; width: 100%; height: 100%; object-fit: contain; min-width: 0;
 }
 .plant-label { min-width: 0; }
-.plant-name { font-size: 13px; font-weight: 600; line-height: 1.45; }
+.plant-name { font-size: 14px; font-weight: 600; line-height: 1.45; }
 .plant-reqs {
   display: flex; flex-wrap: wrap; gap: 2px 8px; color: var(--ink-muted);
   font-size: 11.5px; line-height: 1.45; margin-top: 3px;
@@ -189,9 +152,9 @@ ol.job-supplies li::before {
   display: flex; align-items: center;
 }
 .level-peek {
-  position: sticky; z-index: 3; top: 74px; gap: 12px; padding: 9px 12px;
-  margin: 0 0 12px; background: var(--bg); border: 1px solid var(--line);
-  border-radius: 6px; box-shadow: 0 3px var(--depth);
+  position: sticky; z-index: 3; top: calc(var(--nav-height) + 6px); gap: 12px; padding: 9px 12px;
+  margin: 0 0 12px; background: var(--paper); border: 1px solid var(--line);
+  border-radius: 9px; box-shadow: 0 3px 9px #173d300c;
 }
 .level-step { gap: 6px; }
 .level-step button, #level-open {
@@ -217,14 +180,12 @@ ol.job-supplies li::before {
   border-radius: 4px; font-size: 10px;
 }
 #level-open { margin-left: auto; gap: 8px; color: var(--accent); background: var(--soft); padding: 0 13px; font-size: 13px; font-weight: 600; }
-#level-open:hover:enabled { background: var(--accent); color: var(--on-accent); }
-#level-open:disabled .ui-icon { display: none; }
+#level-open[href]:is(:hover,:focus-visible) { background: var(--accent); color: var(--on-accent); }
+#level-open:not([href]) { color: var(--ink-muted); background: var(--surface); }
+#level-open:not([href]) .ui-icon { display: none; }
 #level-status { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; white-space: nowrap; }
 .strategy-head h3 { min-width: 0; }
-#j-tables .table-card:focus { border-color: var(--accent); outline: none; box-shadow: inset 4px 0 var(--accent); }
-@media (prefers-reduced-motion: no-preference) {
-  html:not(.motion-off) #level-lineup .plant-fig { animation: slot-in .22s ease-out; }
-}
+#j-tables .table-card { scroll-margin-top: 12px; }
 .cov-board {
   position: relative;
   display: grid; grid-template-columns: repeat(25, minmax(0, 1fr)); gap: 4px;
@@ -233,32 +194,32 @@ ol.job-supplies li::before {
 .lz-cell {
   display: flex; flex-direction: column; align-items: center; justify-content: center;
   gap: 3px; min-height: 40px; font: 600 13px/1 var(--mono); border-radius: 5px;
-  scroll-margin-top: 80px; transition: opacity .15s, background-color .15s;
+  scroll-margin-top: 72px;
 }
 .lz-cell .lz-badge { font: 500 10px/1.15 system-ui, sans-serif; }
 .lz-cell.lz-boss { box-shadow: inset 0 0 0 1px var(--accent); }
 .lz-cell.lz-uncovered { color: var(--danger); background: color-mix(in srgb, var(--danger) 12%, var(--paper)); }
 .lz-cell.lz-dim { opacity: .23; }
-.lz-cell:focus-visible { outline-offset: -3px; outline-color: var(--ink); }
+.lz-cell:focus-visible { outline-offset: -3px; outline-color: currentColor; }
 .lz-cell:hover { opacity: 1; box-shadow: inset 0 0 0 2px currentColor; }
 .lz-cell[aria-pressed="true"] {
-  color: var(--on-accent); background: var(--accent); box-shadow: inset 0 -3px #084b3840;
+  color: var(--on-accent); background: var(--accent); box-shadow: none;
 }
 .cov-warn { color: var(--danger); font-size: 13px; margin-top: 12px; }
 
 /* 单株植物配置弹窗 */
+html:has(.pcfg-mask[open]) { overflow: hidden; }
 .pcfg-mask {
-  position: fixed; inset: 0; display: none; align-items: center; justify-content: center;
-  z-index: 200; padding: 16px; background: color-mix(in srgb, var(--bg) 78%, transparent); backdrop-filter: blur(4px);
+  width: min(506px, 100% - 32px); max-width: none; max-height: none; padding: 0;
+  border: 0; border-radius: 14px; background: var(--paper); box-shadow: 0 16px 56px #092d242b;
 }
-.pcfg-mask.on { display: flex; }
+.pcfg-mask::backdrop { background: #102f254d; }
 .pcfg-panel {
-  position: relative; width: min(506px, 100%); max-height: 88vh; max-height: 88dvh;
+  position: relative; max-height: 88vh; max-height: 88dvh;
   background: var(--paper); color: var(--ink); border: 1px solid var(--line);
-  border-radius: 14px; overflow: auto; overflow-wrap: anywhere; overscroll-behavior: contain;
-  padding: 22px 24px; animation: pcfg-in .16s ease-out;
+  border-radius: inherit; overflow: auto; overflow-wrap: anywhere; overscroll-behavior: contain;
+  padding: 22px 24px;
 }
-@keyframes pcfg-in { from { opacity: 0; transform: translateY(8px); } }
 .pcfg-close {
   position: absolute; right: 15px; top: 15px; display: grid; place-items: center;
   width: 36px; height: 36px; border: 0; border-radius: 6px; cursor: pointer;
@@ -300,41 +261,40 @@ ol.job-supplies li::before {
 @media (max-width: 1050px) {
   .cov-board { grid-template-columns: repeat(20, minmax(0, 1fr)); }
   .table-details { column-gap: 18px; }
-  .job-hero { padding: 19px; }
 }
 @media (max-width: 850px) {
   .cov-board { grid-template-columns: repeat(15, minmax(0, 1fr)); }
-  .job-title { display: grid; justify-items: start; }
+  .job-hero { grid-template-columns: minmax(0, 1fr) 308px; }
+  .job-hero .actions .btn { padding-inline: 8px; font-size: 13px; }
 }
 @media (max-width: 720px) {
-  .level-peek { top: 65px; flex-wrap: wrap; padding: 8px; gap: 8px; }
+  .level-peek { flex-wrap: wrap; padding: 8px; gap: 8px; }
   #level-number { font-size: 13px; min-width: 58px; }
   .level-step { gap: 2px; }
   #level-open { font-size: 12px; gap: 4px; padding-inline: 9px; }
   #level-lineup { order: 1; flex: 1 0 100%; min-height: 29px; gap: 4px; }
   #level-lineup .plant-fig { width: min(29px, (100% - 28px) / 8); height: auto; aspect-ratio: 1; }
   .lz-cell { scroll-margin-top: 110px; }
-  .job-nav { margin-bottom: 9px; }
-  .job-nav nav { gap: 14px; }
-  .job-hero { display: block; padding: 0; min-height: 0; margin-bottom: 14px; }
-  .world-art { --compact-scene: 1; position: relative; height: clamp(144px,40vw,205px); }
-  .job-hero::before { display: none; }
-  .hero-body { width: 100%; padding: 16px; }
-  .scene-controls { top: 10px; right: 10px; }
-  .hero-progress { gap: 6px; width: 100%; font-size: 12px; }
-  .job-title { display: flex; }
-  .job-title h1 { font-size: 21px; }
+  .job-nav { margin-bottom: 4px; }
+  .job-nav a { font-size: 13px; white-space: nowrap; }
+  .job-nav nav { gap: clamp(10px, 3.6vw, 18px); }
+  .job-back { gap: 4px; }
+  .job-hero { grid-template-columns: minmax(0, 1fr); gap: 16px; padding: 14px 0 18px; }
+  .hero-tools { gap: 8px; }
+  .hero-progress { gap: 8px; }
+  #j-worlds:not(:empty), .hero-meta { margin-top: 10px; }
+  #j-name { font-size: 23px; }
   .hero-info, .hero-info:first-child { font-size: 12.5px; }
   .hero-info span:not(:last-child)::after { margin-inline: 6px; }
-  .job-hero .actions { margin-top: 14px; gap: 8px; }
-  .job-hero .actions .btn { flex: 1 1 auto; font-size: 13px; padding-inline: 8px; gap: 5px; }
+  .job-hero .actions .btn { flex: 1 1 auto; gap: 5px; }
+  .job-page #job-root > .table-card, #j-tables { padding-block: 20px; }
   .job-section-head { margin-bottom: 12px; gap: 5px 10px; }
-  .job-section-head h2 { font-size: 16px; }
+  .job-section-head h2 { font-size: 18px; }
   .job-section-head .ui-icon { width: 18px; height: 18px; }
-  .plant-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+  .plant-grid { grid-template-columns: repeat(auto-fill, minmax(151px, 1fr)); gap: 7px; }
   .plant-cell { padding: 8px; gap: 7px; min-height: 56px; }
-  .plant-fig { width: 32px; height: 32px; }
-  .plant-name { font-size: 12.5px; }
+  .plant-fig { width: 34px; height: 34px; }
+  .plant-name { font-size: 13px; }
   .plant-reqs { gap: 2px 5px; font-size: 11px; }
   .table-details { margin-top: 13px; padding-top: 12px; gap: 12px 20px; }
   .detail-item { flex-basis: 100%; }
@@ -348,10 +308,9 @@ ol.job-supplies li::before {
   .boss-key { margin-left: 0; }
 }
 @media (max-width: 520px) {
-  .pcfg-mask { align-items: flex-end; padding: 0; }
+  .pcfg-mask { width: 100%; margin: auto auto 0; border-radius: 15px 15px 0 0; }
   .pcfg-panel {
-    width: 100%; max-height: 90vh; max-height: 90dvh; padding: 20px 18px calc(16px + env(safe-area-inset-bottom));
-    border-radius: 15px 15px 0 0;
+    max-height: 90vh; max-height: 90dvh; padding: 20px 18px calc(16px + env(safe-area-inset-bottom));
   }
   .pcfg-k { flex-basis: 58px; }
   .pcfg-stats { grid-template-columns: 1fr; }
@@ -359,14 +318,14 @@ ol.job-supplies li::before {
   .pcfg-foot .btn { width: 100%; min-height: 42px; }
 }
 @media (max-width: 400px) {
-  .job-page #j-cov-card { padding-inline: 12px; }
-  .job-nav nav { gap: 10px; }
-  .hero-body { padding: 13px; }
-  .job-hero .actions .btn .ui-icon { display: none; }
+  .job-nav nav { gap: 12px; }
   .cov-board { gap: 2px; }
   .lz-cell { font-size: 11px; }
 }
-@media (max-width: 350px) {
+@media (max-width: 359px) {
+  .job-nav a { font-size: 12px; }
+  .job-nav nav { gap: 9px; }
+  .job-hero .actions .btn .ui-icon { display: none; }
   .level-peek { gap: 5px; padding: 6px; }
   #level-open .ui-icon { display: none; }
   #level-kind { padding-inline: 3px; font-size: 11px; }
@@ -374,10 +333,18 @@ ol.job-supplies li::before {
   .plant-grid { grid-template-columns: minmax(0, 1fr); }
 }
 .cov-board.long-levels { grid-template-columns: repeat(auto-fill, minmax(45px, 1fr)); }
-@media (prefers-reduced-motion: reduce) {
-  .pcfg-panel { animation: none; }
-  .plant-cell.is-clickable, .lz-cell { transition: none; }
-}
+
+@keyframes job-slide-in { from { opacity: .28; transform: translateY(5px); } }
+@keyframes job-fade-in { from { opacity: 0; } }
 @media (prefers-reduced-motion: no-preference) {
-  html:not(.motion-off):focus-within { scroll-behavior: smooth; }
+  .pcfg-mask[open] { animation: job-slide-in .18s ease-out; }
+  .pcfg-mask[open]::backdrop { animation: job-fade-in .16s ease-out; }
+  .lz-cell { transition: opacity .16s, color .12s, background-color .12s; }
+  #level-lineup .plant-fig { animation: job-slide-in .18s ease-out; }
+  .plant-cell, .plant-label, .plant-cell .plant-fig { transition: transform .16s, border-color .16s, background-color .16s; }
+  .plant-cell:focus-visible .plant-label { transform: translateX(3px); }
+  .plant-cell:active .plant-fig { transform: scale(.92); transition-duration: .08s; }
+  @media (hover: hover) {
+    .plant-cell:hover .plant-label { transform: translateX(3px); transition-duration: .27s; }
+  }
 }

@@ -7,8 +7,34 @@
 <link rel="icon" href="img/logo.png" type="image/png">
 <script src="design/theme.js"></script>
 <link rel="stylesheet" href="style.css">
-<link rel="stylesheet" href="design/loading.css">
-<script src="design/loading.js" defer></script>
+<link rel="stylesheet" href="design/motion.css">
+<script src="design/navigation.js" defer blocking="render"></script>
+<noscript><style>#state-loading { display: none; }</style></noscript>
+<style>
+  .pub-field [aria-invalid="true"] { border-color: var(--danger); }
+  .pub-error { color: var(--danger); font-size: 14px; }
+  .pub-field > :is(input, select) { scroll-margin-block: 32px; }
+  .pub-mode-btn { min-height: 38px; }
+  @media (min-width: 761px) {
+    .pub-field :is(input, select) { width: auto; flex: 1 1 0; }
+    .pub-field label:not(:first-child) { min-width: 0; margin-left: 12px; }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .drop-zone > .ui-icon { transition: transform 160ms ease-out; }
+    .drop-zone:is(.over, :focus-within) > .ui-icon { transform: translateY(-4px); }
+    .pub-example[open] > p, .pub-example[open] > pre, #bundle-result:not([hidden]) {
+      animation: pub-show 180ms ease-out;
+    }
+    @keyframes pub-show { from { opacity: .35; transform: translateY(3px); } }
+  }
+  @media (max-width: 760px) {
+    .pub-mode { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .pub-mode-btn { padding-inline: 4px; }
+    .pub-field :is(input, select) { font-size: 16px; min-height: 44px; }
+    .pub-field :is(input, select) + label { margin-top: 8px; }
+    .pub-remove { width: 40px; height: 40px; }
+  }
+</style>
 </head>
 <body class="publish">
 
@@ -33,8 +59,8 @@
 <div class="subbar">
   <div class="subbar-inner">
     <div>
-      <h1>上架作业集</h1>
-      <div class="desc">在浏览器中整理作业，生成上架包后提交到仓库。</div>
+      <h1><span data-nav-title>上架作业集</span></h1>
+      <div class="desc">文件只在浏览器中处理。下载上架包后，提交到仓库或交给管理员。</div>
     </div>
     <div class="stats">
       <span class="badge">已收录 <b id="stat-jobs">-</b> 套</span>
@@ -44,18 +70,20 @@
 </div>
 
 <main>
-  <div id="state-loading" class="state">读取仓库清单…</div>
-  <div id="state-error" class="state error" hidden>
+  <noscript>生成上架包需要 JavaScript。也可以查看<a href="about.html#publish">其他上架方式</a>。</noscript>
+  <div id="state-loading" class="state" role="status">读取仓库清单…</div>
+  <div id="state-error" class="state error" hidden role="alert">
     仓库清单读取失败<br><br><small id="error-detail"></small>
+    <div><button class="btn" type="button" id="retry">重新加载</button></div>
   </div>
 
   <div id="publish-root" hidden>
-    <div class="table-card">
+    <div class="table-card" data-reveal>
       <h2><span class="step-no">1</span>导入作业集</h2>
       <div class="drop-zone" id="drop">
         <svg class="ui-icon" aria-hidden="true"><use href="design/pixel-icons.svg#upload"></use></svg>
         <div class="drop-title">拖入编辑器导出的作业集</div>
-        <div class="drop-sub">支持批量导入 .json 和 .txt 文件</div>
+        <div class="drop-sub">可批量导入 .json 或 .txt 文件，每份不超过 8 MB</div>
         <div class="drop-actions">
           <button class="btn primary" id="pick-files" type="button">选择文件</button>
           <button class="btn" id="pick-dir" type="button">选择文件夹</button>
@@ -66,13 +94,13 @@
       <div class="drop-hint" id="drop-hint" role="status" hidden></div>
     </div>
 
-    <div class="table-card" id="imported-wrap">
+    <div class="table-card" id="imported-wrap" data-reveal>
       <h2><span class="step-no">2</span>选择导入方式</h2>
       <p class="table-sub">导入后，可为每份文件选择「迭代作业集」或「新建作业集」。迭代会保留历史版本。</p>
       <div id="item-list" class="pub-list"></div>
     </div>
 
-    <div class="table-card">
+    <div class="table-card" data-reveal>
       <h2><span class="step-no">3</span>生成上架包</h2>
       <p class="table-sub">上架包包含作业原文和你填写的阵型、版本及作者信息。将 <code>.bundle.json</code> 提交到仓库的 <code>inbox/</code> 目录后，GitHub Actions 会自动更新站点。</p>
       <div class="pub-actions">
@@ -80,14 +108,14 @@
         <button class="btn" id="clear-all" type="button" disabled>清空重来</button>
       </div>
       <div id="bundle-result" hidden>
-        <div class="pub-result" id="bundle-summary"></div>
+        <div class="pub-result" id="bundle-summary" role="status"></div>
         <div class="pub-actions">
           <a id="bundle-download" class="btn primary" href="#" download><svg class="ui-icon" aria-hidden="true"><use href="design/pixel-icons.svg#download"></use></svg>下载上架包</a>
           <button class="btn" id="copy-steps" type="button">复制提交步骤</button>
         </div>
         <ol class="pub-steps">
           <li>下载上架包（<code>.bundle.json</code>）。</li>
-          <li>在 GitHub 网页打开仓库的 <code>inbox/</code> 文件夹 → <b>Add file</b> → <b>Upload files</b> → 选这个上架包 → <b>Commit changes</b>。</li>
+          <li>打开仓库的 <a href="https://github.com/daoyanxiaoz/maapvz-remote-assignment-set-integration/tree/main/inbox" target="_blank" rel="noopener">inbox/ 文件夹</a>，选择 <b>Add file</b> → <b>Upload files</b>，选中上架包后点 <b>Commit changes</b>。</li>
           <li>等 1~2 分钟，<b>Actions</b> 会自动把作业集落进 <code>jobs/&lt;阵型目录&gt;/&lt;作业集&gt;/&lt;版本日期&gt;/</code>（不归入阵型就省掉阵型那层）并重建索引，刷新首页就能看到。</li>
         </ol>
         <div class="pub-note">
@@ -97,7 +125,7 @@
       </div>
     </div>
 
-    <details class="table-card pub-example">
+    <details class="table-card pub-example" data-reveal>
       <summary>查看仓库目录示例</summary>
       <p>「心塔」阵型下的一套作业有两个版本，每个版本单独存放。新阵型目录以小写 <code>g</code> 开头，无阵型时省去这一层。</p>
       <pre class="pub-tree">jobs/g心塔/失落原大火龙果/
@@ -109,7 +137,7 @@
     失落原大火龙果.json
     作者.txt
     说明.txt</pre>
-      <p>作者每行一位，说明文件可选。详见<a href="about.html#conventions">目录与命名约定</a>。</p>
+      <p>作者每行一位，说明文件可选。详见<a href="about.html#conventions"><span class="link-label">目录与命名约定</span></a>。</p>
     </details>
   </div>
 </main>
@@ -352,7 +380,7 @@
     invalidateBundle();
     var paths = targetPaths();
     document.getElementById("item-list").querySelectorAll(".pub-target").forEach(function (target, i) {
-      target.textContent = paths[i] ? "将写入：" + paths[i] : "请先填写阵型、作业集和版本日期。";
+      target.textContent = paths[i] ? "将写入：" + paths[i] : "请补全作业集名称、版本日期或新阵型名。";
     });
   }
 
@@ -396,10 +424,22 @@
 
   function buildItemCard(item) {
     var card = el("div", "pub-card");
-    card.addEventListener("input", refreshTargets);
+    var prefix = "pub-" + item.uid + "-";
+    card.id = prefix + "card";
+    card.addEventListener("input", function (ev) {
+      clearError(card);
+      // 修改作者和说明不影响路径，保留其余卡片和正在编辑的输入框。
+      if (ev.target.id === prefix + "author" || ev.target.id === prefix + "note") invalidateBundle();
+      else refreshTargets();
+    });
+    function replaceCard(focusId) {
+      card.replaceWith(buildItemCard(item));
+      refreshTargets();
+      document.getElementById(focusId).focus({ preventScroll: true });
+    }
     function labelFor(row, key, text) {
       var label = el("label", "pub-label", text);
-      label.htmlFor = "pub-" + item.uid + "-" + key;
+      label.htmlFor = prefix + key;
       row.appendChild(label);
       return label.htmlFor;
     }
@@ -420,9 +460,13 @@
     var rm = el("button", "icon-btn pub-remove", "×");
     rm.type = "button";
     rm.title = "移除这份文件";
+    rm.setAttribute("aria-label", "移除 " + item.filename);
     rm.addEventListener("click", function () {
+      var neighbor = card.nextElementSibling || card.previousElementSibling;
       items = items.filter(function (x) { return x.uid !== item.uid; });
+      card.remove();
       renderItems();
+      (neighbor ? neighbor.querySelector(".pub-remove") : document.getElementById("pick-files")).focus();
     });
     head.appendChild(rm);
     card.appendChild(head);
@@ -432,6 +476,7 @@
     [["iterate", "迭代作业集", "同一套方案出新版本（推荐）"],
      ["new", "新建作业集", "从头收一套新方案"]].forEach(function (m) {
       var b = el("button", "pub-mode-btn" + (item.mode === m[0] ? " on" : ""), m[1]);
+      b.id = prefix + m[0];
       b.type = "button";
       b.title = m[2];
       b.setAttribute("aria-pressed", item.mode === m[0]);
@@ -442,7 +487,7 @@
           item.group = item.match ? item.match.group : (catalog.groups.length ? catalog.groups[0].id : "");
           item.job = item.match ? jobFolder(item.match) : "";
         }
-        renderItems();
+        replaceCard(b.id);
       });
       modeRow.appendChild(b);
     });
@@ -456,10 +501,11 @@
     groupOptions(gSel, item.group);
     gRow.appendChild(gSel);
     var gNew = document.createElement("input");
+    gNew.id = prefix + "newgroup";
     gNew.className = "pub-input";
     gNew.type = "text";
     gNew.setAttribute("aria-label", "新阵型名");
-    gNew.placeholder = "新阵型名，如心塔（自动加 g）";
+    gNew.placeholder = "新阵型名，自动加 g";
     gNew.value = item.newGroup || "";
     gNew.hidden = item.group !== "__new__";
     gNew.addEventListener("input", function () { item.newGroup = gNew.value; });
@@ -477,7 +523,9 @@
       fillJobSelect(jSel, item.group, item.job);
       jSel.addEventListener("change", function () {
         item.job = jSel.value;
-        renderItems();
+        hit = findJob(item.group, item.job);
+        if (!item.authorTouched) aIn.value = item.author = (hit && hit.author) || "";
+        refreshTargets();
       });
       jRow.appendChild(jSel);
     } else {
@@ -525,10 +573,15 @@
     nIn.type = "text";
     nIn.value = item.note || "";
     nIn.maxLength = 200;
-    nIn.placeholder = "例如：把第 41 关换成了双机枪（可留空）";
+    nIn.placeholder = "如第 41 关换双机枪（选填）";
     nIn.addEventListener("input", function () { item.note = nIn.value; });
     nRow.appendChild(nIn);
     card.appendChild(nRow);
+
+    var error = el("div", "pub-error");
+    error.id = prefix + "error";
+    error.hidden = true;
+    card.appendChild(error);
 
     // 目标路径预览
     card.appendChild(el("div", "pub-target"));
@@ -548,7 +601,7 @@
         // 新阵型里没有历史作业集可迭代 → 自然是新建
         item.mode = "new";
       }
-      renderItems();
+      replaceCard(gSel.id);
     });
 
     return card;
@@ -556,10 +609,12 @@
 
   function renderItems() {
     var list = document.getElementById("item-list");
-    list.innerHTML = "";
+    if (!items.length) list.replaceChildren();
     document.getElementById("clear-all").disabled = !items.length && !pendingImports &&
       document.getElementById("drop-hint").hidden;
-    items.forEach(function (item) { list.appendChild(buildItemCard(item)); });
+    items.forEach(function (item) {
+      if (!document.getElementById("pub-" + item.uid + "-card")) list.appendChild(buildItemCard(item));
+    });
     document.getElementById("gen-bundle").disabled = !items.length || pendingImports > 0;
     refreshTargets();
   }
@@ -644,6 +699,14 @@
 
   // ---------- 生成上架包 ----------
 
+  function clearError(card) {
+    var field = card.querySelector('[aria-invalid="true"]');
+    if (!field) return;
+    field.removeAttribute("aria-invalid");
+    field.removeAttribute("aria-describedby");
+    card.querySelector(".pub-error").hidden = true;
+  }
+
   function buildBundle() {
     var out = [];
     var errs = [];
@@ -651,14 +714,16 @@
     items.forEach(function (item) {
       var t = destination(item);
       var group = t.group, job = t.job;
-      function error(message) { errs.push(item.filename + "：" + message); }
+      function error(message, key) {
+        errs.push({ id: "pub-" + item.uid + "-" + (key || "job"), message: message });
+      }
       if (item.group === "__new__") {
-        if (!group) return error("请填写新阵型名");
+        if (!group) return error("请填写新阵型名", "newgroup");
         if (catalog.groups.some(function (g) { return g.id === group || g.name === group.slice(1); })) {
-          return error("阵型已存在，请从列表中选择");
+          return error("阵型已存在，请从列表中选择", "newgroup");
         }
       }
-      if (!/^\d{4}-\d{2}-\d{2}$/.test(t.date)) return error("请填写有效的版本日期");
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(t.date)) return error("请填写有效的版本日期", "date");
       var existing = findJob(group, job);
       var id = group ? group + "/" + job : job;
       if (item.mode === "iterate") {
@@ -676,7 +741,7 @@
       var code = item.fields.code;
       if (code) {
         var conflict = catalog.jobs.find(function (j) { return j !== existing && hasCode(j, code); });
-        if (conflict) return error("code 已属于 " + conflict.id + "，请选择该作业集迭代");
+        if (conflict) return error("code 已属于 " + conflict.id + "，请选择该作业集迭代", item.mode === "iterate" ? "job" : "iterate");
         if (codes.has(code) && codes.get(code) !== id) return error("本批次有相同 code 指向不同作业集");
         codes.set(code, id);
       }
@@ -696,8 +761,21 @@
 
   function makeBundle() {
     invalidateBundle();
+    document.querySelectorAll("#item-list .pub-card").forEach(clearError);
     var built = buildBundle();
-    if (built.errors.length) { showToast(built.errors[0]); return; }
+    if (built.errors.length) {
+      built.errors.forEach(function (err) {
+        var field = document.getElementById(err.id);
+        var error = field.closest(".pub-card").querySelector(".pub-error");
+        field.closest(".pub-mode, .pub-field").after(error);
+        error.textContent = err.message;
+        error.hidden = false;
+        field.setAttribute("aria-invalid", "true");
+        field.setAttribute("aria-describedby", error.id);
+      });
+      document.getElementById(built.errors[0].id).focus();
+      return;
+    }
     if (!built.items.length) { showToast("先导入至少一份作业集"); return; }
     var bundle = {
       format: "maapvz-jobset-bundle",
@@ -718,7 +796,7 @@
 
     var sum = document.getElementById("bundle-summary");
     sum.innerHTML = "";
-    sum.appendChild(el("div", "pub-ok", "✅ 上架包已生成（" + built.items.length + " 份作业集，" +
+    sum.appendChild(el("div", "pub-ok", "上架包已生成（" + built.items.length + " 份作业集，" +
       Math.max(1, Math.round(blob.size / 1024)) + " KB）"));
     var paths = targetPaths();
     built.items.forEach(function (it, i) {
@@ -729,6 +807,7 @@
       sum.appendChild(row);
     });
     document.getElementById("bundle-result").hidden = false;
+    dl.focus();
     document.getElementById("copy-steps").onclick = function () {
       var steps = "1) 下载上架包 " + fname + "\n" +
         "2) 打开 GitHub 仓库的 inbox/ 文件夹 → Add file → Upload files → 选上架包 → Commit changes\n" +
@@ -756,14 +835,16 @@
   var dirInput = document.getElementById("dir-input");
 
   drop.addEventListener("click", function (ev) {
-    if (ev.target && ev.target.tagName === "BUTTON") return;
+    if (ev.target.closest("button")) return;
     fileInput.click();
   });
   drop.addEventListener("dragover", function (ev) {
     ev.preventDefault();
     drop.classList.add("over");
   });
-  drop.addEventListener("dragleave", function () { drop.classList.remove("over"); });
+  drop.addEventListener("dragleave", function (ev) {
+    if (!drop.contains(ev.relatedTarget)) drop.classList.remove("over");
+  });
   drop.addEventListener("drop", function (ev) {
     ev.preventDefault();
     drop.classList.remove("over");
@@ -817,6 +898,7 @@
   }
 
   document.getElementById("pick-files").addEventListener("click", function () { fileInput.click(); });
+  document.getElementById("pick-dir").hidden = !("webkitdirectory" in dirInput);
   document.getElementById("pick-dir").addEventListener("click", function () { dirInput.click(); });
   fileInput.addEventListener("change", function () {
     addFiles(fileInput.files);
@@ -835,11 +917,13 @@
     document.getElementById("bundle-result").hidden = true;
     document.getElementById("drop-hint").hidden = true;
     renderItems();
+    document.getElementById("pick-files").focus();
     showToast("已清空");
   });
 
   // ---------- 载入仓库清单 ----------
 
+  document.getElementById("retry").addEventListener("click", function () { location.reload(); });
   fetch("index.json", { cache: "no-store" })
     .then(function (r) {
       if (!r.ok) throw new Error("HTTP " + r.status);

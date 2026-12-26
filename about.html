@@ -7,8 +7,8 @@
 <link rel="icon" href="img/logo.png" type="image/png">
 <script src="design/theme.js"></script>
 <link rel="stylesheet" href="style.css">
-<link rel="stylesheet" href="design/loading.css">
-<script src="design/loading.js" defer></script>
+<link rel="stylesheet" href="design/motion.css">
+<script src="design/navigation.js" defer blocking="render"></script>
 </head>
 <body>
 
@@ -32,31 +32,58 @@
 
 <main class="guide">
   <header class="guide-header">
-    <h1>关于作业站</h1>
-    <p>这里收录玩家分享的《植物大战僵尸 2》无尽模式作业集。每套作业都可以下载，导入 MAAPVZ 编辑器后即可使用。</p>
-    <div class="actions">
+    <h1><span data-nav-title>关于</span>作业站</h1>
+    <p data-reveal>这里收录玩家分享的《植物大战僵尸 2》无尽模式作业集。每套作业都可以下载，导入 MAAPVZ 编辑器后即可使用。</p>
+    <div class="actions" data-reveal>
       <a href="index.html" class="btn primary"><svg class="ui-icon" aria-hidden="true"><use href="design/pixel-icons.svg#grid"></use></svg>浏览作业集</a>
-      <a href="publish.html" class="btn"><svg class="ui-icon" aria-hidden="true"><use href="design/pixel-icons.svg#upload"></use></svg>上架作业集</a>
+      <a href="publish.html" class="btn"><svg class="ui-icon" aria-hidden="true"><use href="design/pixel-icons.svg#upload"></use></svg><span class="link-label">上架作业集</span></a>
     </div>
   </header>
   <nav class="guide-nav" aria-label="本页目录">
     <strong>本页目录</strong>
-    <a href="#download">下载与版本</a>
-    <a href="#publish">分享作业集</a>
-    <a href="#storage">站点如何更新</a>
-    <a href="#conventions">目录与命名约定</a>
-    <a href="#credits">项目与致谢</a>
+    <a href="#start"><span class="link-label">快速开始</span></a>
+    <a href="#tutorials"><span class="link-label">功能教学</span></a>
+    <a href="#faq"><span class="link-label">常见问题</span></a>
+    <a href="#download"><span class="link-label">下载与版本</span></a>
+    <a href="#publish"><span class="link-label">分享作业集</span></a>
+    <a href="#storage"><span class="link-label">站点如何更新</span></a>
+    <a href="#conventions"><span class="link-label">目录与命名约定</span></a>
+    <a href="#credits"><span class="link-label">项目与致谢</span></a>
   </nav>
   <article class="table-card">
+    <section id="start">
+      <h2><span>快速开始</span></h2>
+      <ol data-reveal>
+        <li>打开<a href="index.html">作业库</a>，选一个主世界。按植物筛选时，结果会包含你选中的每一种植物。</li>
+        <li>点卡片上的植物图标展开阵容，核对名称。再点「查看详情」，确认装扮要求和需要挑战的关卡。</li>
+        <li>点「下载 JSON」，在 MAAPVZ 编辑器中导入刚保存的文件。</li>
+      </ol>
+    </section>
+    <section id="tutorials">
+      <h2><span>功能教学</span></h2>
+      <div class="topics" data-reveal>
+        <a href="#download"><strong class="link-label">下载与版本</strong><small>看阵容、收藏作业或找回旧版</small><span class="go" aria-hidden="true"></span></a>
+        <a href="#publish"><strong class="link-label">分享作业集</strong><small>上架新作业或更新已有版本</small><span class="go" aria-hidden="true"></span></a>
+        <a href="#植物探险"><strong class="link-label">植物探险</strong><small>在 MAAPVZ 中设置派遣和补位</small><span class="go" aria-hidden="true"></span></a>
+      </div>
+    </section>
+    <section id="faq">
+      <h2><span>常见问题</span></h2>
+      <div class="topics" data-reveal>
+        <a href="#选卡失败"><strong class="link-label">选不到植物</strong><small>检查候选池、卡面和编队顺序</small><span class="go" aria-hidden="true"></span></a>
+        <a href="#关卡错位"><strong class="link-label">关卡号不对</strong><small>核对起始关卡和 Boss 策略</small><span class="go" aria-hidden="true"></span></a>
+        <a href="#empty"><strong class="link-label">找不到作业</strong><small>排查筛选条件和本地收藏</small><span class="go" aria-hidden="true"></span></a>
+      </div>
+    </section>
     <section id="download">
-      <h2><svg class="ui-icon" aria-hidden="true"><use href="design/pixel-icons.svg#download"></use></svg>下载与版本</h2>
+      <h2><svg class="ui-icon" aria-hidden="true"><use href="design/pixel-icons.svg#download"></use></svg><span>下载与版本</span></h2>
       <p>在首页按世界、阵型、植物或装扮筛选，按 <kbd>/</kbd> 可以直接搜索。点作业集名称进入详情页，查看植物配置、覆盖的关卡和每张策略表。</p>
       <p>点爱心收藏一套作业，再点首页的「收藏」可只看收藏。收藏记录保存在当前浏览器，清除网站数据后也会清空。</p>
       <p>在「关卡覆盖」中点关卡号，或用方向键切换关卡。上方会显示该关阵容，点「查看表」就能跳到对应策略表。</p>
       <p>首页的「下载 JSON」提供最新版。需要旧版时，在详情页的「版本历史」中按日期、作者和说明找到对应版本，点「下载」。每次迭代都会保留旧版。</p>
     </section>
     <section id="publish">
-      <h2><svg class="ui-icon" aria-hidden="true"><use href="design/pixel-icons.svg#upload"></use></svg>分享作业集</h2>
+      <h2><svg class="ui-icon" aria-hidden="true"><use href="design/pixel-icons.svg#upload"></use></svg><span>分享作业集</span></h2>
       <dl>
         <dt>网页上架</dt>
         <dd>打开<a href="publish.html">上架向导</a>，拖入作业集，选择迭代或新建并生成上架包。将上架包提交到仓库的 <code>inbox/</code> 目录，或交给仓库管理员。</dd>
@@ -68,14 +95,38 @@
       <pre class="pub-tree">python -X utf8 tools/publish.py 作业集.json --group 心塔 --author 你的名字</pre>
       <div class="pub-note">通过上架工具发布时，局外选卡会设为「自动选卡」，候选池只保留作业实际用到的固定植物。</div>
     </section>
+    <section id="植物探险">
+      <h2><span>植物探险</span></h2>
+      <p>在 MAAPVZ 的「植物探险」中，任务会先收取已完成的奖励，再派遣植物填满空位。队列已满时，本次任务会直接结束。</p>
+      <ol>
+        <li>在「主植物」里选最想收集碎片的植物。也可以保留「不指定」，只选补位植物。</li>
+        <li>在「补位植物」里多选几个目标。如果主植物正在探险或次数已用完，任务会依次尝试其他目标。</li>
+        <li>初次运行建议检查全部世界。只需普通派遣时，关闭「使用免广告/钻石」。</li>
+      </ol>
+    </section>
+    <section id="选卡失败">
+      <h2><span>选不到植物</span></h2>
+      <p>先确认账号拥有这株植物，再检查它是否在局外 80 选卡的候选池里。按列表自动选卡时，局内卡面和局外头像需要各自的识别图。日志提示缺图时，可先换用能识别的植物。</p>
+      <p>切换编队后种错植物时，从第 1 槽开始逐格对照游戏编队和作业集。若局外选择区变灰，检查是否启用了「一键选取」或「复用当前配置」，这两种模式会跳过手选列表。</p>
+    </section>
+    <section id="关卡错位">
+      <h2><span>关卡号不对</span></h2>
+      <p>在日志里核对当前关卡、表号和关别。从关内接手时，准备挑战第 87 关就把起点设为 87。起点有误时先停止任务再修正。</p>
+      <p>如果只有 Boss 关没有动作，在对应策略表里查看 Boss 棋盘。沿用普通关阵容时仍需单独配置 Boss 关动作。</p>
+    </section>
+    <section id="empty">
+      <h2><span>找不到作业</span></h2>
+      <p>先点「重置筛选」，再单独搜作业名、植物或编号。世界只匹配主世界，多选世界会显示其中任意一个世界的作业。多选植物则要求它们同时出场。</p>
+      <p>如果只有收藏列表为空，确认使用的是收藏时的浏览器和个人资料，且没有清除过本站数据。</p>
+    </section>
     <section id="storage">
-      <h2><svg class="ui-icon" aria-hidden="true"><use href="design/pixel-icons.svg#layers"></use></svg>站点如何更新</h2>
+      <h2><svg class="ui-icon" aria-hidden="true"><use href="design/pixel-icons.svg#layers"></use></svg><span>站点如何更新</span></h2>
       <p>作业站由 GitHub Pages 托管，全部数据来自仓库的 <code>jobs/</code> 目录。脚本扫描目录并生成 <code>index.json</code>，首页、详情页和上架向导都读取这份清单。</p>
       <p>本地维护工具和上架包处理流程会自动重建清单。手动放置文件后，请运行以下命令并一并提交 <code>index.json</code>。</p>
       <pre class="pub-tree">python -X utf8 tools/build_index.py</pre>
     </section>
     <section id="conventions">
-      <h2><svg class="ui-icon" aria-hidden="true"><use href="design/pixel-icons.svg#files"></use></svg>目录与命名约定</h2>
+      <h2><svg class="ui-icon" aria-hidden="true"><use href="design/pixel-icons.svg#files"></use></svg><span>目录与命名约定</span></h2>
       <pre class="pub-tree">jobs/g阵型名/作业集名/版本日期/
   作业集.json
   作者.txt
@@ -89,7 +140,7 @@
       </ul>
     </section>
     <section id="credits">
-      <h2><svg class="ui-icon" aria-hidden="true"><use href="design/pixel-icons.svg#sprout"></use></svg>项目与致谢</h2>
+      <h2><svg class="ui-icon" aria-hidden="true"><use href="design/pixel-icons.svg#sprout"></use></svg><span>项目与致谢</span></h2>
       <p>感谢分享阵容与打法的玩家。作业集由 <a href="https://github.com/daoyanxiaoz/MAAPVZ" target="_blank" rel="noopener">MAAPVZ 编辑器 <svg class="ui-icon" aria-hidden="true"><use href="design/pixel-icons.svg#external"></use></svg></a> 导出。站点代码、素材与许可说明见 <a href="https://github.com/daoyanxiaoz/maapvz-remote-assignment-set-integration" target="_blank" rel="noopener">GitHub 仓库 <svg class="ui-icon" aria-hidden="true"><use href="design/pixel-icons.svg#external"></use></svg></a>。</p>
     </section>
   </article>

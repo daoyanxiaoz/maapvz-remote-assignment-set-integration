@@ -7,10 +7,10 @@
 <link rel="icon" href="img/logo.png" type="image/png">
 <script src="design/theme.js"></script>
 <link rel="stylesheet" href="style.css">
-<link rel="stylesheet" href="design/loading.css">
-<script src="design/mouse.js"></script>
-<script src="design/loading.js" defer></script>
 <link rel="stylesheet" href="catalog.css">
+<link rel="stylesheet" href="design/motion.css">
+<noscript><style>#state-loading { display: none; }</style></noscript>
+<script src="design/navigation.js" defer blocking="render"></script>
 </head>
 <body>
 
@@ -32,12 +32,9 @@
   </div>
 </header>
 
-<section class="horizon" aria-labelledby="catalog-title">
-  <div id="home-scene" class="scene" aria-hidden="true"></div>
-  <div class="catalog-intro hero-inner">
-    <button class="motion-toggle" type="button" title="暂停场景动画" aria-label="暂停场景动画" hidden><svg class="ui-icon" aria-hidden="true"><use href="design/pixel-icons.svg#pause"></use></svg><svg class="ui-icon" aria-hidden="true"><use href="design/pixel-icons.svg#play"></use></svg></button>
+<section class="catalog-intro hero-inner" aria-labelledby="catalog-title">
     <div class="library-title">
-      <h1 id="catalog-title">无尽作业库</h1>
+      <h1 id="catalog-title">无尽<span data-nav-title>作业库</span></h1>
       <div class="results-heading" id="results-bar" aria-live="polite" aria-atomic="true" hidden>
         <span><span id="result-title">共</span> <b id="result-count"></b> 套作业</span>
         <span class="index-time"><b id="stat-versions"></b> 个版本</span>
@@ -45,15 +42,45 @@
     </div>
     <label class="search-box">
       <svg class="ui-icon" aria-hidden="true"><use href="design/pixel-icons.svg#search"></use></svg>
-      <input id="search" type="search" placeholder="搜索作业、作者、标签或编号" aria-label="搜索作业集" autocomplete="off">
+      <input id="search" type="search" placeholder="搜索作业、植物、作者、标签或编号" aria-label="搜索作业集" autocomplete="off">
       <kbd aria-hidden="true">/</kbd>
     </label>
-  </div>
-
 </section>
 
+<nav class="shortcuts hero-inner" aria-label="作业站使用指南" data-reveal>
+  <a class="shortcut" href="about.html#start">
+    <svg class="guide-icon" viewBox="0 0 48 48" aria-hidden="true">
+      <path fill="var(--mint)" d="M4 11Q14 8 24 14Q34 8 44 11V38Q34 35 24 41Q14 35 4 38Z"/>
+      <path d="M4 11Q14 8 24 14Q34 8 44 11V38Q34 35 24 41Q14 35 4 38ZM24 14V41M10 19q4-.4 8 1M10 25q4-.4 8 1"/>
+      <path class="ribbon" fill="var(--accent)" d="M30 8h8v18l-4-3.5-4 3.5Z"/>
+    </svg>
+    <span><strong class="link-label">快速开始</strong><small>下载并导入作业</small></span>
+    <span class="go" aria-hidden="true"></span>
+  </a>
+  <a class="shortcut" href="about.html#tutorials">
+    <svg class="guide-icon" viewBox="0 0 48 48" aria-hidden="true">
+      <path fill="var(--mint)" d="M24 25C19 18 16 15 11 15a10 10 0 0 0 0 20c9 0 15-20 25-20a10 10 0 0 1 0 20C31 35 28 31 24 25Z"/>
+      <path d="M9 21q-2 1-2 4"/>
+      <path class="spark" fill="var(--accent)" d="M34 2q1 6 7 7-6 1-7 7-1-6-7-7 6-1 7-7Z"/>
+    </svg>
+    <span><strong class="link-label">功能教学</strong><small>查看阵容与关卡</small></span>
+    <span class="go" aria-hidden="true"></span>
+  </a>
+  <a class="shortcut" href="about.html#faq">
+    <svg class="guide-icon" viewBox="0 0 48 48" aria-hidden="true">
+      <path class="rear-bubble" fill="var(--mint)" d="M17 17h21q6 0 6 6v10q0 5-5 5v6l-9-6H17q-6 0-6-6v-9q0-6 6-6Z"/>
+      <g class="front-bubble">
+        <path fill="var(--paper)" d="M10 6h18q6 0 6 6v11q0 6-6 6H18l-9 7v-7q-5 0-5-6V12q0-6 6-6Z"/>
+        <path d="M15 14a4 4 0 1 1 6 3.5q-2 1-2 2.5m0 4v.1"/>
+      </g>
+    </svg>
+    <span><strong class="link-label">常见问题</strong><small>排查选卡失败</small></span>
+    <span class="go" aria-hidden="true"></span>
+  </a>
+</nav>
+
 <main class="catalog">
-  <section id="filter-bar" class="filters" aria-label="作业集筛选" hidden>
+  <section id="filter-bar" class="filters" data-reveal aria-label="作业集筛选" hidden>
     <div class="world-row" id="f-worlds" hidden>
       <button type="button" class="rail-control prev" aria-controls="world-options" aria-label="上一组世界" disabled><svg class="ui-icon" aria-hidden="true"><use href="design/pixel-icons.svg#chevron"></use></svg></button>
       <div id="world-options" role="group" aria-label="主世界，可多选" class="world-options">
@@ -117,6 +144,7 @@
     <div class="group-desc" id="group-desc" hidden></div>
   </section>
 
+  <noscript>作业清单需要 JavaScript。你也可以先查看<a href="about.html#start">快速开始</a>。</noscript>
   <div id="state-loading" class="state" role="status">正在加载作业集…</div>
   <div id="state-error" class="state error" hidden>
     作业集清单加载失败<br>
@@ -126,7 +154,7 @@
     <svg class="ui-icon" aria-hidden="true"><use href="design/pixel-icons.svg#search"></use></svg>
     <h3>没有匹配的作业集</h3><span>换个关键词试试，或</span><button type="button" class="quiet" id="clear-empty">清空所有条件</button>
   </div>
-  <div id="grid" class="grid"></div>
+  <div id="grid" class="grid" data-reveal></div>
   <div class="last-updated">索引更新于 <time id="stat-updated"></time></div>
 </main>
 
@@ -143,7 +171,6 @@
 
 <div id="toast" role="status"></div>
 
-<script src="design/atlas.js"></script>
 <script src="job-media.js"></script>
 <script src="favorites.js"></script>
 <script>
@@ -155,7 +182,15 @@
   var elEmpty = document.getElementById("state-empty");
   var elSearch = document.getElementById("search");
   var elToast = document.getElementById("toast");
-  var scenery = window.Atlas && Atlas.mount(document.getElementById("home-scene"), "全部世界");
+  // 世界筛选和作业卡片共用原站的像素图标。
+  const worlds = {
+    "全部世界":"all", "神秘埃及":"egypt", "海盗港湾":"pirate", "狂野西部":"west",
+    "功夫世界":"kungfu", "未来世界":"future", "黑暗时代":"dark", "巨浪沙滩":"beach",
+    "冰河世界":"ice", "天空之城":"sky", "失落之城":"lostcity", "摇滚年代":"eighties",
+    "恐龙危机":"dino", "摩登世界":"modern", "蒸汽时代":"steam", "复兴时代":"renai",
+    "童话世界":"tale", "地宫无尽":"mausoleum", "地宫世界":"mausoleum"
+  };
+  const biome = name => Object.prototype.hasOwnProperty.call(worlds, name) ? worlds[name] : "unknown";
   var jobs = [];
   var cards = new Map();
   var sort = document.getElementById("sort-order");
@@ -174,10 +209,16 @@
   var favoritesOnly = !!saved.favorites;
   var favoritesFilter = document.getElementById("only-favorites");
   var saveTimer;
-  function rememberFilters() {
-    if (!jobs.length) return;
+  var restoring = true;
+  function scheduleSave() {
     clearTimeout(saveTimer);
-    history.replaceState({ filters: {
+    saveTimer = setTimeout(rememberFilters, 160);
+  }
+  window.addEventListener("scroll", scheduleSave, {passive:true});
+  function rememberFilters() {
+    if (restoring || !jobs.length) return;
+    clearTimeout(saveTimer);
+    history.replaceState({ ...history.state, filters: {
       order: sort.value, view: grid.classList.contains("compact") ? "list" : "grid",
       query: elSearch.value, worlds: Object.keys(fWorlds),
       plants: Object.keys(fPlants), costume: fCostume, favorites: favoritesOnly,
@@ -339,7 +380,8 @@
 
     // 名称 = 详情页链接（作业集身份是「分组/名称」，不是 code）
     var nameDiv = el("h2", "name");
-    var nameLink = el("a", null, job.name || job.code || job.id);
+    var nameLink = el("a");
+    nameLink.appendChild(el("span", "link-label", job.name || job.code || job.id));
     nameLink.href = detailUrl(job);
     nameDiv.appendChild(nameLink);
     heading.appendChild(nameDiv);
@@ -364,12 +406,10 @@
     // 世界只显示主世界：副世界是「这套方案也能用」的兼容信息，详情页里看
     if (primary && primary !== groupLabel) {
       var wTag = el("span", "tag tag-world", primary);
-      if (window.Atlas) {
-        var mini = icon("world");
-        mini.classList.add("biome");
-        mini.firstChild.setAttribute("href", "design/biomes.svg#" + Atlas.biome(primary));
-        wTag.prepend(mini);
-      }
+      var mini = icon("world");
+      mini.classList.add("biome");
+      mini.firstChild.setAttribute("href", "design/biomes.svg#" + biome(primary));
+      wTag.prepend(mini);
       if (Array.isArray(job.worlds) && job.worlds.length > 1) {
         wTag.title = "主世界（另有 " + (job.worlds.length - 1) + " 个副世界，详见详情页）";
       }
@@ -445,8 +485,11 @@
         "_" + String(v.label || v.date || "latest").replace(/[\\/:*?"<>|]/g, "_") + ".json");
       actions.appendChild(dl);
     }
-    var detailBtn = el("a", "btn primary enter-job", "查看详情");
-    detailBtn.appendChild(icon("next"));
+    var detailBtn = el("a", "enter-job", "查看详情");
+    detailBtn.setAttribute("aria-label", "查看详情 · " + nameLink.textContent);
+    var arrow = el("span", "go");
+    arrow.setAttribute("aria-hidden", "true");
+    detailBtn.appendChild(arrow);
     detailBtn.href = detailUrl(job);
     actions.prepend(detailBtn);
     if (v) {
@@ -520,21 +563,23 @@
     if (!jobs.length) return;
     if (!favoritesOnly) { updateFavorites(); return; }
     var focus = document.activeElement;
+    var row = Array.prototype.indexOf.call(grid.children, focus.closest(".card"));
     render();
-    if (focus && focus.classList.contains("favorite")) {
-      (focus.isConnected ? focus : favoritesFilter).focus({preventScroll:true});
-    }
+    if (row < 0) return;
+    var neighbour = grid.children[Math.min(row, grid.children.length - 1)];
+    var next = focus.isConnected ? focus : neighbour?.querySelector(".favorite") || document.getElementById("clear-empty");
+    next.focus({preventScroll:true});
   });
 
   function render(event) {
     var q = normWorld(elSearch.value.trim()).toLowerCase();
     var selected = Object.keys(fWorlds);
-    if (scenery) scenery.select(selected);
     var list = jobs.filter(function (j) {
       if (!passFilters(j)) return false;
       if (!q) return true;
       // 导出文件常把所有其它世界列为副世界，全文搜索也只匹配主世界。
       var hay = [j.name, j.id, j.code, j.author, j.desc, j.group, j.group_name, primaryWorld(j),
+                 (Array.isArray(j.plants) ? j.plants.join(" ") : ""),
                  (Array.isArray(j.tags) ? j.tags.map(function (t) { return "#" + t; }).join(" ") : ""),
                  (Array.isArray(j.versions) ? j.versions.map(function (v) {
                    return [v.name, v.code, v.author, v.label, v.note].join(" ");
@@ -561,10 +606,10 @@
       fragment.appendChild(cards.get(j));
     });
     grid.replaceChildren(fragment);
+    if (!restoring && window.SiteMotion) SiteMotion.refresh(grid);
     elEmpty.hidden = list.length !== 0;
     if (event && event.type === "input") {
-      clearTimeout(saveTimer);
-      saveTimer = setTimeout(rememberFilters, 160);
+      scheduleSave();
     } else {
       rememberFilters();
     }
@@ -628,8 +673,10 @@
       }
     }
     if (push !== false && window.history && window.history.replaceState) {
-      var url = fGroup ? ("index.html?group=" + encodeURIComponent(fGroup)) : "index.html";
-      window.history.replaceState(null, "", url);
+      var url = new URL(location.href);
+      if (fGroup) url.searchParams.set("group", fGroup);
+      else url.searchParams.delete("group");
+      history.replaceState(history.state, "", url);
     }
     render();
   }
@@ -679,7 +726,7 @@
     function decorate(button, name, count) {
       var art = icon("world");
       art.classList.add("biome");
-      if (window.Atlas) art.firstChild.setAttribute("href", "design/biomes.svg#" + Atlas.biome(name));
+      art.firstChild.setAttribute("href", "design/biomes.svg#" + biome(name));
       var label = el("span", "world-name", name);
       button.append(art, label);
       button.setAttribute("aria-label", name + "，" + count + " 套作业");
@@ -739,6 +786,7 @@
     prev.addEventListener("click", function () { page(-1); });
     next.addEventListener("click", function () { page(1); });
     rail.addEventListener("scroll", arrows, { passive: true });
+    rail.addEventListener("scroll", scheduleSave, { passive: true });
     if (window.ResizeObserver) new ResizeObserver(arrows).observe(rail);
     else window.addEventListener("resize", arrows);
     requestAnimationFrame(function () {
@@ -833,7 +881,11 @@
       if (!panel.hidden) renderList();
     }
     worldAll.addEventListener("click", function () { clearWorlds(); render(); });
-    document.getElementById("clear-plants").addEventListener("click", function () { clearPlants(); render(); });
+    document.getElementById("clear-plants").addEventListener("click", function (ev) {
+      clearPlants();
+      render();
+      if (!ev.detail) psearch.focus();
+    });
     document.getElementById("close-plants").addEventListener("click", function () {
       setPicker(toggle.parentElement, false);
       toggle.focus();
@@ -846,8 +898,14 @@
       setCostume("all");
       setGroup("");
     }
-    document.getElementById("reset").addEventListener("click", reset);
-    document.getElementById("clear-empty").addEventListener("click", reset);
+    document.getElementById("reset").addEventListener("click", function (ev) {
+      reset();
+      if (!ev.detail) elSearch.focus();
+    });
+    document.getElementById("clear-empty").addEventListener("click", function () {
+      reset();
+      elSearch.focus();
+    });
     document.getElementById("filter-bar").hidden = false;
   }
 
@@ -856,13 +914,13 @@
     viewButtons.forEach(function (btn) { btn.setAttribute("aria-pressed", String(view === btn.dataset.view)); });
   }
   viewButtons.forEach(function (btn) {
-    btn.addEventListener("click", function () { setView(btn.dataset.view); rememberFilters(); });
+    btn.addEventListener("click", function () { setView(btn.dataset.view); rememberFilters(); window.SiteMotion?.refresh(grid); });
   });
   setView(saved.view === "list" ? "list" : "grid");
   if (saved.order) sort.value = saved.order;
   sort.addEventListener("change", render);
   document.addEventListener("keydown", function (ev) {
-    if (ev.key !== "/" || ev.ctrlKey || ev.metaKey || ev.altKey || ev.target.closest("input, select, textarea")) return;
+    if (ev.defaultPrevented || ev.isComposing || ev.key !== "/" || ev.ctrlKey || ev.metaKey || ev.altKey || ev.target.closest("input, select, textarea")) return;
     ev.preventDefault();
     elSearch.focus();
     elSearch.select();
@@ -896,6 +954,10 @@
         } catch (e) { want = ""; }
         setGroup(want, false);
         if (saved.scroll > 0 && !location.hash) window.scrollTo(0, saved.scroll);
+        requestAnimationFrame(function () {
+          restoring = false;
+          rememberFilters();
+        });
       } else {
         elEmpty.textContent = "暂时没有收录的作业集";
         render();

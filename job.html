@@ -7,10 +7,10 @@
 <link rel="icon" href="img/logo.png" type="image/png">
 <script src="design/theme.js"></script>
 <link rel="stylesheet" href="style.css">
-<link rel="stylesheet" href="design/loading.css">
-<script src="design/mouse.js"></script>
-<script src="design/loading.js" defer></script>
 <link rel="stylesheet" href="job.css">
+<link rel="stylesheet" href="design/motion.css">
+<script src="design/navigation.js" defer blocking="render"></script>
+<noscript><style>#state-loading { display: none; }</style></noscript>
 </head>
 <body>
 
@@ -36,45 +36,34 @@
   <div class="job-nav">
     <a href="index.html" class="job-back">
       <svg class="ui-icon" aria-hidden="true"><use href="design/pixel-icons.svg#arrow"/></svg>
-      返回首页
+      <span class="link-label">作业库</span>
     </a>
     <nav aria-label="作业集目录" id="job-contents" hidden>
-      <a href="#j-ov-card">总览</a>
-      <a href="#j-ver-card">版本</a>
-      <a href="#j-cov-card">关卡</a>
-      <a href="#j-tables">策略表</a>
+      <a href="#j-ov-card"><span class="link-label">配置总览</span></a>
+      <a href="#j-ver-card"><span class="link-label">版本历史</span></a>
+      <a href="#j-cov-card"><span class="link-label">关卡覆盖</span></a>
+      <a href="#j-tables"><span class="link-label">策略表</span></a>
     </nav>
   </div>
 
-  <div id="state-loading" class="state">加载中…</div>
-  <div id="state-error" class="state error" hidden>
+  <noscript>查看作业内容需要 JavaScript。你也可以先查看<a href="about.html#download">下载与版本</a>。</noscript>
+  <div id="state-loading" class="state" role="status">正在加载作业集…</div>
+  <div id="state-error" class="state error" role="alert" hidden>
     作业集加载失败<br>
     <small id="error-detail"></small>
   </div>
 
   <div id="job-root" hidden>
     <section class="job-hero" aria-labelledby="j-name">
-      <div id="j-world-art" class="scene world-art" aria-hidden="true"></div>
-      <div class="scene-controls">
-        <button class="replay" type="button" aria-label="重播入场动画" title="重播入场动画" hidden><svg class="ui-icon" aria-hidden="true"><use href="design/pixel-icons.svg#replay"></use></svg></button>
-        <button class="motion-toggle" type="button" title="暂停场景动画" aria-label="暂停场景动画" hidden><svg class="ui-icon" aria-hidden="true"><use href="design/pixel-icons.svg#pause"></use></svg><svg class="ui-icon" aria-hidden="true"><use href="design/pixel-icons.svg#play"></use></svg></button>
-      </div>
       <div class="hero-body">
-        <div class="hero-heading">
+        <h1 id="j-name"><span data-job-title></span></h1>
+        <div data-reveal>
           <div class="tags" id="j-worlds"></div>
-          <div class="job-title">
-            <h1 id="j-name"></h1>
-            <div class="code-row">
-              <code id="j-code"></code>
-              <button id="j-copy-code" class="icon-btn" type="button" title="复制编号" aria-label="复制作业集编号">
-                <svg class="ui-icon" aria-hidden="true"><use href="design/pixel-icons.svg#files"/></svg>
-              </button>
-            </div>
-          </div>
+          <div class="hero-meta" id="j-meta"></div>
+          <div class="hero-desc" id="j-desc" hidden></div>
         </div>
-        <div class="hero-meta" id="j-meta"></div>
-        <div class="hero-desc" id="j-desc" hidden></div>
-        <a class="hero-progress" href="#j-cov-card"><svg class="ui-icon" aria-hidden="true"><use href="design/pixel-icons.svg#flag"></use></svg>关卡覆盖<span class="meter"><span id="hero-meter"></span></span><b id="hero-coverage"></b></a>
+      </div>
+      <div class="hero-tools" data-reveal>
         <div class="actions">
           <a id="j-download" class="btn primary" href="#">
             <svg class="ui-icon" aria-hidden="true"><use href="design/pixel-icons.svg#download"/></svg>
@@ -85,6 +74,13 @@
             复制下载链接
           </button>
         </div>
+        <div class="code-row">
+          <code id="j-code"></code>
+          <button id="j-copy-code" class="icon-btn" type="button" title="复制编号" aria-label="复制作业集编号">
+            <svg class="ui-icon" aria-hidden="true"><use href="design/pixel-icons.svg#files"/></svg>
+          </button>
+        </div>
+        <a class="hero-progress" href="#j-cov-card"><svg class="ui-icon" aria-hidden="true"><use href="design/pixel-icons.svg#flag"></use></svg><span class="link-label">关卡覆盖</span><span class="meter"><span id="hero-meter"></span></span><b id="hero-coverage"></b></a>
       </div>
     </section>
 
@@ -92,34 +88,34 @@
       <div class="job-section-head">
         <h2>
           <svg class="ui-icon" aria-hidden="true"><use href="design/pixel-icons.svg#sprout"/></svg>
-          配置总览
+          <span>配置总览</span>
         </h2>
         <div class="table-sub">点击植物查看各表配置</div>
       </div>
-      <div id="j-ov-detail"></div>
+      <div id="j-ov-detail" data-reveal></div>
     </section>
 
     <section class="table-card" id="j-ver-card" hidden>
       <div class="job-section-head">
         <h2>
           <svg class="ui-icon" aria-hidden="true"><use href="design/pixel-icons.svg#clock"/></svg>
-          版本历史
+          <span>版本历史</span>
         </h2>
         <div class="table-sub">可单独查看和下载</div>
       </div>
-      <div class="ver-list" id="j-versions"></div>
+      <div class="ver-list" id="j-versions" data-reveal></div>
     </section>
 
     <section class="table-card" id="j-cov-card">
       <div class="job-section-head">
         <h2>
           <svg class="ui-icon" aria-hidden="true"><use href="design/pixel-icons.svg#grid"/></svg>
-          关卡覆盖
+          <span>关卡覆盖</span>
         </h2>
         <span id="j-cov-count"></span>
         <span class="boss-key">描边为 Boss 关</span>
       </div>
-      <p class="table-sub" id="j-cov-sub">点关卡看阵容，点表名筛选或取消筛选。重叠关卡优先使用排在前面的表。</p>
+      <p class="table-sub" id="j-cov-sub">选择关卡查看阵容，点表名可筛选，再点一次取消。重叠关卡优先使用排在前面的表。</p>
       <div class="layer-list" id="j-layer-list" role="group" aria-label="按策略表筛选"></div>
       <div class="level-peek" id="level-peek">
         <div class="level-step">
@@ -129,16 +125,20 @@
         </div>
         <span id="level-kind"></span>
         <div id="level-lineup"></div>
-        <button type="button" id="level-open">
+        <a id="level-open">
           <span></span><svg class="ui-icon" aria-hidden="true"><use href="design/pixel-icons.svg#next"/></svg>
-        </button>
+        </a>
         <span id="level-status" role="status"></span>
       </div>
-      <div class="cov-board" id="j-cov-board" role="group" aria-label="选择关卡，可用方向键切换"></div>
+      <div class="cov-board" id="j-cov-board" role="group" aria-label="选择关卡，可用方向键切换，Home 和 End 跳到首尾"></div>
       <div class="cov-warn" id="j-cov-warn" hidden></div>
     </section>
 
-    <section id="j-tables" aria-label="策略表"></section>
+    <section id="j-tables" aria-label="策略表" hidden>
+      <div class="job-section-head">
+        <h2><svg class="ui-icon" aria-hidden="true"><use href="design/pixel-icons.svg#layers"/></svg><span>策略表</span></h2>
+      </div>
+    </section>
   </div>
 </main>
 
@@ -155,15 +155,13 @@
 
 <div id="toast" role="status"></div>
 
-<!-- 单株「详细配置」弹窗（2026-12-08）：点任意植物卡片弹出；内容由 openPlantConfig() 填 -->
-<div id="pcfg-mask" class="pcfg-mask">
-  <div class="pcfg-panel" role="dialog" aria-modal="true" aria-label="植物详细配置">
+<dialog id="pcfg-mask" class="pcfg-mask" aria-labelledby="pcfg-name">
+  <div class="pcfg-panel">
     <button id="pcfg-close" class="pcfg-close" type="button" aria-label="关闭">✕</button>
     <div id="pcfg-body"></div>
   </div>
-</div>
+</dialog>
 
-<script src="design/atlas.js"></script>
 <script src="job-media.js"></script>
 <script src="favorites.js"></script>
 <script>
@@ -235,8 +233,11 @@
   }
 
   var JOB_CFG = null;        // 每表使用的植物和合并后的备注
-  var CFG_UI_BOUND = false;
-  var cfgTrigger = null;
+  var configDialog = document.getElementById("pcfg-mask");
+  document.getElementById("pcfg-close").addEventListener("click", closePlantConfig);
+  configDialog.addEventListener("click", function (ev) {
+    if (ev.target === configDialog) closePlantConfig();
+  });
 
   // 世界统一口径：旧 worlds 数组 + 新 world（主世界全名）/ sub_worlds（副世界列表）
   // 语义去重：「失落」与「失落之城」视为同一个世界，留更全的名字
@@ -312,6 +313,7 @@
   }
 
   function fail(msg) {
+    window.SiteMotion?.clear();
     elLoading.hidden = true;
     elError.hidden = false;
     document.getElementById("error-detail").textContent = msg;
@@ -494,6 +496,7 @@
     }
     if (samePlants(plants, Array.from(box.children, function (fig) { return fig.title; }))) return;
     box.replaceChildren();
+    box.scrollLeft = 0;
     plants.forEach(function (name) {
       var figure = el("span", "plant-fig");
       figure.title = name;
@@ -520,6 +523,7 @@
       c.type = "button";
       c.tabIndex = -1;
       c.dataset.level = lv;
+      c.id = "j-level-" + lv;
       var isBoss = lv % 5 === 0;
       var own = owners[lv];
       var tip = "第 " + lv + " 关";
@@ -567,6 +571,7 @@
     var next = document.getElementById("level-next");
     var open = document.getElementById("level-open");
     var status = document.getElementById("level-status");
+    var backLinks = tableCards.map(function (card) { return card.querySelector(".strategy-back"); });
 
     function filterTables(index) {
       active = index;
@@ -586,7 +591,15 @@
     function step(delta) {
       if (active === -1) return selected + delta;
       var levels = levelLists[active];
-      return levels[levels.indexOf(selected) + delta];
+      if (Math.abs(delta) === 1) return levels[levels.indexOf(selected) + delta];
+      // 上下移动时尽量沿同一列走，遇到离散关卡只在当前表的范围内选。
+      var target = selected + delta;
+      var nearest = selected;
+      levels.forEach(function (lv) {
+        if ((lv - selected) * delta <= 0) return;
+        if (nearest === selected || Math.abs(lv - target) < Math.abs(nearest - target)) nearest = lv;
+      });
+      return nearest;
     }
 
     function selectLevel(level) {
@@ -608,7 +621,10 @@
       kind.classList.toggle("is-boss", boss);
       prev.disabled = !(step(-1) >= 1);
       next.disabled = !(step(1) <= max);
-      open.disabled = !own.length;
+      if (own.length) open.href = "#" + tableCards[own[0]].id;
+      else open.removeAttribute("href");
+      open.setAttribute("aria-disabled", String(!own.length));
+      backLinks.forEach(function (link) { link.href = "#" + cell.id; });
       open.firstElementChild.textContent = own.length ? "查看表 " + (own[0] + 1) : "未覆盖";
       if (own.length) previewLineup(lineup, JOB_CFG[own[0]].table, boss);
       else lineup.textContent = "该关卡没有配置策略";
@@ -625,31 +641,34 @@
       if (cell) selectLevel(Number(cell.dataset.level));
     });
     board.addEventListener("keydown", function (ev) {
-      if (!ev.key.startsWith("Arrow") || ev.altKey || ev.ctrlKey || ev.metaKey) return;
+      if (ev.altKey || ev.ctrlKey || ev.metaKey || !/^(Arrow(Left|Right|Up|Down)|Home|End)$/.test(ev.key)) return;
       ev.preventDefault();
       var columns = getComputedStyle(board).gridTemplateColumns.split(" ").length;
       var shifts = {ArrowLeft: -1, ArrowRight: 1, ArrowUp: -columns, ArrowDown: columns};
-      selectLevel(selected + shifts[ev.key]);
+      var levels = active !== -1 ? levelLists[active] : null;
+      if (ev.key === "Home") selectLevel(levels ? levels[0] : 1);
+      else if (ev.key === "End") selectLevel(levels ? levels[levels.length - 1] : max);
+      else selectLevel(step(shifts[ev.key]));
       cells[selected - 1].el.focus();
     });
-    open.addEventListener("click", function () {
+    open.addEventListener("click", function (ev) {
+      if (ev.altKey || ev.ctrlKey || ev.metaKey || ev.shiftKey) return;
       var owner = owners[selected][0];
       if (owner == null) return;
       if (active !== -1 && active !== owner) filterTables(-1);
-      var card = tableCards[owner];
-      card.tabIndex = -1;
-      card.focus({preventScroll:true});
-      card.scrollIntoView({block:"start"});
     });
-    tableCards.forEach(function (card) {
-      card.querySelector(".strategy-back").addEventListener("click", function (ev) {
-        if (ev.ctrlKey || ev.metaKey || ev.shiftKey || ev.altKey || peek.hidden) return;
-        ev.preventDefault();
-        cells[selected - 1].el.focus({preventScroll:true});
-        cells[selected - 1].el.scrollIntoView({block:"center"});
-      });
-    });
-    selectLevel(1);
+    // 浏览器负责锚点和历史记录，切回之前被筛走的表时先让目标可见。
+    function restoreSelection() {
+      var target = document.getElementById(location.hash.slice(1));
+      if (target && board.contains(target)) selectLevel(Number(target.dataset.level));
+      if (target && target.hidden && tableCards.includes(target)) {
+        filterTables(-1);
+        target.scrollIntoView();
+      }
+    }
+    window.addEventListener("hashchange", restoreSelection);
+    restoreSelection();
+    if (!selected) selectLevel(1);
     levelLists.forEach(function (levels, ti) {
       var item = el("button", "layer-item");
       item.type = "button";
@@ -662,7 +681,10 @@
       if (levels.length) item.title = "覆盖关卡：" + levels.join("、");
       item.addEventListener("click", function () {
         filterTables(active === ti ? -1 : ti);
-        if (active !== -1 && !levels.length) peek.hidden = true;
+        if (active !== -1 && !levels.length) {
+          peek.hidden = true;
+          backLinks.forEach(function (link) { link.href = "#j-cov-card"; });
+        }
         else selectLevel(active === -1 || levels.includes(selected) ? selected : levels[0]);
       });
       list.appendChild(item);
@@ -723,7 +745,6 @@
     var grid = el("div", "plant-grid");
     plants.forEach(function (p) {
       var cell = plantCell(String(p), plantMeta ? plantMeta[p] : null, tableIndex);
-      cell.style.setProperty("--slot", Math.min(grid.childElementCount, 12));
       grid.appendChild(cell);
     });
     return grid;
@@ -753,11 +774,7 @@
   }
 
   function closePlantConfig() {
-    var m = document.getElementById("pcfg-mask");
-    if (m) m.classList.remove("on");
-    document.body.style.overflow = "";
-    if (cfgTrigger) cfgTrigger.focus({ preventScroll: true });
-    cfgTrigger = null;
+    configDialog.close();
   }
 
   // 小工具：弹窗里的一行「标签 | 值」
@@ -770,11 +787,10 @@
   }
 
   function openPlantConfig(name, meta, tableIndex, trigger) {
-    var mask = document.getElementById("pcfg-mask");
     var body = document.getElementById("pcfg-body");
-    if (!mask || !body || !name) return;
+    if (!name) return;
 
-    cfgTrigger = trigger;
+    trigger.focus({ preventScroll: true });
     meta = meta || {};
     var tier = tierOf(meta), gene = geneOf(meta), costume = costumeOf(meta);
     var pd = pendInfo(meta.pendant, meta.pendantTier != null ? meta.pendantTier : meta["挂件阶数"]);
@@ -790,7 +806,9 @@
     paintPlantFig(pf, name);
     head.appendChild(pf);
     var hb = el("div");
-    hb.appendChild(el("div", "pcfg-name", name));
+    var title = el("div", "pcfg-name", name);
+    title.id = "pcfg-name";
+    hb.appendChild(title);
     var subs = [];
     if (rare != null) {
       var RARE_CN = ["白卡", "绿卡", "蓝卡", "紫卡", "橙卡"];
@@ -877,28 +895,8 @@
     foot.appendChild(ok);
     body.appendChild(foot);
 
-    if (!CFG_UI_BOUND) {
-      CFG_UI_BOUND = true;
-      var x = document.getElementById("pcfg-close");
-      if (x) x.addEventListener("click", closePlantConfig);
-      mask.addEventListener("click", function (ev) {
-        if (ev.target === mask) closePlantConfig();   // 点遮罩关闭
-      });
-      document.addEventListener("keydown", function (ev) {
-        if (!mask.classList.contains("on")) return;
-        if (ev.key === "Escape") closePlantConfig();
-        if (ev.key === "Tab") {
-          var last = mask.querySelector(".pcfg-foot button");
-          if (!mask.contains(ev.target)) { ev.preventDefault(); x.focus(); }
-          else if (ev.shiftKey && ev.target === x) { ev.preventDefault(); last.focus(); }
-          else if (!ev.shiftKey && ev.target === last) { ev.preventDefault(); x.focus(); }
-        }
-      });
-    }
-    mask.classList.add("on");
-    document.body.style.overflow = "hidden";
-    var btn = document.getElementById("pcfg-close");
-    if (btn) btn.focus();
+    configDialog.showModal();
+    body.parentElement.scrollTop = 0;
   }
 
   function artifactRow(info) {
@@ -947,6 +945,8 @@
 
   function buildTable(t, idx, plantMeta, levels) {
     var card = el("div", "table-card");
+    card.id = "j-table-" + (idx + 1);
+    card.tabIndex = -1;
 
     var head = el("div", "strategy-head");
     var title = el("h3");
@@ -1067,7 +1067,7 @@
       " · MAAPVZ 作业集分享站";
 
     // —— 头部 ——
-    document.getElementById("j-name").textContent = job.name || entry.name || entry.id;
+    document.querySelector("[data-job-title]").textContent = job.name || entry.name || entry.id;
     document.querySelector(".job-hero .actions").appendChild(Favorites.button(entry.id, entry.name || entry.id, showToast));
     currentRef.code = String(job.code || version.code || "").trim();
     document.querySelector(".job-hero .code-row").hidden = !currentRef.code;
@@ -1080,9 +1080,6 @@
     var worlds = jobWorlds(job);
     var hasPrimary = !!(typeof job.world === "string" && job.world.trim()) ||
       (Array.isArray(job.worlds) && job.worlds.some(function (w) { return w && String(w).trim(); }));
-    // 世界风景只用于装饰，原世界立绘仍跟随对应的名称。
-    var stageName = hasPrimary ? worlds[0] : "";
-
     // 世界标签、用户标签与阵型分组
     var tagBox = document.getElementById("j-worlds");
     tagBox.innerHTML = "";
@@ -1210,6 +1207,8 @@
 
     // —— 策略表（先建卡片，覆盖画板点表名时只显示对应那张） ——
     var root = document.getElementById("j-tables");
+    root.hidden = !tables.length;
+    document.querySelector('#job-contents a[href="#j-tables"]').hidden = root.hidden;
     var levelLists = tables.map(function (t) { return tableLevels(t, maxLevel); });
     var tableCards = [];
     tables.forEach(function (t, i) {
@@ -1223,24 +1222,10 @@
     elLoading.hidden = true;
     elRoot.hidden = false;
     document.getElementById("job-contents").hidden = false;
-    var scene = window.Atlas && Atlas.mount(document.getElementById("j-world-art"), stageName);
-    var replay = document.querySelector(".replay");
-    replay.hidden = !scene;
-    var entranceTimer;
-    function enter() {
-      if (document.documentElement.classList.contains("motion-off")) return;
-      clearTimeout(entranceTimer);
-      elRoot.classList.remove("entering");
-      void elRoot.offsetWidth;
-      elRoot.classList.add("entering");
-      if (scene) scene.replay();
-      entranceTimer = setTimeout(function () { elRoot.classList.remove("entering"); }, 1000);
-    }
-    replay.addEventListener("click", enter);
     // 详情内容异步加载，分享目录中的链接时等内容就绪再定位。
     var section = document.getElementById(location.hash.slice(1));
-    if (section && section.parentElement === elRoot && section.offsetHeight) section.scrollIntoView();
-    else enter();
+    if (section && elRoot.contains(section) && section.offsetHeight) section.scrollIntoView();
+    window.SiteMotion?.arrive();
   }
 
   if (!idParam && !codeParam) {

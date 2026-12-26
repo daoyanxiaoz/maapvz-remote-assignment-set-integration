@@ -7,8 +7,9 @@
 <link rel="icon" href="img/logo.png" type="image/png">
 <script src="design/theme.js"></script>
 <link rel="stylesheet" href="style.css">
-<link rel="stylesheet" href="design/loading.css">
-<script src="design/loading.js" defer></script>
+<link rel="stylesheet" href="design/motion.css">
+<script src="design/navigation.js" defer blocking="render"></script>
+<noscript><style>#state-loading { display: none; }</style></noscript>
 <style>
   fieldset { border: 0; padding: 0; margin: 0; min-width: 0; }
   main {
@@ -21,7 +22,7 @@
   main .btn, .adm-modal .btn { border-radius: 9px; }
   main :is(input, select, textarea) { min-width: 0; max-width: 100%; }
   main :is(button, input, select, textarea):disabled { opacity: .65; cursor: not-allowed; }
-  #tool-root:disabled .drop-zone { cursor: not-allowed; }
+  #tool-root:disabled .drop-zone { cursor: not-allowed; background: var(--surface); border-color: var(--line); }
   #tool-root .pub-actions { align-items: center; margin: 16px 0 0; }
   .adm-muted { color: var(--ink-muted); font-size: 13px; line-height: 1.6; }
   .adm-tip { color: var(--adm-warn-text); background: var(--adm-warn-bg); border: 1px solid var(--adm-warn-line);
@@ -89,7 +90,7 @@
   .adm-group > summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
   summary.adm-group-head::before { content: ""; flex: none; width: 7px; height: 7px; margin: 0 7px 0 2px;
     border-right: 2px solid var(--accent); border-bottom: 2px solid var(--accent); transform: rotate(-45deg); }
-  .adm-group[open] > summary::before { transform: rotate(45deg); margin-top: -4px; }
+  .adm-group[open] > summary::before { transform: translateY(-2px) rotate(45deg); }
   .adm-group-name { color: var(--ink); font-size: 15px; font-weight: 650; }
   .adm-group[open] .adm-group-name { color: var(--accent); }
   .adm-dir { margin-left: auto; font-family: var(--mono); }
@@ -106,18 +107,23 @@
   .adm-group .adm-save.changed { background: var(--accent); color: var(--on-accent); border-color: var(--accent); }
   .adm-group .adm-save.changed:hover:enabled { background: var(--hover); color: var(--on-accent); border-color: var(--hover); }
   .adm-ver { display: grid; align-items: center; gap: 10px; margin-top: 8px;
-    grid-template-columns: 215px minmax(120px, 1fr) minmax(150px, 1.8fr) auto; }
+    grid-template-columns: 215px minmax(0, 1fr) minmax(0, 1.8fr) auto; }
   .adm-version-info { font-variant-numeric: tabular-nums; }
   .adm-version-info .adm-muted { margin-left: auto; }
   .adm-empty-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 16px; }
-  .adm-modal { position: fixed; inset: 0; background: rgb(0 0 0 / .52); display: flex; align-items: center;
-    justify-content: center; z-index: 200; padding: 16px; }
-  .adm-modal[hidden] { display: none; }
-  .adm-modal-box { background: var(--paper); color: var(--ink); border: 1px solid var(--line); border-radius: 14px;
-    padding: 24px; width: 100%; max-width: 450px; max-height: 100%; overflow: auto; overflow-wrap: anywhere; }
+  .adm-modal { padding: 0; background: var(--paper); color: var(--ink); border: 1px solid var(--line);
+    border-radius: 14px; width: min(450px, 100% - 32px); overflow-wrap: anywhere; }
+  .adm-modal::backdrop { background: rgb(6 30 20 / .35); }
+  .adm-modal-box { padding: 24px; }
   .adm-modal-title { font-size: 18px; font-weight: 650; margin-bottom: 10px; }
   .adm-modal-body { color: var(--ink-muted); font-size: 14px; line-height: 1.75; margin-bottom: 20px; white-space: pre-line; }
   .adm-modal-actions { display: grid; gap: 10px; }
+  @media (prefers-reduced-motion: no-preference) {
+    .adm-group > summary { transition: background-color 160ms ease-out; }
+    .adm-group > summary::before { transition: transform 180ms ease-out; }
+    .adm-modal[open] { animation: adm-show 160ms ease-out; }
+    @keyframes adm-show { from { opacity: .5; transform: translateY(4px); } }
+  }
   @media (max-width: 900px) {
     .adm-overview { grid-template-columns: minmax(0, 1fr); gap: 14px; margin-bottom: 14px; }
     .adm-aside { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
@@ -135,7 +141,8 @@
     #preview-warn { order: -1; }
     .adm-group-meta .adm-actions, .adm-job-head .adm-actions { width: 100%; margin-left: 0; }
     .adm-actions { gap: 6px; }
-    .adm-group .btn { flex: 1 0 auto; min-height: 38px; padding: 6px 8px; }
+    .adm-group .btn { flex: 1 0 auto; min-height: 42px; padding: 6px 8px; }
+    main :is(.adm-input, .pub-input, .pub-select) { font-size: 16px; min-height: 44px; }
     .adm-move select { flex: 1 1 100px; }
     .adm-move .btn { flex: 0 0 auto; }
     .adm-ver { grid-template-columns: minmax(0, 1fr); gap: 8px; }
@@ -154,7 +161,7 @@
       <strong>MAAPVZ</strong>
     </a>
     <nav aria-label="主导航">
-      <a class="nav-link" href="index.html">首页预览</a>
+      <a class="nav-link" href="index.html">作业库</a>
       <a class="nav-link active" aria-current="page" href="admin.html">维护工具</a>
       <a class="nav-link" href="about.html">关于</a>
     </nav>
@@ -168,7 +175,7 @@
 <div class="subbar">
   <div class="subbar-inner">
     <div>
-      <h1>作业集维护</h1>
+      <h1>作业集<span data-nav-title>维护工具</span></h1>
       <div class="desc">在本地仓库上传作业集、管理阵型和版本。</div>
     </div>
     <div class="stats">
@@ -180,6 +187,8 @@
 </div>
 
 <main>
+  <noscript>本地维护工具需要 JavaScript。目录和命令行操作见<a href="about.html#publish">分享作业集</a>。</noscript>
+  <div id="state-loading" class="state" role="status">读取作业集索引…</div>
   <div id="state-error" class="state error" hidden role="alert">
     <strong>无法加载作业集索引</strong>
     <p>请确认本地服务正在运行，且 index.json 文件存在、格式正确。</p>
@@ -188,7 +197,7 @@
 
   <fieldset id="tool-root" hidden disabled>
     <div class="adm-overview">
-      <section class="table-card">
+      <section class="table-card" data-reveal>
         <h3>上传作业集</h3>
         <div class="table-sub">同一阵型下，同名作业集会追加新版本，旧版仍可下载。</div>
         <div class="drop-zone" id="drop">
@@ -233,7 +242,7 @@
         <div class="adm-log" id="upload-log" role="status"></div>
       </section>
 
-      <aside class="adm-aside">
+      <aside class="adm-aside" data-reveal>
         <div class="adm-tip" id="preview-warn" hidden role="status">
           <b>当前为只读预览</b><br>
           如需编辑，请双击仓库里的「启动维护工具.bat」。
@@ -263,7 +272,7 @@
     </div>
   </fieldset>
 
-  <section class="table-card" id="catalog-card">
+  <section class="table-card" id="catalog-card" data-reveal>
     <div class="adm-catalog-head">
       <div>
         <h3>现有作业集</h3>
@@ -295,13 +304,13 @@
 
 <div id="toast" role="status"></div>
 
-<div class="adm-modal" id="modal" hidden role="dialog" aria-labelledby="modal-title" aria-describedby="modal-body">
+<dialog class="adm-modal" id="modal" aria-labelledby="modal-title" aria-describedby="modal-body">
   <div class="adm-modal-box">
     <div class="adm-modal-title" id="modal-title"></div>
     <div class="adm-modal-body" id="modal-body"></div>
     <div class="adm-modal-actions" id="modal-actions"></div>
   </div>
-</div>
+</dialog>
 
 <script>
 (function () {
@@ -336,15 +345,22 @@
       $("modal-body").textContent = body;
       var acts = $("modal-actions");
       acts.innerHTML = "";
-      function done(id) { box.hidden = true; box.onclick = null; resolve(id); }
+      // 原生对话框管理键盘焦点。Esc、点按外部和默认的回车操作都安全取消。
+      box.returnValue = "cancel";
+      box.onclose = function () {
+        box.onclick = null;
+        box.onclose = null;
+        resolve(box.returnValue);
+      };
       choices.forEach(function (c) {
         var b = el("button", "btn" + (c.id === "purge" ? " adm-danger" : c.primary ? " primary" : ""), c.label);
         b.type = "button";
-        b.addEventListener("click", function () { done(c.id); });
+        b.autofocus = c.id === "cancel";
+        b.addEventListener("click", function () { box.close(c.id); });
         acts.appendChild(b);
       });
-      box.onclick = function (ev) { if (ev.target === box) done("cancel"); };
-      box.hidden = false;
+      box.onclick = function (ev) { if (ev.target === box) box.close("cancel"); };
+      box.showModal();
     });
   }
   function today() {
@@ -438,6 +454,8 @@
   // ---------- 载入索引 ----------
   function load() {
     lockEditors(true);
+    $("state-loading").hidden = !$("tool-root").hidden;
+    $("state-error").hidden = true;
     $("retry").disabled = true;
     var writable = fetch("/api/ping", { cache: "no-store" })
       .then(function (r) { return r.ok && r.json(); })
@@ -462,7 +480,7 @@
         $("stat-versions").textContent = data.version_count || 0;
         renderCatalog();
         fillGroupSelect();
-        $("state-error").hidden = true;
+        $("state-loading").hidden = true;
         $("tool-root").hidden = false;
         lockEditors(!canWrite);
         $("preview-warn").hidden = canWrite;
@@ -473,6 +491,7 @@
       })
       .catch(function (err) {
         $("retry").disabled = false;
+        $("state-loading").hidden = true;
         $("state-error").hidden = false;
         $("tool-root").hidden = true;
         console.error(err);
@@ -676,7 +695,7 @@
     if (j.name !== jobFolder(j)) head.appendChild(el("span", "adm-muted", "目录：" + jobFolder(j)));
     var jAuthors = Array.isArray(j.authors) && j.authors.length ? j.authors : (j.author ? [j.author] : []);
     wrap.dataset.search = [j.id, j.name, j.group_name || "未归入阵型", jAuthors.join("、"), j.code]
-      .concat((j.versions || []).map(function (v) { return v.author; })).join(" ").toLowerCase();
+      .concat((j.versions || []).map(function (v) { return [v.author, v.code, v.name].join(" "); })).join(" ").toLowerCase();
     head.appendChild(el("span", "adm-muted", "作者：" + (jAuthors.length ? jAuthors.join("、") : "未知")));
     head.appendChild(el("span", "adm-badge", j.version_count + " 个版本"));
     head.appendChild(el("span", "adm-muted", "更新于 " + (j.updated || "").slice(0, 10)));
@@ -742,6 +761,7 @@
     var openLink = el("a", "btn", "看详情");
     openLink.href = "job.html?id=" + encodeURIComponent(j.id);
     openLink.target = "_blank";
+    openLink.rel = "noopener";
     actions.appendChild(openLink);
     actions.appendChild(rename);
     actions.appendChild(del);
@@ -1007,6 +1027,7 @@
       var nameIn = el("input", "adm-input");
       nameIn.type = "text";
       nameIn.value = p.job;
+      nameIn.setAttribute("aria-label", p.filename + " 的作业集名");
       nameIn.title = "作业集名（和已有的一致 = 迭代新版本）";
       nameIn.addEventListener("input", function () { p.job = nameIn.value; });
       row.appendChild(nameIn);
@@ -1014,6 +1035,7 @@
       if (p.warn) row.appendChild(el("span", "adm-badge warn", p.warn));
       var rm = el("button", "btn adm-danger", "移除");
       rm.type = "button";
+      rm.setAttribute("aria-label", "移除 " + p.filename);
       rm.addEventListener("click", function () {
         pending.splice(i, 1);
         renderFiles();
@@ -1096,11 +1118,16 @@
     if (!this.checked) applyBundleDefaults();
   });
   $("drop").addEventListener("click", function (ev) {
-    if (ev.target && ev.target.tagName === "BUTTON") return;
+    if ($("tool-root").disabled || ev.target.closest("button")) return;
     $("file-input").click();
   });
-  $("drop").addEventListener("dragover", function (ev) { ev.preventDefault(); $("drop").classList.add("over"); });
-  $("drop").addEventListener("dragleave", function () { $("drop").classList.remove("over"); });
+  $("drop").addEventListener("dragover", function (ev) {
+    ev.preventDefault();
+    if (!$("tool-root").disabled) $("drop").classList.add("over");
+  });
+  $("drop").addEventListener("dragleave", function (ev) {
+    if (!this.contains(ev.relatedTarget)) this.classList.remove("over");
+  });
   $("drop").addEventListener("drop", function (ev) {
     ev.preventDefault();
     $("drop").classList.remove("over");

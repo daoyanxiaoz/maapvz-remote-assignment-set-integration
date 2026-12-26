@@ -1,0 +1,117 @@
+/* 在入口内部移动文字，链接本身始终留在原位。 */
+.link-label {
+  display: block; width: fit-content; max-width: 100%; position: relative; isolation: isolate;
+  transition: transform var(--in, 160ms) var(--ease), color 160ms;
+}
+.link-label::before, .moving-word::before, .held-word::before {
+  content: ""; position: absolute; inset: -.11em -.34em; z-index: -1; border-radius: .36em;
+  background: var(--mint); pointer-events: none; transform-origin: left;
+}
+.link-label::before {
+  transition: transform var(--in, 160ms) var(--ease), opacity var(--in, 160ms) var(--ease);
+}
+.nav-link { --shift: 0px; }
+.pub-example .link-label { display: inline-block; }
+.nav-link .link-label::before { inset: -.3em -.55em; }
+.go {
+  flex: none; width: 31px; height: 31px; border-radius: 50%; color: var(--accent);
+  display: inline-grid; place-items: center; background: var(--surface);
+  transition: background-color .16s, transform .16s var(--ease), color .16s;
+}
+.go::before {
+  content: ""; width: 15px; height: 15px; background: currentColor;
+  clip-path: polygon(8% 44%,70% 44%,43% 17%,52% 8%,94% 50%,52% 92%,43% 83%,70% 56%,8% 56%);
+}
+:is(.shortcut,.topics a) small, .card .meta { transition: transform 160ms var(--ease), color .16s; }
+.guide-icon :is(.spark,.ribbon,.front-bubble,.rear-bubble) {
+  transform-box: fill-box; transform-origin: center; transition: transform 160ms var(--ease);
+}
+
+/* 悬停和键盘共用相同的进度。只给有悬停能力的指针绑定 hover。 */
+@media (hover:hover) and (pointer:fine) {
+  a:hover, .card:has(.enter-job:hover,.name a:hover) { --picked: 1; --dx: var(--shift, 5px); --in: 270ms; --lag: 40ms; }
+  :is(.shortcut,.topics a,.enter-job):hover .go { color: var(--on-accent); background: var(--accent); }
+  .shortcut:hover .ribbon { transform: translateY(-5px); }
+  .shortcut:hover .spark { transform: rotate(135deg); }
+  .shortcut:hover .front-bubble { transform: translate(-2px,-3px); }
+  .shortcut:hover .rear-bubble { transform: translate(2px,3px); }
+}
+a:focus-visible, .card:has(.enter-job:focus-visible,.name a:focus-visible) {
+  --picked: 1; --dx: var(--shift, 5px); --in: 270ms; --lag: 40ms;
+}
+.shortcut:focus-visible .ribbon { transform: translateY(-5px); }
+.shortcut:focus-visible .spark { transform: rotate(135deg); }
+.shortcut:focus-visible .front-bubble { transform: translate(-2px,-3px); }
+.shortcut:focus-visible .rear-bubble { transform: translate(2px,3px); }
+.guide-icon :is(.spark,.ribbon,.front-bubble,.rear-bubble) { transition-duration: var(--in, 160ms); }
+.link-label {
+  transform: translate(var(--dx, 0px),var(--lift, 0px));
+}
+.link-label::before {
+  transform: scaleX(var(--picked, 0)); opacity: var(--picked, 0);
+}
+:is(.shortcut,.topics a) small, .card .meta, .go {
+  transform: translateX(calc(var(--dx, 0px) * .65)) scale(var(--press, 1));
+  transition-duration: var(--in, 160ms);
+  transition-delay: var(--lag, 0ms);
+}
+a:active, .card:has(.enter-job:active,.name a:active) {
+  --lift: -2px; --in: 80ms; --lag: 0ms; --press: .86; --picked: 1;
+}
+@media (pointer:coarse) {
+  a:active .link-label::before { transition-duration: 0ms; }
+}
+@media (max-width: 560px) {
+  .nav-link .link-label::before { inset-inline: -.3em; }
+}
+
+/* 飞行层不参与布局、点击和读屏。 */
+.reading-motion {
+  position: fixed; inset: 0; z-index: 200; overflow: clip; contain: strict;
+  user-select: none; pointer-events: none; view-transition-name: reading-motion;
+}
+.reading-motion svg { position: absolute; inset: 0; width: 100%; height: 100%; fill: none; }
+.reading-motion path { stroke: var(--accent); stroke-width: 2; stroke-linecap: round; opacity: 0; }
+.held-word, .moving-word {
+  position: absolute; left: 0; top: 0; white-space: nowrap; isolation: isolate;
+  transform-origin: 0 50%; opacity: 0;
+}
+.held-word { opacity: 1; }
+.held-word::before {
+  inset: var(--mark-inset); background: var(--mark-color);
+  opacity: var(--mark-opacity); transform: var(--mark-transform);
+}
+body:has(.held-word) #state-loading { opacity: 0; }
+.moving-word::before { inset: var(--mark-inset); animation: complete-mark 135ms var(--ease) backwards, release-mark 94ms ease-in var(--release) forwards; }
+@keyframes release-mark { to { opacity: 0; } }
+@keyframes complete-mark {
+  from { transform: var(--mark-transform); opacity: var(--mark-opacity); background: var(--mark-color); }
+  to { transform: scaleX(1); opacity: 1; }
+}
+.reading-rule { position: absolute; height: 2px; border-radius: 2px; background: var(--accent); opacity: 0; }
+
+@media (prefers-reduced-motion:no-preference) and (scripting:enabled) {
+  /* 原生跨页导航只接管指示线和飞行层，不做整页遮罩。 */
+  @view-transition { navigation: auto; }
+  .nav-link.active::after { view-transition-name: active-page; }
+  .link-label.picking { view-transition-name: link-origin; }
+  ::view-transition { pointer-events: none; }
+  ::view-transition-group(*) { animation-duration: 0s; }
+  ::view-transition-old(*) { animation: none; opacity: 0; }
+  ::view-transition-new(*) { animation: none; mix-blend-mode: normal; }
+  ::view-transition-group(active-page) { animation-duration: .32s; animation-timing-function: var(--ease); }
+  ::view-transition-group(reading-motion) { z-index: 5; }
+  #state-loading:not([hidden]) { animation: loading-hint .15s .2s backwards; }
+  @keyframes loading-hint { from { opacity: 0; } }
+  .picker-panel:not([hidden]), .plant-strip.expanded .slot-name { animation: show-options .19s var(--ease); }
+  .picker::after, .picker-toggle::after { transition: transform .2s var(--ease); }
+  .f-chip.on::after { animation: draw-rule .22s var(--ease); }
+  #theme-switch:focus svg { animation: switch-mode .24s var(--ease); }
+  @keyframes show-options { from { opacity: .3; translate: 0 -4px; } }
+  @keyframes switch-mode { from { opacity: .4; transform: rotate(-32deg); } }
+  @keyframes draw-rule { from { transform: scaleX(.15); } }
+}
+@media (prefers-reduced-motion:reduce) {
+  .link-label, .go, .card .meta, :is(.shortcut,.topics a) small, .guide-icon *,
+  .f-chip:hover .biome, button:active:not(:disabled), .btn:active { transform: none !important; }
+}

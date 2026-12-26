@@ -4,7 +4,7 @@
   var root = document.documentElement;
   var key = "maapvz-appearance";
   function apply(value) {
-    root.dataset.theme = value === "light" ? "light" : "dark";
+    root.dataset.theme = value === "dark" ? "dark" : "light";
     var control = document.getElementById("theme-switch");
     if (control) {
       control.title = root.dataset.theme === "light" ? "切换到深色" : "切换到浅色";
@@ -17,6 +17,7 @@
   document.addEventListener("DOMContentLoaded", function () {
     var control = document.getElementById("theme-switch");
     apply(root.dataset.theme);
+    if (!control) return;
     control.addEventListener("click", function () {
       apply(root.dataset.theme === "light" ? "dark" : "light");
       try { localStorage.setItem(key, root.dataset.theme); } catch (_) {}
