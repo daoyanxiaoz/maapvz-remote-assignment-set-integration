@@ -56,7 +56,7 @@
       <ol data-reveal>
         <li>打开<a href="index.html">作业库</a>，选一个主世界。按植物筛选时，结果会包含你选中的每一种植物。</li>
         <li>点卡片上的植物图标展开阵容，核对名称。再点「查看详情」，确认装扮要求和需要挑战的关卡。</li>
-        <li>点「下载 JSON」，在 MAAPVZ 编辑器中导入刚保存的文件。</li>
+        <li>点详情页的「下载作业集」，在 MAAPVZ 编辑器中导入刚保存的 JSON 文件。</li>
       </ol>
     </section>
     <section id="tutorials">
@@ -64,7 +64,6 @@
       <div class="topics" data-reveal>
         <a href="#download"><strong class="link-label">下载与版本</strong><small>看阵容、收藏作业或找回旧版</small><span class="go" aria-hidden="true"></span></a>
         <a href="#publish"><strong class="link-label">分享作业集</strong><small>上架新作业或更新已有版本</small><span class="go" aria-hidden="true"></span></a>
-        <a href="#植物探险"><strong class="link-label">植物探险</strong><small>在 MAAPVZ 中设置派遣和补位</small><span class="go" aria-hidden="true"></span></a>
       </div>
     </section>
     <section id="faq">
@@ -94,15 +93,6 @@
       </dl>
       <pre class="pub-tree">python -X utf8 tools/publish.py 作业集.json --group 心塔 --author 你的名字</pre>
       <div class="pub-note">通过上架工具发布时，局外选卡会设为「自动选卡」，候选池只保留作业实际用到的固定植物。</div>
-    </section>
-    <section id="植物探险">
-      <h2><span>植物探险</span></h2>
-      <p>在 MAAPVZ 的「植物探险」中，任务会先收取已完成的奖励，再派遣植物填满空位。队列已满时，本次任务会直接结束。</p>
-      <ol>
-        <li>在「主植物」里选最想收集碎片的植物。也可以保留「不指定」，只选补位植物。</li>
-        <li>在「补位植物」里多选几个目标。如果主植物正在探险或次数已用完，任务会依次尝试其他目标。</li>
-        <li>初次运行建议检查全部世界。只需普通派遣时，关闭「使用免广告/钻石」。</li>
-      </ol>
     </section>
     <section id="选卡失败">
       <h2><span>选不到植物</span></h2>
@@ -141,7 +131,7 @@
     </section>
     <section id="credits">
       <h2><svg class="ui-icon" aria-hidden="true"><use href="design/pixel-icons.svg#sprout"></use></svg><span>项目与致谢</span></h2>
-      <p>感谢分享阵容与打法的玩家。作业集由 <a href="https://github.com/daoyanxiaoz/MAAPVZ" target="_blank" rel="noopener">MAAPVZ 编辑器 <svg class="ui-icon" aria-hidden="true"><use href="design/pixel-icons.svg#external"></use></svg></a> 导出。站点代码、素材与许可说明见 <a href="https://github.com/daoyanxiaoz/maapvz-remote-assignment-set-integration" target="_blank" rel="noopener">GitHub 仓库 <svg class="ui-icon" aria-hidden="true"><use href="design/pixel-icons.svg#external"></use></svg></a>。</p>
+      <p>感谢分享阵容与打法的玩家。作业集由 MAAPVZ 编辑器导出。站点代码、素材与许可说明见 <a href="https://github.com/daoyanxiaoz/maapvz-remote-assignment-set-integration" target="_blank" rel="noopener">GitHub 仓库 <svg class="ui-icon" aria-hidden="true"><use href="design/pixel-icons.svg#external"></use></svg></a>。</p>
     </section>
   </article>
 </main>

@@ -8,7 +8,7 @@
   const running = new Set();
   const bar = document.querySelector(".topbar");
   let layer, viewport, outgoing, incoming, frame, holdTimer;
-  const links = document.querySelectorAll(".guide-nav a, #job-contents a");
+  const links = document.querySelectorAll(".guide-nav a");
 
   for (const link of document.querySelectorAll(".nav-link")) {
     const label = document.createElement("span");
@@ -154,6 +154,28 @@
     return rect.height > 0 && rect.bottom > 0 && rect.top < innerHeight;
   }
 
+  // 标题的落点始终不动。只编排首屏，长作业下方的章节保持原样。
+  function revealJob(duration) {
+    const intro = document.querySelectorAll(".job-hero [data-reveal], #j-ov-card .job-section-head, #j-ov-detail > :not(.plant-grid,.table-details)");
+    const plants = document.querySelectorAll("#j-ov-detail .plant-cell");
+    const rise = [{opacity:0, transform:"translateY(16px)"}, {opacity:1, transform:"none"}];
+    const draw = [{clipPath:"inset(0 100% 0 0)"}, {clipPath:"inset(0)"}];
+    const start = duration * .4;
+    [...intro].filter(visible).forEach((el, i) => {
+      animate(el, rise, 320, start + 28 * i);
+    });
+    for (const line of document.querySelectorAll("#hero-meter, #j-ov-card h2 i")) {
+      if (visible(line)) animate(line, draw, 380, start + (line.id ? 120 : 175));
+    }
+    [...plants].filter(visible).forEach((el, i) => {
+      animate(el, rise, 280, start + 160 + 13 * Math.min(i, 14));
+    });
+    const below = document.querySelectorAll("#j-ov-detail .table-details, #j-ov-card ~ section");
+    [...below].filter(visible).forEach((el, i) => {
+      animate(el, [{opacity:0}, {opacity:1}], 250, start + 300 + 20 * i);
+    });
+  }
+
   function land(source, label, origin) {
     if (!canMove() || !label || !visible(label)) return;
     const to = measure(label);
@@ -191,6 +213,10 @@
       if (layer === current) layer = null;
     }, {once:true});
 
+    if (label.hasAttribute("data-job-title")) {
+      revealJob(travel ? duration : 0);
+      return;
+    }
     const section = label.closest("section[id]");
     const blocks = section && !label.closest("h1")
       ? section.querySelectorAll(":scope > :not(h2,.job-section-head)")
@@ -232,8 +258,12 @@
     land(source, label);
   }
   incoming = read();
+  if (incoming && !location.hash && document.querySelector("[data-job-title]")) {
+    document.documentElement.classList.add("opening-job");
+  }
   window.addEventListener("pagereveal", arrive);
   window.addEventListener("pageshow", event => {
+    if (event.persisted) document.documentElement.classList.remove("opening-job");
     outgoing?.label.classList.remove("picking");
     outgoing = null;
     if (!event.persisted) arrive();

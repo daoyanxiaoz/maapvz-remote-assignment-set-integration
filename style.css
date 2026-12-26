@@ -21,9 +21,9 @@
   --depth: #dce8e2;
   --shine: #ffffff70;
   --card-shadow: none;
-  --nav-height: 68px;
-  --content: 1200px;
-  --gutter: clamp(18px, 4vw, 48px);
+  --nav-height: 72px;
+  --content: 1320px;
+  --gutter: clamp(18px, 4vw, 56px);
   --mono: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
   --ease: cubic-bezier(.22,.75,.22,1);
 }

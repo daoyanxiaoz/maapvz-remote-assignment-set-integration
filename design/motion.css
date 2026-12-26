@@ -90,16 +90,25 @@ body:has(.held-word) #state-loading { opacity: 0; }
 }
 .reading-rule { position: absolute; height: 2px; border-radius: 2px; background: var(--accent); opacity: 0; }
 
+@keyframes leave-catalog {
+  from { opacity: 1; transform: translateY(0); }
+  to { opacity: 0; transform: translateY(-8px); }
+}
 @media (prefers-reduced-motion:no-preference) and (scripting:enabled) {
-  /* 原生跨页导航只接管指示线和飞行层，不做整页遮罩。 */
+  /* 跨页时固定页眉，旧列表从飞行文字下方淡出。 */
   @view-transition { navigation: auto; }
+  .topbar { view-transition-name: masthead; }
   .nav-link.active::after { view-transition-name: active-page; }
   .link-label.picking { view-transition-name: link-origin; }
   ::view-transition { pointer-events: none; }
   ::view-transition-group(*) { animation-duration: 0s; }
   ::view-transition-old(*) { animation: none; opacity: 0; }
   ::view-transition-new(*) { animation: none; mix-blend-mode: normal; }
-  ::view-transition-group(active-page) { animation-duration: .32s; animation-timing-function: var(--ease); }
+  :root.opening-job::view-transition-old(root) {
+    animation: leave-catalog .17s ease-in both; mix-blend-mode: normal; z-index: 1;
+  }
+  ::view-transition-group(masthead) { z-index: 2; }
+  ::view-transition-group(active-page) { z-index: 3; animation-duration: .32s; animation-timing-function: var(--ease); }
   ::view-transition-group(reading-motion) { z-index: 5; }
   #state-loading:not([hidden]) { animation: loading-hint .15s .2s backwards; }
   @keyframes loading-hint { from { opacity: 0; } }

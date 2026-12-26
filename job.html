@@ -8,8 +8,11 @@
 <script src="design/theme.js"></script>
 <link rel="stylesheet" href="style.css">
 <link rel="stylesheet" href="job.css">
+<link rel="stylesheet" href="design/job-find.css">
 <link rel="stylesheet" href="design/motion.css">
 <script src="design/navigation.js" defer blocking="render"></script>
+<script src="design/job-page.js" defer></script>
+<script src="design/job-find.js" defer></script>
 <noscript><style>#state-loading { display: none; }</style></noscript>
 </head>
 <body>
@@ -26,50 +29,67 @@
       <a class="nav-link" href="about.html">关于</a>
     </nav>
     <div class="nav-tools">
+      <button id="job-find" type="button" aria-haspopup="dialog" aria-label="查找植物、关卡或策略表" hidden></button>
       <a class="external" href="https://github.com/daoyanxiaoz/maapvz-remote-assignment-set-integration" target="_blank" rel="noopener" aria-label="GitHub 仓库（新窗口）"><svg class="ui-icon" aria-hidden="true"><use href="design/pixel-icons.svg#github"></use></svg><span>GitHub</span></a>
       <button id="theme-switch" type="button" aria-label="切换主题"><svg class="ui-icon" aria-hidden="true"><use href="design/pixel-icons.svg#sun"></use></svg><svg class="ui-icon" aria-hidden="true"><use href="design/pixel-icons.svg#moon"></use></svg></button>
     </div>
   </div>
 </header>
 
-<main class="job-page">
-  <div class="job-nav">
-    <a href="index.html" class="job-back">
-      <svg class="ui-icon" aria-hidden="true"><use href="design/pixel-icons.svg#arrow"/></svg>
-      <span class="link-label">作业库</span>
-    </a>
-    <nav aria-label="作业集目录" id="job-contents" hidden>
-      <a href="#j-ov-card"><span class="link-label">配置总览</span></a>
-      <a href="#j-ver-card"><span class="link-label">版本历史</span></a>
-      <a href="#j-cov-card"><span class="link-label">关卡覆盖</span></a>
-      <a href="#j-tables"><span class="link-label">策略表</span></a>
-    </nav>
-  </div>
-
+<div class="job-layout">
+  <aside class="job-index" aria-label="作业集导航">
+    <button type="button" class="index-toggle" aria-controls="job-index-panel" aria-expanded="false" hidden>
+      <svg aria-hidden="true" width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M3 5h.5M7 5h10M3 10h.5M7 10h10M3 15h.5M7 15h10"/></svg>
+      目录<span id="index-current"></span>
+      <svg class="ui-icon" aria-hidden="true"><use href="design/pixel-icons.svg#chevron"/></svg>
+    </button>
+    <div id="job-index-panel">
+      <nav aria-labelledby="index-heading" id="job-contents" hidden>
+        <h2 id="index-heading">本页目录</h2>
+        <a href="#j-ov-card" aria-current="location"><span class="link-label">配置总览</span></a>
+        <a href="#j-cov-card"><span class="link-label">关卡覆盖</span></a>
+        <a href="#j-tables"><span class="link-label">策略表</span></a>
+        <a href="#j-ver-card"><span class="link-label">版本历史</span></a>
+      </nav>
+      <nav class="more-guides" aria-labelledby="more-heading">
+        <h2 id="more-heading">更多指南</h2>
+        <a href="https://daoyanxiaoz.github.io/Maapvz_User_md/无尽/作业集使用教程.html" target="_blank" rel="noopener">使用作业集</a>
+        <a href="https://daoyanxiaoz.github.io/Maapvz_User_md/无尽/作业集.html" target="_blank" rel="noopener">编辑作业集</a>
+        <a href="https://daoyanxiaoz.github.io/Maapvz_User_md/无尽/卡面收集教程.html" target="_blank" rel="noopener">卡面收集</a>
+        <a href="about.html#faq">常见问题</a>
+      </nav>
+    </div>
+  </aside>
+  <main class="job-page" aria-labelledby="j-name">
   <noscript>查看作业内容需要 JavaScript。你也可以先查看<a href="about.html#download">下载与版本</a>。</noscript>
   <div id="state-loading" class="state" role="status">正在加载作业集…</div>
   <div id="state-error" class="state error" role="alert" hidden>
     作业集加载失败<br>
-    <small id="error-detail"></small>
+    <small id="error-detail"></small><br><a href="index.html">返回作业库</a>
   </div>
 
   <div id="job-root" hidden>
     <section class="job-hero" aria-labelledby="j-name">
       <div class="hero-body">
-        <h1 id="j-name"><span data-job-title></span></h1>
-        <div data-reveal>
+        <div class="job-crumb" data-reveal>
+          <a href="index.html" class="job-back"><span class="link-label">作业库</span></a>
           <div class="tags" id="j-worlds"></div>
+        </div>
+        <h1 id="j-name"><span data-job-title></span></h1>
+        <div class="hero-summary" data-reveal>
           <div class="hero-meta" id="j-meta"></div>
           <div class="hero-desc" id="j-desc" hidden></div>
         </div>
       </div>
       <div class="hero-tools" data-reveal>
         <div class="actions">
-          <a id="j-download" class="btn primary" href="#">
-            <svg class="ui-icon" aria-hidden="true"><use href="design/pixel-icons.svg#download"/></svg>
-            下载 JSON
+          <a id="j-download" href="#">
+            <span class="download-icon">
+              <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" fill="none"><path d="M12 3v12m-5-5 5 5 5-5M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg>
+            </span>
+            <span><small id="j-file-info"></small><strong>下载作业集</strong></span>
           </a>
-          <button id="j-copy-link" class="btn" type="button">
+          <button id="j-copy-link" type="button">
             <svg class="ui-icon" aria-hidden="true"><use href="design/pixel-icons.svg#link"/></svg>
             复制下载链接
           </button>
@@ -80,38 +100,26 @@
             <svg class="ui-icon" aria-hidden="true"><use href="design/pixel-icons.svg#files"/></svg>
           </button>
         </div>
-        <a class="hero-progress" href="#j-cov-card"><svg class="ui-icon" aria-hidden="true"><use href="design/pixel-icons.svg#flag"></use></svg><span class="link-label">关卡覆盖</span><span class="meter"><span id="hero-meter"></span></span><b id="hero-coverage"></b></a>
       </div>
+      <a class="hero-progress" href="#j-cov-card" data-reveal title="按策略表着色，高格表示 Boss 关，红色表示未覆盖。点击查看各关阵容">
+        <span class="link-label">关卡覆盖</span>
+        <span id="hero-meter" aria-hidden="true"></span>
+        <b id="hero-coverage"></b>
+        <svg class="ui-icon" aria-hidden="true"><use href="design/pixel-icons.svg#chevron"/></svg>
+      </a>
     </section>
 
     <section class="table-card" id="j-ov-card">
       <div class="job-section-head">
-        <h2>
-          <svg class="ui-icon" aria-hidden="true"><use href="design/pixel-icons.svg#sprout"/></svg>
-          <span>配置总览</span>
-        </h2>
+        <h2><b aria-hidden="true"></b><span>配置总览</span><i aria-hidden="true"></i></h2>
         <div class="table-sub">点击植物查看各表配置</div>
       </div>
       <div id="j-ov-detail" data-reveal></div>
     </section>
 
-    <section class="table-card" id="j-ver-card" hidden>
-      <div class="job-section-head">
-        <h2>
-          <svg class="ui-icon" aria-hidden="true"><use href="design/pixel-icons.svg#clock"/></svg>
-          <span>版本历史</span>
-        </h2>
-        <div class="table-sub">可单独查看和下载</div>
-      </div>
-      <div class="ver-list" id="j-versions" data-reveal></div>
-    </section>
-
     <section class="table-card" id="j-cov-card">
       <div class="job-section-head">
-        <h2>
-          <svg class="ui-icon" aria-hidden="true"><use href="design/pixel-icons.svg#grid"/></svg>
-          <span>关卡覆盖</span>
-        </h2>
+        <h2><b aria-hidden="true"></b><span>关卡覆盖</span><i aria-hidden="true"></i></h2>
         <span id="j-cov-count"></span>
         <span class="boss-key">描边为 Boss 关</span>
       </div>
@@ -136,11 +144,20 @@
 
     <section id="j-tables" aria-label="策略表" hidden>
       <div class="job-section-head">
-        <h2><svg class="ui-icon" aria-hidden="true"><use href="design/pixel-icons.svg#layers"/></svg><span>策略表</span></h2>
+        <h2><b aria-hidden="true"></b><span>策略表</span><i aria-hidden="true"></i></h2>
       </div>
     </section>
+
+    <section class="table-card" id="j-ver-card" hidden>
+      <div class="job-section-head">
+        <h2><b aria-hidden="true"></b><span>版本历史</span><i aria-hidden="true"></i></h2>
+        <div class="table-sub">可单独查看和下载</div>
+      </div>
+      <div class="ver-list" id="j-versions" data-reveal></div>
+    </section>
   </div>
-</main>
+  </main>
+</div>
 
 <footer>
   <div class="footer-inner">
@@ -552,7 +569,18 @@
     }
     document.getElementById("j-cov-count").textContent = "已覆盖 " + (max - uncovered) + " / " + max + " 关";
     document.getElementById("hero-coverage").textContent = (max - uncovered) + " / " + max + " 关";
-    document.getElementById("hero-meter").style.width = ((max - uncovered) / max * 100) + "%";
+    // 一关一格，对应下方策略表的颜色。超长作业按区间合并，保留未覆盖的提示。
+    var meter = document.getElementById("hero-meter");
+    var tickStride = Math.ceil(max / 180);
+    for (var first = 1; first <= max; first += tickStride) {
+      var tick = el("span", "cov-seg");
+      var end = Math.min(max, first + tickStride - 1);
+      var missing = owners.slice(first, end + 1).some(function (list) { return !list.length; });
+      if (missing) tick.classList.add("uncovered");
+      else layerTone(tick, owners[first][0]);
+      if (tickStride === 1 && first % 5 === 0) tick.classList.add("boss");
+      meter.appendChild(tick);
+    }
     if (max > 999) board.classList.add("long-levels");
     if (uncovered) {
       var warn = document.getElementById("j-cov-warn");
@@ -774,7 +802,7 @@
   }
 
   function closePlantConfig() {
-    configDialog.close();
+    window.JobPage.closeConfig();
   }
 
   // 小工具：弹窗里的一行「标签 | 值」
@@ -895,8 +923,7 @@
     foot.appendChild(ok);
     body.appendChild(foot);
 
-    configDialog.showModal();
-    body.parentElement.scrollTop = 0;
+    window.JobPage.openConfig(trigger);
   }
 
   function artifactRow(info) {
@@ -1074,12 +1101,25 @@
     document.getElementById("j-code").textContent = currentRef.code || "";
 
     var dlBtn = document.getElementById("j-download");
+    document.getElementById("j-file-info").textContent = "JSON" +
+      (version.size ? " · " + Math.max(1, Math.round(version.size / 1024)) + " KB" : "");
     dlBtn.href = encPath(version.file);
     dlBtn.setAttribute("download", downloadName(job.name || version.name || entry.name || entry.id, version.label));
 
     var worlds = jobWorlds(job);
     var hasPrimary = !!(typeof job.world === "string" && job.world.trim()) ||
       (Array.isArray(job.worlds) && job.worlds.some(function (w) { return w && String(w).trim(); }));
+    // 仅主世界在标题右侧展示原图，副世界仍在面包屑中展开。
+    var world = hasPrimary && worlds.length && WORLD_IMG.find(function (entry) {
+      return worlds[0].includes(entry[0]);
+    });
+    if (world) {
+      var art = contentImage("img/worlds/" + world[1] + ".png", "hero-world");
+      art.loading = "eager";
+      art.title = worlds[0];
+      art.setAttribute("data-reveal", "");
+      document.querySelector(".hero-body").appendChild(art);
+    }
     // 世界标签、用户标签与阵型分组
     var tagBox = document.getElementById("j-worlds");
     tagBox.innerHTML = "";
@@ -1095,9 +1135,7 @@
     worlds.forEach(function (w, i) {
       if (w === groupLabel) return;
       var isSub = !hasPrimary || i > 0;
-      var world = !isSub && WORLD_IMG.find(function (entry) { return w.indexOf(entry[0]) !== -1; });
-      var wTag = world ? withImage("span", "tag primary-world", w, "img/worlds/" + world[1] + ".png")
-        : el("span", isSub ? "tag tag-sub" : "tag", w);
+      var wTag = el("span", isSub ? "tag tag-sub" : "tag primary-world", w);
       if (isSub) {
         wTag.title = "副世界";
         wTag.hidden = true;
@@ -1208,7 +1246,6 @@
     // —— 策略表（先建卡片，覆盖画板点表名时只显示对应那张） ——
     var root = document.getElementById("j-tables");
     root.hidden = !tables.length;
-    document.querySelector('#job-contents a[href="#j-tables"]').hidden = root.hidden;
     var levelLists = tables.map(function (t) { return tableLevels(t, maxLevel); });
     var tableCards = [];
     tables.forEach(function (t, i) {
@@ -1222,6 +1259,7 @@
     elLoading.hidden = true;
     elRoot.hidden = false;
     document.getElementById("job-contents").hidden = false;
+    document.dispatchEvent(new Event("jobready"));
     // 详情内容异步加载，分享目录中的链接时等内容就绪再定位。
     var section = document.getElementById(location.hash.slice(1));
     if (section && elRoot.contains(section) && section.offsetHeight) section.scrollIntoView();

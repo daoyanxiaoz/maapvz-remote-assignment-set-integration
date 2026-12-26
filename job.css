@@ -1,75 +1,143 @@
-/* 作业详情。主题变量、按钮和列表由 style.css 提供。 */
-.job-nav, .job-nav nav, .job-back, .job-section-head, .job-section-head h2,
-.strategy-head, .strategy-head h3, .boss-key, .job-hero .code-row,
-.hero-info, .job-hero .actions, .ov-arts, .artifact-row, .job-supplies {
+/* 与使用手册对齐，侧栏和文章共用页眉的两条边线。 */
+:root { --index-width: clamp(206px, 18vw, 246px); --index-bg: #f8fbf6; }
+[data-theme="dark"] { --index-bg: #14241e; }
+.job-layout {
+  flex: 1; position: relative; isolation: isolate; margin-inline: auto;
+  width: min(var(--content), 100% - 2 * var(--gutter));
+  display: grid; grid-template-columns: var(--index-width) minmax(0,1fr);
+  gap: clamp(32px, 3.35vw, 50px);
+}
+.job-layout::before {
+  content: ""; position: absolute; z-index: -1; inset-block: 0;
+  right: calc(100% - var(--index-width)); width: 50vw;
+  background: var(--index-bg); border-right: 1px solid var(--line);
+}
+.job-index {
+  position: sticky; align-self: start; top: calc(var(--nav-height) + 1px); z-index: 5;
+  max-height: calc(100vh - var(--nav-height) - 1px); max-height: calc(100dvh - var(--nav-height) - 1px);
+  overflow: auto; padding: 36px 24px 36px 0; scrollbar-width: thin;
+}
+.index-toggle { display: none; }
+.job-index h2 { margin: 0 12px 17px; font-size: 16px; font-weight: 680; }
+.job-index nav { display: grid; gap: 3px; counter-reset: chapter; }
+.job-index a {
+  display: flex; align-items: center; gap: 11px; min-height: 43px;
+  padding: 9px 12px; font-size: 14px; color: var(--ink-muted); border-radius: 10px;
+}
+#job-contents a { counter-increment: chapter; }
+#job-contents a::before {
+  content: counter(chapter,decimal-leading-zero); font: 600 13px/1.5 "Segoe UI",sans-serif;
+  font-variant-numeric: tabular-nums; color: var(--ink-muted); opacity: .85; width: 18px;
+}
+.job-index a:is(:hover,:focus-visible) { color: var(--accent); }
+#job-contents [aria-current] { color: var(--accent); background: var(--mint); font-weight: 650; }
+#job-contents [aria-current]::before { color: inherit; opacity: 1; }
+.job-index .more-guides { margin-top: 26px; padding-top: 25px; border-top: 1px solid var(--line); }
+.job-layout:has(#state-loading:not([hidden])) .more-guides { visibility: hidden; }
+.more-guides a { min-height: 36px; padding-block: 7px; }
+.more-guides a:hover { background: var(--soft); }
+.more-guides a::after { content: "↗"; font: 14px/1.5 system-ui; margin-left: auto; opacity: .8; }
+.more-guides a:not([target])::after { content: "→"; }
+.job-page { width: 100%; min-width: 0; padding: 30px 0 72px; container-type: inline-size; }
+.job-crumb, .job-section-head, .job-section-head h2, .hero-tools, #j-download,
+#j-copy-link, .strategy-head, .strategy-head h3, .boss-key, .job-hero .code-row,
+.hero-info, .job-hero .actions, .ov-arts, .artifact-row, .job-supplies, .hero-progress {
   display: flex; align-items: center; gap: 8px;
 }
-.job-nav, .strategy-head { justify-content: space-between; margin-bottom: 12px; }
-.job-nav a, .strategy-back {
-  padding-block: 7px; font-size: 14px; color: var(--ink-muted); font-weight: 500;
+.hero-body { display: grid; grid-template-columns: minmax(0, 1fr); column-gap: 24px; }
+.hero-world {
+  grid-column: 2; grid-row: 1 / span 3; align-self: start;
+  width: 116px; height: 176px; object-fit: contain;
+  filter: drop-shadow(0 5px 6px #173d301a);
 }
-.job-nav nav { gap: clamp(20px, 2.5vw, 34px); }
-.job-nav a:hover, .job-nav .job-back, .strategy-back:hover { color: var(--accent); }
-.job-back .ui-icon { transform: rotate(180deg); width: 16px; }
-#j-ov-card:not(:has(.plant-grid)) .table-sub { display: none; }
-
-.job-hero {
-  display: grid; grid-template-columns: minmax(0, 1fr) 336px; align-items: start;
-  gap: clamp(24px, 4vw, 56px); padding: 22px 0 28px; border-bottom: 1px solid var(--line);
+.job-crumb { flex-wrap: wrap; min-height: 26px; font-size: 14px; }
+.job-back { flex: none; }
+#j-worlds { gap: 9px 10px; }
+#j-worlds .tag {
+  gap: 5px; font: inherit; padding: 0; background: none; color: var(--ink-muted);
 }
+#j-worlds :is(.tag-group, .primary-world)::before {
+  content: "/"; color: color-mix(in srgb, var(--ink-muted) 55%, var(--bg)); margin-right: 5px;
+}
+#j-worlds :is(.tag-more, .tag-sub, .purple) { padding: 2px 7px; font-size: 13px; background: var(--surface); }
+#j-worlds .purple { color: var(--cool); }
+#j-worlds :is(a,button):hover { color: var(--accent); text-decoration: underline; text-underline-offset: 4px; }
 #j-name {
-  color: var(--ink); margin: 0; font-size: clamp(24px, 2.4vw, 34px);
-  font-weight: 730; letter-spacing: -.025em; line-height: 1.35;
+  margin: 16px 0 10px; font-size: clamp(30px, 4cqw, 40px);
+  font-weight: 750; letter-spacing: -.025em; line-height: 1.35; text-wrap: balance;
 }
-#j-worlds:not(:empty) { margin-top: 14px; }
-#j-worlds .primary-world { display: inline-flex; align-items: center; gap: 5px; padding-block: 1px; }
-#j-worlds .primary-world img { width: 19px; height: 26px; object-fit: contain; }
-#j-worlds .tag { min-height: 28px; }
-.hero-meta { margin-top: 14px; color: var(--ink-muted); font-size: 13px; line-height: 1.8; }
+.hero-meta { color: var(--ink-muted); line-height: 1.9; }
 .hero-info { flex-wrap: wrap; gap: 0; }
-.hero-info:first-child { font-size: 14px; color: var(--ink); margin-bottom: 4px; }
-.hero-info span:not(:last-child)::after { content: "·"; margin-inline: 8px; color: var(--ink-muted); }
-.hero-desc { white-space: pre-line; margin-top: 10px; font-size: 14px; line-height: 1.7; }
-.hero-tools { display: grid; gap: 12px; align-content: start; min-width: 0; }
-.job-hero .actions { flex-wrap: nowrap; }
-.job-hero .actions .btn { flex: 1 0 auto; min-height: 42px; padding-inline: 12px; }
-.job-hero .actions .ui-icon { width: 16px; height: 16px; }
-.job-hero .actions .favorite { width: 42px; height: 42px; border: 1px solid var(--line); border-radius: 8px; }
-.job-hero .actions .favorite:hover { border-color: var(--heart); }
-.job-hero .actions .favorite .ui-icon { width: 19px; height: 19px; }
-.job-hero .code-row { gap: 4px; min-width: 0; color: var(--ink-muted); }
-#j-code { font: 13px/1.45 var(--mono); }
-#j-copy-code { width: 30px; height: 30px; color: var(--ink-muted); background: none; border: 0; }
+.hero-info:first-child { font-size: 17px; margin-bottom: 2px; }
+.hero-info span:not(:last-child)::after { content: "·"; margin-inline: 10px; }
+.hero-desc { white-space: pre-line; margin-top: 10px; font-size: 16px; line-height: 1.8; }
+.hero-tools { margin: 19px 0 15px; flex-wrap: wrap; gap: 6px 20px; }
+.job-hero .actions { gap: 12px 20px; }
+#j-download { gap: 12px; font-size: 16px; line-height: 1.5; }
+#j-download strong { font-weight: 600; }
+#j-download small { display: block; font-size: 13px; color: var(--ink-muted); }
+.download-icon {
+  display: grid; place-items: center; width: 41px; height: 41px;
+  border-radius: 50%; background: var(--soft); color: var(--accent);
+}
+#j-download:is(:hover,:focus-visible) .download-icon { background: var(--mint); }
+#j-copy-link { min-height: 40px; color: var(--accent); }
+#j-copy-link:is(:hover,:focus-visible), #j-download:hover strong { text-decoration: underline; text-underline-offset: 4px; }
+#j-copy-link .ui-icon { width: 16px; height: 16px; }
+.job-hero .actions .favorite { width: 38px; height: 38px; }
+.job-hero .code-row { gap: 3px; color: var(--ink-muted); margin-left: auto; }
+#j-code { font: 13px/1.5 var(--mono); }
+#j-copy-code { width: 32px; height: 32px; min-height: 32px; color: var(--ink-muted); background: none; border: 0; }
 #j-copy-code:hover { color: var(--accent); background: var(--soft); }
 #j-copy-code .ui-icon { width: 15px; height: 15px; }
-.hero-progress {
-  display: flex; align-items: center; gap: 10px; padding-block: 6px;
-  font-weight: 600; font-size: 13px; color: var(--ink);
+.hero-progress { gap: 12px; font-size: 14px; min-height: 34px; }
+.hero-progress b { font-weight: 600; font-variant-numeric: tabular-nums; }
+.hero-progress .ui-icon { width: 14px; height: 14px; transform: rotate(90deg); }
+#hero-meter { display: flex; flex: 1; height: 24px; align-items: center; gap: min(.16cqw, 2px); }
+#hero-meter .cov-seg { flex: 1; height: 55%; border-radius: 2px; background: var(--tone); opacity: .72; }
+#hero-meter .boss { height: 92%; opacity: .96; }
+#hero-meter .uncovered { background: var(--danger); }
+.hero-progress:hover #hero-meter .cov-seg { opacity: 1; }
+
+/* 章节编号与目录均使用可见章节的顺序。 */
+#job-root { counter-reset: part; }
+#job-root > :is(.table-card, #j-tables) {
+  counter-increment: part; margin: 0; padding: 30px 0 0; border: 0;
+  border-radius: 0; background: transparent; scroll-margin-top: -14px;
 }
-.hero-progress .ui-icon { color: var(--accent); width: 16px; height: 16px; }
-.hero-progress b { font-size: 13px; font-variant-numeric: tabular-nums; color: var(--accent); }
-.meter { flex: 1; height: 6px; border-radius: 6px; overflow: hidden; background: var(--line); }
-#hero-meter { display: block; height: 100%; background: var(--accent); transform-origin: left; }
-.job-page #job-root > .table-card, #j-tables {
-  margin: 0; padding: 28px 0; border: 0; border-bottom: 1px solid var(--line);
-  border-radius: 0; box-shadow: none; background: transparent;
+.job-section-head { flex-wrap: wrap; gap: 5px 14px; margin-bottom: 16px; }
+.job-section-head h2 {
+  flex: 1 0 auto; gap: .27em; margin: 0; color: var(--ink); font-size: 27px; line-height: 1.45;
 }
-#j-tables { border: 0; padding-bottom: 0; }
-#j-tables .strategy-active, #j-tables .table-card:target {
-  border-color: var(--accent); box-shadow: inset 3px 0 var(--accent);
+.job-section-head h2::before {
+  content: ""; width: .61em; height: .79em; flex: none; background: #4bb477;
+  border-radius: 95% 12% 85% 12%; transform: rotate(16deg); margin: 0 .32em 0 .06em;
+  box-shadow: inset -.19em -.09em #269c5d;
 }
-/* 配置与策略表 */
-.job-section-head { flex-wrap: wrap; gap: 5px 14px; margin-bottom: 15px; }
-.job-section-head h2 { margin: 0; color: var(--ink); font-size: 20px; line-height: 1.4; }
-.job-section-head .ui-icon { color: var(--accent); width: 20px; height: 20px; }
+.job-section-head h2 b::before { content: counter(part) "."; }
+.job-section-head h2 span { display: inline-block; }
+.job-section-head h2 i {
+  flex: 1; height: 1px; margin-left: .45em; background: var(--line); transform-origin: left;
+}
 .job-section-head .table-sub, .strategy-head h3 { margin: 0; }
+#j-ov-card:not(:has(.plant-grid)) .table-sub { display: none; }
+#j-ov-detail > .sec-title { font-size: 16px; margin: 0 0 7px; }
+.strategy-head { justify-content: space-between; margin-bottom: 12px; }
 .strategy-head h3 { gap: 10px; }
+#j-tables .table-card {
+  padding: 18px 0 22px; border: 0; border-radius: 0; margin-bottom: 0;
+  background: transparent; border-bottom: 1px solid var(--line);
+}
+#j-tables .table-card:last-child { border-bottom: 0; }
+#j-tables .strategy-active .strategy-id, #j-tables .table-card:target .strategy-id {
+  color: var(--paper); background: var(--tone);
+}
 .strategy-id, #j-cov-count {
   flex: none; padding: 4px 9px; font-size: 12px; line-height: 1.45;
   font-weight: 600; border-radius: 5px; font-variant-numeric: tabular-nums;
   background: var(--soft); color: var(--accent);
 }
-#j-tables .strategy-back { flex: none; color: var(--ink-muted); text-decoration: none; font-size: 13px; }
+#j-tables .strategy-back { flex: none; padding-block: 7px; color: var(--ink-muted); font-size: 13px; font-weight: 500; }
 #j-tables .strategy-back:hover { color: var(--accent); }
 .table-details {
   display: flex; flex-wrap: wrap; gap: 12px 24px; margin-top: 15px;
@@ -81,51 +149,52 @@
 .detail-item:has(.artifact-row) { flex: 0 1 auto; }
 #j-ov-detail .detail-item:has(.ov-arts) { min-width: min(100%, 168px); }
 .table-card .detail-item .sec-title { margin: 0 0 6px; }
-.ov-arts, .job-supplies { flex-wrap: wrap; gap: 5px; }
+.ov-arts, .job-supplies { flex-wrap: wrap; gap: 7px 15px; }
 .job-supplies { list-style: none; margin: 0; padding: 0; counter-reset: supply; }
 .artifact-row, .job-supplies li {
-  display: inline-flex; align-items: center; gap: 5px; font-size: 12.5px;
-  border: 1px solid var(--line); background: var(--surface); color: var(--ink);
-  border-radius: 5px; padding: 3px 7px; line-height: 1.5;
+  display: inline-flex; align-items: center; gap: 5px; font-size: 14px; line-height: 1.7; min-height: 32px;
 }
 ol.job-supplies li::before {
   counter-increment: supply; content: counter(supply, decimal-leading-zero);
-  font: 11px/1 var(--mono); color: var(--accent);
+  font: 12px/1 var(--mono); color: var(--accent);
 }
-.item-art, .item-rank { width: 17px; height: 17px; flex: none; object-fit: contain; }
-.artifact-row > .item-art { width: 30px; height: 30px; }
-.job-supplies .item-art { width: 22px; height: 22px; }
+.item-art, .item-rank { width: 17px; height: 17px; object-fit: contain; flex: none; }
+.artifact-row > .item-art { width: 34px; height: 34px; }
+.job-supplies .item-art { width: 24px; height: 24px; }
 .art-tier { display: inline-flex; align-items: center; gap: 3px; color: var(--accent); font-size: 12px; }
-.inherit-note, .chain-summary { font-size: 13px; color: var(--ink); line-height: 1.7; }
-#j-versions .ver-date { font: 600 13px/1.5 var(--mono); }
+.inherit-note, .chain-summary { font-size: 14px; line-height: 1.75; }
+#j-versions { gap: 0; }
+#j-versions .ver-row { padding: 14px 0; border: 0; border-bottom: 1px solid var(--line); border-radius: 0; background: none; }
+#j-versions .ver-date { font: 600 14px/1.5 var(--mono); }
+#j-versions .on .ver-date { color: var(--accent); }
 #j-versions .ver-note { white-space: pre-line; min-width: 0; }
 #j-versions .ver-actions { flex-wrap: wrap; }
 
-/* 植物卡面和弹窗只在对应的内容位置展示原植物及稀有度素材。 */
-.plant-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(176px, 1fr)); gap: 10px; }
+/* 卡面保留游戏里的边框，名称、阶数与挂件按列对齐。 */
+.plant-grid { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 8px 4px; }
 .plant-cell {
-  display: flex; align-items: center; gap: 11px; min-height: 66px; min-width: 0; padding: 10px 12px;
-  border: 1px solid var(--line); border-radius: 9px; background: var(--paper); color: var(--ink);
+  display: flex; flex-direction: column; align-items: center; gap: 9px;
+  min-width: 0; padding: 12px 2px; border-radius: 10px; text-align: center;
 }
 .plant-cell.is-clickable { cursor: pointer; }
-.plant-cell.is-clickable:is(:focus-visible, :active) { border-color: var(--accent); background: var(--soft); }
+.plant-cell.is-clickable:is(:focus-visible, :active) { background: var(--soft); }
 @media (hover:hover) {
-  .plant-cell.is-clickable:hover { border-color: var(--accent); background: var(--soft); }
+  .plant-cell.is-clickable:hover { background: var(--soft); }
 }
 .plant-cell:focus-visible, .layer-item:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .plant-fig, .pcfg-head .pf {
-  display: flex; align-items: center; justify-content: center; flex: none; width: 40px; height: 40px;
-  border-radius: 6px; overflow: hidden; background: var(--soft) center/cover no-repeat;
+  display: flex; align-items: center; justify-content: center; flex: none; width: 56px; height: 56px;
+  border-radius: 8px; overflow: hidden; background: var(--soft) center/cover no-repeat;
   font-size: 16px; font-weight: 650; color: var(--accent);
 }
 .plant-fig .plant-art, .pcfg-head .pf .plant-art {
   display: block; width: 100%; height: 100%; object-fit: contain; min-width: 0;
 }
-.plant-label { min-width: 0; }
-.plant-name { font-size: 14px; font-weight: 600; line-height: 1.45; }
+.plant-label { min-width: 0; max-width: 100%; }
+.plant-name { font-size: 14px; font-weight: 600; line-height: 1.5; text-wrap: balance; }
 .plant-reqs {
-  display: flex; flex-wrap: wrap; gap: 2px 8px; color: var(--ink-muted);
-  font-size: 11.5px; line-height: 1.45; margin-top: 3px;
+  display: flex; justify-content: center; flex-wrap: wrap; gap: 3px 7px; color: var(--ink-muted);
+  font-size: 12px; line-height: 1.5; margin-top: 4px;
 }
 .plant-reqs span { display: inline-flex; align-items: center; gap: 3px; white-space: nowrap; }
 .plant-reqs img { width: 15px; height: 15px; }
@@ -258,16 +327,89 @@ html:has(.pcfg-mask[open]) { overflow: hidden; }
 .pcfg-foot { display: flex; justify-content: flex-end; margin-top: 16px; }
 .pcfg-foot .btn { min-width: 108px; }
 
-@media (max-width: 1050px) {
+/* 文章宽度随目录显隐变化，关卡和阵容按实际可用列宽排列。 */
+@container (max-width: 895px) {
   .cov-board { grid-template-columns: repeat(20, minmax(0, 1fr)); }
+  .plant-grid { grid-template-columns: repeat(6, minmax(0,1fr)); }
   .table-details { column-gap: 18px; }
+  .job-hero .actions { column-gap: 15px; }
 }
-@media (max-width: 850px) {
+@container (max-width: 740px) {
   .cov-board { grid-template-columns: repeat(15, minmax(0, 1fr)); }
-  .job-hero { grid-template-columns: minmax(0, 1fr) 308px; }
-  .job-hero .actions .btn { padding-inline: 8px; font-size: 13px; }
+  .plant-grid { grid-template-columns: repeat(5, minmax(0,1fr)); }
+  .plant-fig { width: 50px; height: 50px; }
+  .job-section-head h2 { font-size: 24px; }
+  .hero-info:first-child { font-size: 16px; }
+  .hero-tools { column-gap: 12px; }
 }
-@media (max-width: 720px) {
+@media (max-width: 920px) {
+  :root { --index-height: 43px; }
+  html { scroll-padding-top: calc(var(--nav-height) + var(--index-height) + 12px); }
+  .job-layout { display: block; }
+  .job-layout::before { display: none; }
+  .job-page { padding-block: 20px 44px; }
+  .job-index {
+    margin-inline: calc(-1 * var(--gutter)); overflow: visible;
+    display: flex; align-items: center; gap: 12px;
+    padding: 0 var(--gutter); background: var(--index-bg); border-bottom: 1px solid var(--line);
+  }
+  .index-toggle {
+    display: flex; align-items: center; gap: 7px; width: 100%; height: calc(var(--index-height) - 1px);
+    color: var(--accent); font-weight: 600;
+  }
+  #index-current { color: var(--ink-muted); font-weight: 400; }
+  #index-current::before { content: "/"; margin-inline: 3px 10px; opacity: .5; }
+  .index-toggle .ui-icon { width: 14px; height: 14px; margin-left: auto; transform: rotate(90deg); }
+  .index-toggle[aria-expanded="true"] .ui-icon { transform: rotate(-90deg); }
+  .index-toggle[aria-expanded="false"] + #job-index-panel { display: none; }
+  #job-index-panel {
+    position: absolute; inset: 100% 0 auto; background: var(--index-bg); border-bottom: 1px solid var(--line);
+    max-height: calc(92dvh - var(--nav-height) - var(--index-height)); overflow-y: auto;
+    box-shadow: 0 14px 22px #173d3014; padding: 8px var(--gutter) 16px;
+  }
+  #index-heading { display: none; }
+  .job-index .more-guides { grid-template-columns: 1fr 1fr; margin-top: 10px; padding-top: 15px; }
+  #more-heading { grid-column: 1/-1; margin-bottom: 5px; font-size: 14px; }
+  .level-peek { top: calc(var(--nav-height) + var(--index-height) + 4px); }
+}
+@container (max-width: 620px) {
+  .hero-body { column-gap: 10px; }
+  .hero-world {
+    grid-row: 1 / span 2; width: clamp(56px, 16cqw, 74px); height: clamp(86px, 24cqw, 110px);
+  }
+  .hero-body:has(.hero-world) .hero-summary { grid-column: 1 / 3; }
+  .job-crumb { font-size: 13px; }
+  #j-worlds { display: contents; }
+  #j-name { margin: 11px 0 7px; font-size: clamp(25px, 7.5cqw, 30px); }
+  .hero-info { font-size: 13px; }
+  .hero-info:first-child { font-size: 14px; }
+  .hero-info span:not(:last-child)::after { margin-inline: 6px; }
+  .hero-desc { font-size: 14px; }
+  .hero-tools { margin: 14px 0 5px; }
+  .job-hero .actions { column-gap: 12px; }
+  #j-download { gap: 8px; font-size: 14px; }
+  #j-copy-link { font-size: 13px; gap: 5px; }
+  #j-download small { font-size: 12px; }
+  .job-hero .code-row { margin-left: 0; }
+  #j-code { font-size: 12px; }
+  .hero-progress { gap: 7px; font-size: 13px; }
+  .hero-progress .ui-icon { display: none; }
+  #job-root > :is(.table-card, #j-tables) { padding-top: 20px; scroll-margin-top: -8px; }
+  .job-section-head { gap: 6px 9px; margin-bottom: 12px; }
+  .job-section-head h2 { font-size: 21px; }
+  .job-section-head .table-sub { font-size: 12px; }
+  .plant-grid { grid-template-columns: repeat(4,minmax(0,1fr)); gap: 4px; }
+  .plant-cell { padding: 9px 1px; gap: 6px; }
+  .plant-fig { width: 46px; height: 46px; }
+  .plant-name { font-size: 13px; }
+  .plant-reqs { font-size: 11px; gap: 3px; }
+  .plant-reqs img { width: 13px; height: 13px; }
+  .job-supplies li, .artifact-row { font-size: 13px; }
+  .table-details { margin-top: 13px; padding-top: 12px; gap: 12px 20px; }
+  .detail-item { flex-basis: 100%; }
+  .strategy-head h3 { font-size: 15px; gap: 7px; }
+  .strategy-id { padding: 3px 7px; }
+  #j-tables .strategy-back { font-size: 12px; }
   .level-peek { flex-wrap: wrap; padding: 8px; gap: 8px; }
   #level-number { font-size: 13px; min-width: 58px; }
   .level-step { gap: 2px; }
@@ -275,32 +417,6 @@ html:has(.pcfg-mask[open]) { overflow: hidden; }
   #level-lineup { order: 1; flex: 1 0 100%; min-height: 29px; gap: 4px; }
   #level-lineup .plant-fig { width: min(29px, (100% - 28px) / 8); height: auto; aspect-ratio: 1; }
   .lz-cell { scroll-margin-top: 110px; }
-  .job-nav { margin-bottom: 4px; }
-  .job-nav a { font-size: 13px; white-space: nowrap; }
-  .job-nav nav { gap: clamp(10px, 3.6vw, 18px); }
-  .job-back { gap: 4px; }
-  .job-hero { grid-template-columns: minmax(0, 1fr); gap: 16px; padding: 14px 0 18px; }
-  .hero-tools { gap: 8px; }
-  .hero-progress { gap: 8px; }
-  #j-worlds:not(:empty), .hero-meta { margin-top: 10px; }
-  #j-name { font-size: 23px; }
-  .hero-info, .hero-info:first-child { font-size: 12.5px; }
-  .hero-info span:not(:last-child)::after { margin-inline: 6px; }
-  .job-hero .actions .btn { flex: 1 1 auto; gap: 5px; }
-  .job-page #job-root > .table-card, #j-tables { padding-block: 20px; }
-  .job-section-head { margin-bottom: 12px; gap: 5px 10px; }
-  .job-section-head h2 { font-size: 18px; }
-  .job-section-head .ui-icon { width: 18px; height: 18px; }
-  .plant-grid { grid-template-columns: repeat(auto-fill, minmax(151px, 1fr)); gap: 7px; }
-  .plant-cell { padding: 8px; gap: 7px; min-height: 56px; }
-  .plant-fig { width: 34px; height: 34px; }
-  .plant-name { font-size: 13px; }
-  .plant-reqs { gap: 2px 5px; font-size: 11px; }
-  .table-details { margin-top: 13px; padding-top: 12px; gap: 12px 20px; }
-  .detail-item { flex-basis: 100%; }
-  .strategy-head h3 { font-size: 15px; gap: 7px; }
-  .strategy-id { padding: 3px 7px; }
-  #j-tables .strategy-back { font-size: 12px; }
   .cov-board { grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 3px; max-height: 630px; }
   .layer-item { min-height: 35px; font-size: 12px; gap: 5px; padding: 6px 8px; }
   .lz-cell { font-size: 12px; min-height: 37px; border-radius: 4px; }
@@ -317,34 +433,49 @@ html:has(.pcfg-mask[open]) { overflow: hidden; }
   .pcfg-head .pf { width: 48px; height: 48px; }
   .pcfg-foot .btn { width: 100%; min-height: 42px; }
 }
-@media (max-width: 400px) {
-  .job-nav nav { gap: 12px; }
+@container (max-width: 365px) {
+  .plant-grid { grid-template-columns: repeat(3, minmax(0,1fr)); }
   .cov-board { gap: 2px; }
   .lz-cell { font-size: 11px; }
+  .job-section-head h2 { font-size: 19px; }
+  .boss-key { font-size: 11px; }
+  #j-cov-count { padding-inline: 4px; }
 }
-@media (max-width: 359px) {
-  .job-nav a { font-size: 12px; }
-  .job-nav nav { gap: 9px; }
-  .job-hero .actions .btn .ui-icon { display: none; }
+@container (max-width: 325px) {
+  .job-crumb, #j-worlds { column-gap: 5px; }
+  #j-worlds :is(.tag-group, .primary-world)::before { margin-right: 0; }
   .level-peek { gap: 5px; padding: 6px; }
   #level-open .ui-icon { display: none; }
   #level-kind { padding-inline: 3px; font-size: 11px; }
   #level-open { padding-inline: 6px; }
-  .plant-grid { grid-template-columns: minmax(0, 1fr); }
+  .job-hero .actions { column-gap: 7px; }
+  .job-hero .actions .favorite { width: 31px; }
+  #j-copy-link .ui-icon { display: none; }
 }
 .cov-board.long-levels { grid-template-columns: repeat(auto-fill, minmax(45px, 1fr)); }
 
-@keyframes job-slide-in { from { opacity: .28; transform: translateY(5px); } }
+@keyframes job-slide-in { from { opacity: 0; transform: translateY(7px); } }
 @keyframes job-fade-in { from { opacity: 0; } }
+@keyframes index-in { from { opacity: 0; transform: translateX(-16px); } }
 @media (prefers-reduced-motion: no-preference) {
-  .pcfg-mask[open] { animation: job-slide-in .18s ease-out; }
-  .pcfg-mask[open]::backdrop { animation: job-fade-in .16s ease-out; }
+  .pcfg-mask[open]::backdrop { animation: job-fade-in .2s ease-out; }
+  .pcfg-mask.is-closing::backdrop { animation: none; transition: background-color .18s; background: transparent; }
   .lz-cell { transition: opacity .16s, color .12s, background-color .12s; }
   #level-lineup .plant-fig { animation: job-slide-in .18s ease-out; }
-  .plant-cell, .plant-label, .plant-cell .plant-fig { transition: transform .16s, border-color .16s, background-color .16s; }
-  .plant-cell:focus-visible .plant-label { transform: translateX(3px); }
-  .plant-cell:active .plant-fig { transform: scale(.92); transition-duration: .08s; }
+  .plant-cell, .plant-cell .plant-fig, .download-icon svg {
+    transition: transform .2s var(--ease), background-color .16s;
+  }
+  .plant-cell:focus-visible .plant-fig { transform: translateY(-4px); }
   @media (hover: hover) {
-    .plant-cell:hover .plant-label { transform: translateX(3px); transition-duration: .27s; }
+    .plant-cell:hover .plant-fig { transform: translateY(-4px); transition-duration: .27s; }
+    #j-download:hover svg { transform: translateY(2px); }
+  }
+  .plant-cell:active .plant-fig { transform: scale(.93); transition-duration: .08s; }
+  @media (min-width: 921px) {
+    #job-contents:not([hidden]) { animation: index-in .28s .05s var(--ease) backwards; }
+    #job-contents:not([hidden]) + .more-guides { animation: index-in .28s .11s var(--ease) backwards; }
+  }
+  @media (max-width: 920px) {
+    .index-toggle[aria-expanded="true"] + #job-index-panel { animation: job-slide-in .17s var(--ease); }
   }
 }
