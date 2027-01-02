@@ -1,0 +1,6537 @@
+{
+  "code": "pvz_20270101_204446",
+  "name": "葫芦心塔",
+  "version": "1.0",
+  "max_level": 149,
+  "world": "狂野西部",
+  "sub_worlds": [
+    "神秘埃及",
+    "海盗港湾",
+    "功夫世界",
+    "未来世界",
+    "黑暗时代",
+    "巨浪沙滩",
+    "冰河世界",
+    "天空之城",
+    "失落之城",
+    "摇滚年代",
+    "恐龙危机",
+    "摩登世界",
+    "蒸汽时代",
+    "复兴时代",
+    "童话世界",
+    "地宫无尽"
+  ],
+  "plant_notes": {
+    "伏僵塔黄": {
+      "tier": 5,
+      "costume": true
+    },
+    "电鳗香蕉": {
+      "tier": 5,
+      "pendant": "紫色手套",
+      "pendantTier": 5
+    },
+    "超级机枪射手": {
+      "tier": 5
+    },
+    "瓷砖萝卜": {
+      "gene": 10
+    },
+    "粉丝心叶兰": {
+      "tier": 5
+    }
+  },
+  "artifact_notes": {},
+  "tags": [],
+  "everyN": 10,
+  "outer_pick": {
+    "plants": [
+      "伏僵塔黄",
+      "电鳗香蕉",
+      "超级机枪射手",
+      "电能豌豆",
+      "瓷砖萝卜",
+      "粉丝心叶兰",
+      "球果训练家",
+      "太极木槿",
+      "豌豆藤蔓",
+      "守卫菇",
+      "牛蒡击球手",
+      "黄金蓓蕾",
+      "能量花"
+    ],
+    "mode": "auto",
+    "order": []
+  },
+  "reserved_version": 1,
+  "world_chains": {
+    "enable": false,
+    "items": []
+  },
+  "mode_check": {
+    "enable": false,
+    "expect": "ranked",
+    "on_missing": "warn"
+  },
+  "tables": [
+    {
+      "from_level": 1,
+      "to_level": 2,
+      "label": "",
+      "colorIdx": 0,
+      "iconMode": "auto",
+      "iconPlant": "",
+      "levels": [
+        1
+      ],
+      "cover": {
+        "picks": [
+          1
+        ]
+      },
+      "lineup": {
+        "plants": [
+          "伏僵塔黄",
+          "电鳗香蕉",
+          "超级机枪射手",
+          "电能豌豆",
+          "瓷砖萝卜",
+          "粉丝心叶兰",
+          "球果训练家",
+          "太极木槿"
+        ],
+        "deck": null,
+        "artifact": "葫芦神器"
+      },
+      "boss_lineup": {
+        "plants": [
+          "伏僵塔黄",
+          "电鳗香蕉",
+          "超级机枪射手",
+          "电能豌豆",
+          "瓷砖萝卜",
+          "粉丝心叶兰",
+          "球果训练家",
+          "太极木槿"
+        ],
+        "deck": null,
+        "artifact": "葫芦神器"
+      },
+      "slots": {
+        "1": "伏僵塔黄",
+        "2": "电鳗香蕉",
+        "3": "超级机枪射手",
+        "4": "电能豌豆",
+        "5": "瓷砖萝卜",
+        "6": "粉丝心叶兰",
+        "7": "球果训练家",
+        "8": "太极木槿"
+      },
+      "squad": null,
+      "boss_squad": null,
+      "bossLineupMode": "",
+      "bossDeckNo": 1,
+      "bossSlots": {},
+      "artifact": "葫芦神器",
+      "artifact_en": "artifact_calabash",
+      "artifact_body": "mid",
+      "bossArtifact": null,
+      "boss_artifact_en": "artifact_calabash",
+      "boss_artifact_body": null,
+      "artifact_verify": [
+        "将全场指定体型僵尸吸入葫芦中秒杀"
+      ],
+      "boss_artifact_verify": [
+        "将全场指定体型僵尸吸入葫芦中秒杀"
+      ],
+      "fail_after": "stop",
+      "on_restart": {
+        "count": 0,
+        "to": 0
+      },
+      "slotModes": {
+        "artifactswipe": "once",
+        "card1": "once",
+        "card2": "once",
+        "card3": "once",
+        "card4": "once",
+        "card5": "once",
+        "card6": "once",
+        "feed": "once",
+        "shovel": "once",
+        "skill": "once",
+        "tapcell": "once",
+        "card7": "once",
+        "card8": "once"
+      },
+      "slotOrder": [
+        {
+          "key": "ga:form",
+          "ga": "form",
+          "slot": 7,
+          "times": 2,
+          "dslTemplate": "click:槽{slot}切换形态",
+          "repeatParam": "times"
+        },
+        {
+          "key": "card2",
+          "from": -1,
+          "to": -1,
+          "picked": [
+            0,
+            1,
+            2
+          ]
+        },
+        {
+          "key": "card3",
+          "from": 0,
+          "to": 1
+        },
+        {
+          "key": "card7",
+          "from": 0,
+          "to": 1
+        },
+        {
+          "key": "card1",
+          "from": 0,
+          "to": 1
+        },
+        {
+          "key": "card6",
+          "from": -1,
+          "to": -1,
+          "picked": [
+            0,
+            1
+          ]
+        },
+        {
+          "key": "card3",
+          "from": 1,
+          "to": 2
+        },
+        {
+          "key": "card5",
+          "from": -1,
+          "to": -1,
+          "picked": [
+            0,
+            1,
+            2
+          ]
+        },
+        {
+          "key": "card8",
+          "from": 0,
+          "to": 1
+        }
+      ],
+      "loopOrder": [
+        {
+          "key": "ga:artifact",
+          "ga": "artifact",
+          "artName": "葫芦神器",
+          "artType": "special",
+          "artBody": "small",
+          "artDsl": "click:神器_初始化_神器位置;click:神器_初始化_葫芦小体型"
+        },
+        {
+          "key": "ga:wave",
+          "ga": "wave",
+          "dsl": "click:下一波"
+        }
+      ],
+      "endOrder": [],
+      "waitAfter": {},
+      "endType": "detect",
+      "endPostDelay": 15000,
+      "endLoopCount": 3,
+      "endAfterAction": "sub",
+      "endSettleMs": 15000,
+      "endSubAction": "loop",
+      "bossSlotModes": {},
+      "bossSlotOrder": [],
+      "bossLoopOrder": [],
+      "bossEndOrder": [],
+      "bossEndAfterAction": null,
+      "bossEndSubAction": null,
+      "bossEndSettleMs": null,
+      "autoWave": null,
+      "zombieSpeed": null,
+      "battleWaitMs": 0,
+      "battle_wait_ms": 0,
+      "bossWaitAfter": {},
+      "supplyPicks": [
+        {
+          "id": "all",
+          "img": "全部植物.png",
+          "name": "全部植物"
+        },
+        {
+          "id": "orange",
+          "img": "橙色植物.png",
+          "name": "橙色植物"
+        },
+        {
+          "id": "purple",
+          "img": "紫色植物.png",
+          "name": "紫色植物"
+        },
+        {
+          "id": "blue",
+          "img": "蓝色植物.png",
+          "name": "蓝色植物"
+        },
+        {
+          "id": "green",
+          "img": "绿色植物.png",
+          "name": "绿色植物"
+        }
+      ],
+      "boardEarly": [
+        [
+          [],
+          [
+            {
+              "col": 2,
+              "id": "card1",
+              "label": "伏僵塔黄",
+              "mode": "once",
+              "ord": 10,
+              "plant": {
+                "img": "static/plant/rheumnobile.webp",
+                "name": "伏僵塔黄",
+                "rare": 4
+              },
+              "row": 1,
+              "seq": 1,
+              "type": "plant"
+            }
+          ],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          []
+        ],
+        [
+          [],
+          [],
+          [
+            {
+              "col": 3,
+              "id": "card6",
+              "label": "粉丝心叶兰",
+              "mode": "once",
+              "ord": 13,
+              "plant": {
+                "img": "static/plant/hoyacordata.webp",
+                "name": "粉丝心叶兰",
+                "rare": 4
+              },
+              "row": 2,
+              "seq": 1,
+              "type": "plant"
+            }
+          ],
+          [
+            {
+              "col": 4,
+              "id": "card3",
+              "label": "超级机枪射手",
+              "mode": "once",
+              "ord": 14,
+              "plant": {
+                "img": "static/plant/megagatling.webp",
+                "name": "超级机枪射手",
+                "rare": 4
+              },
+              "row": 2,
+              "seq": 3,
+              "type": "plant"
+            }
+          ],
+          [],
+          [],
+          [],
+          [],
+          []
+        ],
+        [
+          [
+            {
+              "col": 1,
+              "id": "card2",
+              "label": "电鳗香蕉",
+              "mode": "once",
+              "ord": 4,
+              "plant": {
+                "img": "static/plant/electricpeel.webp",
+                "name": "电鳗香蕉",
+                "rare": 4
+              },
+              "row": 3,
+              "seq": 1,
+              "type": "plant"
+            }
+          ],
+          [
+            {
+              "col": 2,
+              "id": "card2",
+              "label": "电鳗香蕉",
+              "mode": "once",
+              "ord": 5,
+              "plant": {
+                "img": "static/plant/electricpeel.webp",
+                "name": "电鳗香蕉",
+                "rare": 4
+              },
+              "row": 3,
+              "seq": 2,
+              "type": "plant"
+            },
+            {
+              "col": 2,
+              "id": "card5",
+              "label": "瓷砖萝卜",
+              "mode": "once",
+              "ord": 16,
+              "plant": {
+                "img": "static/plant/powerplant.webp",
+                "name": "瓷砖萝卜",
+                "rare": 4
+              },
+              "row": 3,
+              "seq": 1,
+              "type": "plant"
+            }
+          ],
+          [
+            {
+              "col": 3,
+              "id": "card5",
+              "label": "瓷砖萝卜",
+              "mode": "once",
+              "ord": 17,
+              "plant": {
+                "img": "static/plant/powerplant.webp",
+                "name": "瓷砖萝卜",
+                "rare": 4
+              },
+              "row": 3,
+              "seq": 2,
+              "type": "plant"
+            },
+            {
+              "col": 3,
+              "id": "card8",
+              "label": "太极木槿",
+              "mode": "once",
+              "ord": 19,
+              "plant": {
+                "img": "static/plant/peonychi.webp",
+                "name": "太极木槿",
+                "rare": 4
+              },
+              "row": 3,
+              "seq": 1,
+              "type": "plant"
+            }
+          ],
+          [
+            {
+              "col": 4,
+              "id": "card2",
+              "label": "电鳗香蕉",
+              "mode": "once",
+              "ord": 6,
+              "plant": {
+                "img": "static/plant/electricpeel.webp",
+                "name": "电鳗香蕉",
+                "rare": 4
+              },
+              "row": 3,
+              "seq": 3,
+              "type": "plant"
+            }
+          ],
+          [],
+          [],
+          [],
+          [],
+          []
+        ],
+        [
+          [
+            {
+              "col": 1,
+              "id": "card6",
+              "label": "粉丝心叶兰",
+              "mode": "once",
+              "ord": 15,
+              "plant": {
+                "img": "static/plant/hoyacordata.webp",
+                "name": "粉丝心叶兰",
+                "rare": 4
+              },
+              "row": 4,
+              "seq": 2,
+              "type": "plant"
+            }
+          ],
+          [
+            {
+              "col": 2,
+              "id": "card3",
+              "label": "超级机枪射手",
+              "mode": "once",
+              "ord": 8,
+              "plant": {
+                "img": "static/plant/megagatling.webp",
+                "name": "超级机枪射手",
+                "rare": 4
+              },
+              "row": 4,
+              "seq": 2,
+              "type": "plant"
+            }
+          ],
+          [
+            {
+              "col": 3,
+              "id": "card7",
+              "label": "球果训练家",
+              "mode": "once",
+              "ord": 9,
+              "plant": {
+                "img": "static/plant/animnuts.webp",
+                "name": "球果训练家",
+                "rare": 4
+              },
+              "row": 4,
+              "seq": 1,
+              "type": "plant"
+            },
+            {
+              "col": 3,
+              "id": "card5",
+              "label": "瓷砖萝卜",
+              "mode": "once",
+              "ord": 18,
+              "plant": {
+                "img": "static/plant/powerplant.webp",
+                "name": "瓷砖萝卜",
+                "rare": 4
+              },
+              "row": 4,
+              "seq": 3,
+              "type": "plant"
+            }
+          ],
+          [],
+          [],
+          [],
+          [],
+          [],
+          []
+        ],
+        [
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          []
+        ]
+      ],
+      "boardLate": [
+        [
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          []
+        ],
+        [
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          []
+        ],
+        [
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          []
+        ],
+        [
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          []
+        ],
+        [
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          []
+        ]
+      ],
+      "pre_battle": [],
+      "pick_favorite": false,
+      "pick_tiers": {},
+      "non_boss": {
+        "plant": [
+          {
+            "slot": "1",
+            "cells": [
+              "格子2_1"
+            ]
+          },
+          {
+            "slot": "2",
+            "cells": [
+              "格子1_3",
+              "格子2_3",
+              "格子4_3"
+            ]
+          },
+          {
+            "slot": "3",
+            "cells": [
+              "格子4_2",
+              "格子2_4"
+            ]
+          },
+          {
+            "slot": "5",
+            "cells": [
+              "格子2_3",
+              "格子3_3",
+              "格子3_4"
+            ]
+          },
+          {
+            "slot": "6",
+            "cells": [
+              "格子3_2",
+              "格子1_4"
+            ]
+          },
+          {
+            "slot": "7",
+            "cells": [
+              "格子3_4"
+            ]
+          },
+          {
+            "slot": "8",
+            "cells": [
+              "格子3_3"
+            ]
+          }
+        ],
+        "feed": [],
+        "shovel": [],
+        "wave": false,
+        "auto_wave": null,
+        "zombie_speed": null,
+        "once_chain": [
+          {
+            "key": "ga:form",
+            "slot": 7,
+            "type": "action",
+            "action": "form",
+            "label": "切换形态",
+            "mode": "once",
+            "cells": [],
+            "times": 2,
+            "dslTemplate": "click:槽{slot}切换形态",
+            "repeatParam": "times"
+          },
+          {
+            "key": "card2",
+            "slot": 2,
+            "type": "plant",
+            "label": "电鳗香蕉",
+            "mode": "once",
+            "cells": [
+              "格子1_3",
+              "格子2_3",
+              "格子4_3"
+            ]
+          },
+          {
+            "key": "card3",
+            "slot": 3,
+            "type": "plant",
+            "label": "超级机枪射手",
+            "mode": "once",
+            "cells": [
+              "格子2_4"
+            ]
+          },
+          {
+            "key": "card7",
+            "slot": 7,
+            "type": "plant",
+            "label": "球果训练家",
+            "mode": "once",
+            "cells": [
+              "格子3_4"
+            ]
+          },
+          {
+            "key": "card1",
+            "slot": 1,
+            "type": "plant",
+            "label": "伏僵塔黄",
+            "mode": "once",
+            "cells": [
+              "格子2_1"
+            ]
+          },
+          {
+            "key": "card6",
+            "slot": 6,
+            "type": "plant",
+            "label": "粉丝心叶兰",
+            "mode": "once",
+            "cells": [
+              "格子3_2",
+              "格子1_4"
+            ]
+          },
+          {
+            "key": "card3",
+            "slot": 3,
+            "type": "plant",
+            "label": "超级机枪射手",
+            "mode": "once",
+            "cells": [
+              "格子4_2"
+            ]
+          },
+          {
+            "key": "card5",
+            "slot": 5,
+            "type": "plant",
+            "label": "瓷砖萝卜",
+            "mode": "once",
+            "cells": [
+              "格子2_3",
+              "格子3_3",
+              "格子3_4"
+            ]
+          },
+          {
+            "key": "card8",
+            "slot": 8,
+            "type": "plant",
+            "label": "太极木槿",
+            "mode": "once",
+            "cells": [
+              "格子3_3"
+            ]
+          }
+        ],
+        "loop_chain": [
+          {
+            "key": "ga:artifact",
+            "slot": null,
+            "type": "action",
+            "action": "artifact",
+            "label": "使用神器",
+            "mode": "loop",
+            "cells": [],
+            "artName": "葫芦神器",
+            "artType": "special",
+            "artBody": "small",
+            "artDsl": "click:神器_初始化_神器位置;click:神器_初始化_葫芦小体型"
+          },
+          {
+            "key": "ga:wave",
+            "slot": null,
+            "type": "action",
+            "action": "wave",
+            "label": "点波",
+            "mode": "loop",
+            "cells": [],
+            "dsl": "click:下一波"
+          }
+        ],
+        "end_chain": [],
+        "sequence": [
+          {
+            "slot": 2,
+            "order": 1,
+            "type": "plant",
+            "label": "电鳗香蕉",
+            "cell": "格子1_3",
+            "mode": "once"
+          },
+          {
+            "slot": 2,
+            "order": 2,
+            "type": "plant",
+            "label": "电鳗香蕉",
+            "cell": "格子2_3",
+            "mode": "once"
+          },
+          {
+            "slot": 2,
+            "order": 3,
+            "type": "plant",
+            "label": "电鳗香蕉",
+            "cell": "格子4_3",
+            "mode": "once"
+          },
+          {
+            "slot": 3,
+            "order": 1,
+            "type": "plant",
+            "label": "超级机枪射手",
+            "cell": "格子2_4",
+            "mode": "once"
+          },
+          {
+            "slot": 7,
+            "order": 1,
+            "type": "plant",
+            "label": "球果训练家",
+            "cell": "格子3_4",
+            "mode": "once"
+          },
+          {
+            "slot": 1,
+            "order": 1,
+            "type": "plant",
+            "label": "伏僵塔黄",
+            "cell": "格子2_1",
+            "mode": "once"
+          },
+          {
+            "slot": 6,
+            "order": 1,
+            "type": "plant",
+            "label": "粉丝心叶兰",
+            "cell": "格子3_2",
+            "mode": "once"
+          },
+          {
+            "slot": 6,
+            "order": 2,
+            "type": "plant",
+            "label": "粉丝心叶兰",
+            "cell": "格子1_4",
+            "mode": "once"
+          },
+          {
+            "slot": 3,
+            "order": 1,
+            "type": "plant",
+            "label": "超级机枪射手",
+            "cell": "格子4_2",
+            "mode": "once"
+          },
+          {
+            "slot": 5,
+            "order": 1,
+            "type": "plant",
+            "label": "瓷砖萝卜",
+            "cell": "格子2_3",
+            "mode": "once"
+          },
+          {
+            "slot": 5,
+            "order": 2,
+            "type": "plant",
+            "label": "瓷砖萝卜",
+            "cell": "格子3_3",
+            "mode": "once"
+          },
+          {
+            "slot": 5,
+            "order": 3,
+            "type": "plant",
+            "label": "瓷砖萝卜",
+            "cell": "格子3_4",
+            "mode": "once"
+          },
+          {
+            "slot": 8,
+            "order": 1,
+            "type": "plant",
+            "label": "太极木槿",
+            "cell": "格子3_3",
+            "mode": "once"
+          }
+        ]
+      },
+      "boss": {
+        "plant": [],
+        "feed": [],
+        "shovel": [],
+        "wave": false,
+        "once_chain": [],
+        "loop_chain": [],
+        "end_chain": [],
+        "sequence": []
+      }
+    },
+    {
+      "from_level": 2,
+      "to_level": 3,
+      "label": "",
+      "colorIdx": 1,
+      "iconMode": "auto",
+      "iconPlant": "",
+      "levels": [
+        2
+      ],
+      "cover": {
+        "picks": [
+          2
+        ]
+      },
+      "lineup": {
+        "plants": [
+          "电能豌豆",
+          "豌豆藤蔓",
+          "瓷砖萝卜",
+          "守卫菇",
+          "牛蒡击球手",
+          "黄金蓓蕾"
+        ],
+        "deck": null,
+        "artifact": "葫芦神器"
+      },
+      "boss_lineup": {
+        "plants": [
+          "电能豌豆",
+          "豌豆藤蔓",
+          "瓷砖萝卜",
+          "守卫菇",
+          "牛蒡击球手",
+          "黄金蓓蕾"
+        ],
+        "deck": null,
+        "artifact": "葫芦神器"
+      },
+      "slots": {
+        "1": "电能豌豆",
+        "2": "豌豆藤蔓",
+        "3": "瓷砖萝卜",
+        "4": "守卫菇",
+        "5": "牛蒡击球手",
+        "6": "黄金蓓蕾",
+        "7": "",
+        "8": ""
+      },
+      "squad": null,
+      "boss_squad": null,
+      "bossLineupMode": "",
+      "bossDeckNo": 1,
+      "bossSlots": {},
+      "artifact": "葫芦神器",
+      "artifact_en": "artifact_calabash",
+      "artifact_body": "small",
+      "bossArtifact": null,
+      "boss_artifact_en": "artifact_calabash",
+      "boss_artifact_body": null,
+      "artifact_verify": [
+        "将全场指定体型僵尸吸入葫芦中秒杀"
+      ],
+      "boss_artifact_verify": [
+        "将全场指定体型僵尸吸入葫芦中秒杀"
+      ],
+      "fail_after": "stop",
+      "on_restart": {
+        "count": 0,
+        "to": 0
+      },
+      "slotModes": {
+        "artifactswipe": "once",
+        "card1": "once",
+        "card2": "once",
+        "card3": "once",
+        "card4": "once",
+        "feed": "once",
+        "shovel": "once",
+        "skill": "once",
+        "tapcell": "once",
+        "card5": "once",
+        "card6": "once",
+        "card7": "once",
+        "card8": "once"
+      },
+      "slotOrder": [
+        {
+          "key": "card6",
+          "from": -1,
+          "to": -1,
+          "picked": [
+            0,
+            1,
+            2
+          ]
+        },
+        {
+          "key": "ga:wait",
+          "ga": "wait",
+          "ms": 1000
+        },
+        {
+          "key": "card1",
+          "from": -1,
+          "to": -1,
+          "picked": [
+            0,
+            1
+          ]
+        },
+        {
+          "key": "card2",
+          "from": 0,
+          "to": 1
+        },
+        {
+          "key": "card4",
+          "from": -1,
+          "to": -1,
+          "picked": [
+            0,
+            1,
+            2
+          ]
+        },
+        {
+          "key": "feed",
+          "from": 0,
+          "to": 1
+        },
+        {
+          "key": "card5",
+          "from": 0,
+          "to": 1
+        },
+        {
+          "key": "ga:bean",
+          "ga": "bean",
+          "ms": 300,
+          "dsl": "multi:(1阳光起始点,1阳光终点,100;2阳光起始点,2阳光终点,100;3阳光起始点,3阳光终点,100;4阳光起始点,4阳光终点,100;5阳光起始点,5阳光终点,100)"
+        },
+        {
+          "key": "ga:bean",
+          "ga": "bean",
+          "ms": 300,
+          "dsl": "multi:(1阳光起始点,1阳光终点,100;2阳光起始点,2阳光终点,100;3阳光起始点,3阳光终点,100;4阳光起始点,4阳光终点,100;5阳光起始点,5阳光终点,100)"
+        },
+        {
+          "key": "ga:custom",
+          "ga": "custom",
+          "ms": 300,
+          "dslTemplate": {
+            "click": "click:{from}",
+            "swipe": "swipe:{from},{to},{ms}",
+            "hold": "swipe:{from},{from},{ms}"
+          },
+          "dslPick": "act",
+          "act": "multi",
+          "pairs": [
+            [
+              "种植物_初始化_格子1_1",
+              "种植物_初始化_格子1_5"
+            ],
+            [
+              "种植物_初始化_格子2_1",
+              "种植物_初始化_格子2_5"
+            ],
+            [
+              "种植物_初始化_格子3_1",
+              "种植物_初始化_格子3_5"
+            ],
+            [
+              "种植物_初始化_格子4_1",
+              "种植物_初始化_格子4_5"
+            ],
+            [
+              "种植物_初始化_格子5_1",
+              "种植物_初始化_格子5_5"
+            ]
+          ]
+        },
+        {
+          "key": "ga:wave",
+          "ga": "wave",
+          "dsl": "click:下一波"
+        }
+      ],
+      "loopOrder": [
+        {
+          "key": "ga:artifact",
+          "ga": "artifact",
+          "artName": "葫芦神器",
+          "artType": "special",
+          "artBody": "small",
+          "artDsl": "click:神器_初始化_神器位置;click:神器_初始化_葫芦小体型"
+        },
+        {
+          "key": "ga:wave",
+          "ga": "wave",
+          "dsl": "click:下一波"
+        }
+      ],
+      "endOrder": [],
+      "waitAfter": {},
+      "endType": "detect",
+      "endPostDelay": 15000,
+      "endLoopCount": 3,
+      "endAfterAction": "sub",
+      "endSettleMs": 15000,
+      "endSubAction": "loop",
+      "bossSlotModes": {},
+      "bossSlotOrder": null,
+      "bossLoopOrder": null,
+      "bossEndOrder": null,
+      "bossEndAfterAction": null,
+      "bossEndSubAction": null,
+      "bossEndSettleMs": null,
+      "autoWave": null,
+      "zombieSpeed": null,
+      "battleWaitMs": 0,
+      "battle_wait_ms": 0,
+      "bossWaitAfter": {},
+      "supplyPicks": [
+        {
+          "id": "all",
+          "img": "全部植物.png",
+          "name": "全部植物"
+        },
+        {
+          "id": "orange",
+          "img": "橙色植物.png",
+          "name": "橙色植物"
+        },
+        {
+          "id": "purple",
+          "img": "紫色植物.png",
+          "name": "紫色植物"
+        },
+        {
+          "id": "blue",
+          "img": "蓝色植物.png",
+          "name": "蓝色植物"
+        },
+        {
+          "id": "green",
+          "img": "绿色植物.png",
+          "name": "绿色植物"
+        }
+      ],
+      "boardEarly": [
+        [
+          [],
+          [],
+          [],
+          [],
+          [
+            {
+              "col": 5,
+              "id": "card4",
+              "label": "守卫菇",
+              "mode": "once",
+              "ord": 23,
+              "plant": {
+                "img": "static/plant/guardshroom.webp",
+                "name": "守卫菇",
+                "rare": 4
+              },
+              "row": 1,
+              "seq": 2,
+              "type": "plant"
+            }
+          ],
+          [],
+          [],
+          [],
+          []
+        ],
+        [
+          [],
+          [
+            {
+              "col": 2,
+              "id": "card4",
+              "label": "守卫菇",
+              "mode": "once",
+              "ord": 22,
+              "plant": {
+                "img": "static/plant/guardshroom.webp",
+                "name": "守卫菇",
+                "rare": 4
+              },
+              "row": 2,
+              "seq": 1,
+              "type": "plant"
+            },
+            {
+              "col": 2,
+              "id": "feed",
+              "label": "喂豆",
+              "mode": "once",
+              "ord": 25,
+              "row": 2,
+              "seq": 1,
+              "type": "feed"
+            }
+          ],
+          [],
+          [
+            {
+              "col": 4,
+              "id": "card1",
+              "label": "电能豌豆",
+              "mode": "once",
+              "ord": 28,
+              "plant": {
+                "img": "static/plant/electricpeashooter.webp",
+                "name": "电能豌豆",
+                "rare": 4
+              },
+              "row": 2,
+              "seq": 2,
+              "type": "plant"
+            }
+          ],
+          [],
+          [],
+          [],
+          [],
+          []
+        ],
+        [
+          [],
+          [],
+          [
+            {
+              "col": 3,
+              "id": "card2",
+              "label": "豌豆藤蔓",
+              "mode": "once",
+              "ord": 21,
+              "plant": {
+                "img": "static/plant/peavine.webp",
+                "name": "豌豆藤蔓",
+                "rare": 4
+              },
+              "row": 3,
+              "seq": 1,
+              "type": "plant"
+            }
+          ],
+          [],
+          [
+            {
+              "col": 5,
+              "id": "card5",
+              "label": "牛蒡击球手",
+              "mode": "once",
+              "ord": 29,
+              "plant": {
+                "img": "static/plant/burdockbatter.webp",
+                "name": "牛蒡击球手",
+                "rare": 4
+              },
+              "row": 3,
+              "seq": 1,
+              "type": "plant"
+            }
+          ],
+          [],
+          [],
+          [],
+          []
+        ],
+        [
+          [],
+          [
+            {
+              "col": 2,
+              "id": "card1",
+              "label": "电能豌豆",
+              "mode": "once",
+              "ord": 19,
+              "plant": {
+                "img": "static/plant/electricpeashooter.webp",
+                "name": "电能豌豆",
+                "rare": 4
+              },
+              "row": 4,
+              "seq": 1,
+              "type": "plant"
+            }
+          ],
+          [],
+          [],
+          [
+            {
+              "col": 5,
+              "id": "card4",
+              "label": "守卫菇",
+              "mode": "once",
+              "ord": 24,
+              "plant": {
+                "img": "static/plant/guardshroom.webp",
+                "name": "守卫菇",
+                "rare": 4
+              },
+              "row": 4,
+              "seq": 3,
+              "type": "plant"
+            }
+          ],
+          [],
+          [],
+          [],
+          []
+        ],
+        [
+          [],
+          [
+            {
+              "id": "card6",
+              "label": "黄金蓓蕾",
+              "type": "plant",
+              "mode": "once",
+              "col": 2,
+              "row": 5,
+              "seq": 2,
+              "plant": {
+                "name": "黄金蓓蕾",
+                "img": "static/plant/goldbloom.webp",
+                "rare": 0
+              },
+              "ord": 31
+            }
+          ],
+          [
+            {
+              "id": "card6",
+              "label": "黄金蓓蕾",
+              "type": "plant",
+              "mode": "once",
+              "col": 3,
+              "row": 5,
+              "seq": 3,
+              "plant": {
+                "name": "黄金蓓蕾",
+                "img": "static/plant/goldbloom.webp",
+                "rare": 0
+              },
+              "ord": 32
+            }
+          ],
+          [
+            {
+              "id": "card6",
+              "label": "黄金蓓蕾",
+              "type": "plant",
+              "mode": "once",
+              "col": 4,
+              "row": 5,
+              "seq": 4,
+              "plant": {
+                "name": "黄金蓓蕾",
+                "img": "static/plant/goldbloom.webp",
+                "rare": 0
+              },
+              "ord": 33
+            }
+          ],
+          [],
+          [],
+          [],
+          [],
+          []
+        ]
+      ],
+      "boardLate": [
+        [
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          []
+        ],
+        [
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          []
+        ],
+        [
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          []
+        ],
+        [
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          []
+        ],
+        [
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          []
+        ]
+      ],
+      "pre_battle": [],
+      "pick_favorite": false,
+      "pick_tiers": {},
+      "non_boss": {
+        "plant": [
+          {
+            "slot": "1",
+            "cells": [
+              "格子4_2",
+              "格子2_4"
+            ]
+          },
+          {
+            "slot": "2",
+            "cells": [
+              "格子3_3"
+            ]
+          },
+          {
+            "slot": "4",
+            "cells": [
+              "格子5_1",
+              "格子2_2",
+              "格子5_4"
+            ]
+          },
+          {
+            "slot": "5",
+            "cells": [
+              "格子5_3"
+            ]
+          },
+          {
+            "slot": "6",
+            "cells": [
+              "格子2_5",
+              "格子3_5",
+              "格子4_5"
+            ]
+          }
+        ],
+        "feed": [
+          "格子2_2"
+        ],
+        "shovel": [],
+        "wave": false,
+        "auto_wave": null,
+        "zombie_speed": null,
+        "once_chain": [
+          {
+            "key": "card6",
+            "slot": 6,
+            "type": "plant",
+            "label": "黄金蓓蕾",
+            "mode": "once",
+            "cells": [
+              "格子2_5",
+              "格子3_5",
+              "格子4_5"
+            ]
+          },
+          {
+            "key": "ga:wait",
+            "slot": null,
+            "type": "action",
+            "action": "wait",
+            "label": "等待",
+            "mode": "once",
+            "cells": [],
+            "ms": 1000
+          },
+          {
+            "key": "card1",
+            "slot": 1,
+            "type": "plant",
+            "label": "电能豌豆",
+            "mode": "once",
+            "cells": [
+              "格子2_4",
+              "格子4_2"
+            ]
+          },
+          {
+            "key": "card2",
+            "slot": 2,
+            "type": "plant",
+            "label": "豌豆藤蔓",
+            "mode": "once",
+            "cells": [
+              "格子3_3"
+            ]
+          },
+          {
+            "key": "card4",
+            "slot": 4,
+            "type": "plant",
+            "label": "守卫菇",
+            "mode": "once",
+            "cells": [
+              "格子2_2",
+              "格子5_1",
+              "格子5_4"
+            ]
+          },
+          {
+            "key": "feed",
+            "slot": null,
+            "type": "feed",
+            "label": "喂豆",
+            "mode": "once",
+            "cells": [
+              "格子2_2"
+            ],
+            "dslTemplate": "swipe:{src},{dst},{ms}"
+          },
+          {
+            "key": "card5",
+            "slot": 5,
+            "type": "plant",
+            "label": "牛蒡击球手",
+            "mode": "once",
+            "cells": [
+              "格子5_3"
+            ]
+          },
+          {
+            "key": "ga:bean",
+            "slot": null,
+            "type": "action",
+            "action": "bean",
+            "label": "捡豆",
+            "mode": "once",
+            "cells": [],
+            "ms": 300,
+            "dsl": "multi:(1阳光起始点,1阳光终点,100;2阳光起始点,2阳光终点,100;3阳光起始点,3阳光终点,100;4阳光起始点,4阳光终点,100;5阳光起始点,5阳光终点,100)"
+          },
+          {
+            "key": "ga:bean",
+            "slot": null,
+            "type": "action",
+            "action": "bean",
+            "label": "捡豆",
+            "mode": "once",
+            "cells": [],
+            "ms": 300,
+            "dsl": "multi:(1阳光起始点,1阳光终点,100;2阳光起始点,2阳光终点,100;3阳光起始点,3阳光终点,100;4阳光起始点,4阳光终点,100;5阳光起始点,5阳光终点,100)"
+          },
+          {
+            "key": "ga:custom",
+            "slot": null,
+            "type": "action",
+            "action": "custom",
+            "label": "自定义动作",
+            "mode": "once",
+            "cells": [],
+            "act": "multi",
+            "pairs": [
+              [
+                "种植物_初始化_格子1_1",
+                "种植物_初始化_格子1_5"
+              ],
+              [
+                "种植物_初始化_格子2_1",
+                "种植物_初始化_格子2_5"
+              ],
+              [
+                "种植物_初始化_格子3_1",
+                "种植物_初始化_格子3_5"
+              ],
+              [
+                "种植物_初始化_格子4_1",
+                "种植物_初始化_格子4_5"
+              ],
+              [
+                "种植物_初始化_格子5_1",
+                "种植物_初始化_格子5_5"
+              ]
+            ],
+            "ms": 300,
+            "dslTemplate": {
+              "click": "click:{from}",
+              "swipe": "swipe:{from},{to},{ms}",
+              "hold": "swipe:{from},{from},{ms}"
+            },
+            "dslPick": "act"
+          },
+          {
+            "key": "ga:wave",
+            "slot": null,
+            "type": "action",
+            "action": "wave",
+            "label": "点波",
+            "mode": "once",
+            "cells": [],
+            "dsl": "click:下一波"
+          }
+        ],
+        "loop_chain": [
+          {
+            "key": "ga:artifact",
+            "slot": null,
+            "type": "action",
+            "action": "artifact",
+            "label": "使用神器",
+            "mode": "loop",
+            "cells": [],
+            "artName": "葫芦神器",
+            "artType": "special",
+            "artBody": "small",
+            "artDsl": "click:神器_初始化_神器位置;click:神器_初始化_葫芦小体型"
+          },
+          {
+            "key": "ga:wave",
+            "slot": null,
+            "type": "action",
+            "action": "wave",
+            "label": "点波",
+            "mode": "loop",
+            "cells": [],
+            "dsl": "click:下一波"
+          }
+        ],
+        "end_chain": [],
+        "sequence": [
+          {
+            "slot": 6,
+            "order": 1,
+            "type": "plant",
+            "label": "黄金蓓蕾",
+            "cell": "格子2_5",
+            "mode": "once"
+          },
+          {
+            "slot": 6,
+            "order": 2,
+            "type": "plant",
+            "label": "黄金蓓蕾",
+            "cell": "格子3_5",
+            "mode": "once"
+          },
+          {
+            "slot": 6,
+            "order": 3,
+            "type": "plant",
+            "label": "黄金蓓蕾",
+            "cell": "格子4_5",
+            "mode": "once"
+          },
+          {
+            "slot": 1,
+            "order": 1,
+            "type": "plant",
+            "label": "电能豌豆",
+            "cell": "格子2_4",
+            "mode": "once"
+          },
+          {
+            "slot": 1,
+            "order": 2,
+            "type": "plant",
+            "label": "电能豌豆",
+            "cell": "格子4_2",
+            "mode": "once"
+          },
+          {
+            "slot": 2,
+            "order": 1,
+            "type": "plant",
+            "label": "豌豆藤蔓",
+            "cell": "格子3_3",
+            "mode": "once"
+          },
+          {
+            "slot": 4,
+            "order": 1,
+            "type": "plant",
+            "label": "守卫菇",
+            "cell": "格子2_2",
+            "mode": "once"
+          },
+          {
+            "slot": 4,
+            "order": 2,
+            "type": "plant",
+            "label": "守卫菇",
+            "cell": "格子5_1",
+            "mode": "once"
+          },
+          {
+            "slot": 4,
+            "order": 3,
+            "type": "plant",
+            "label": "守卫菇",
+            "cell": "格子5_4",
+            "mode": "once"
+          },
+          {
+            "slot": null,
+            "order": 1,
+            "type": "feed",
+            "label": "喂豆",
+            "cell": "格子2_2",
+            "mode": "once"
+          },
+          {
+            "slot": 5,
+            "order": 1,
+            "type": "plant",
+            "label": "牛蒡击球手",
+            "cell": "格子5_3",
+            "mode": "once"
+          }
+        ]
+      },
+      "boss": {
+        "plant": [],
+        "feed": [],
+        "shovel": [],
+        "wave": false,
+        "once_chain": [],
+        "loop_chain": [],
+        "end_chain": [],
+        "sequence": []
+      }
+    },
+    {
+      "from_level": 3,
+      "to_level": 4,
+      "label": "",
+      "colorIdx": 7,
+      "iconMode": "auto",
+      "iconPlant": "",
+      "levels": [
+        3
+      ],
+      "cover": {
+        "picks": [
+          3
+        ]
+      },
+      "lineup": {
+        "plants": [
+          "能量花",
+          "瓷砖萝卜"
+        ],
+        "deck": null,
+        "artifact": "葫芦神器"
+      },
+      "boss_lineup": {
+        "plants": [
+          "能量花",
+          "瓷砖萝卜"
+        ],
+        "deck": null,
+        "artifact": "葫芦神器"
+      },
+      "slots": {
+        "1": "能量花",
+        "2": "瓷砖萝卜",
+        "3": "",
+        "4": "",
+        "5": "",
+        "6": "",
+        "7": "",
+        "8": ""
+      },
+      "squad": null,
+      "boss_squad": null,
+      "bossLineupMode": "",
+      "bossDeckNo": 1,
+      "bossSlots": {},
+      "artifact": "葫芦神器",
+      "artifact_en": "artifact_calabash",
+      "artifact_body": "big",
+      "bossArtifact": null,
+      "boss_artifact_en": "artifact_calabash",
+      "boss_artifact_body": null,
+      "artifact_verify": [
+        "将全场指定体型僵尸吸入葫芦中秒杀"
+      ],
+      "boss_artifact_verify": [
+        "将全场指定体型僵尸吸入葫芦中秒杀"
+      ],
+      "fail_after": "stop",
+      "on_restart": {
+        "count": 0,
+        "to": 0
+      },
+      "slotModes": {
+        "artifactswipe": "once",
+        "card1": "once",
+        "card2": "once",
+        "card3": "once",
+        "card4": "once",
+        "card5": "once",
+        "card6": "once",
+        "card7": "once",
+        "card8": "once",
+        "feed": "once",
+        "shovel": "once",
+        "skill": "once",
+        "tapcell": "once"
+      },
+      "slotOrder": [
+        {
+          "key": "feed",
+          "from": -1,
+          "to": -1,
+          "picked": [
+            0,
+            1
+          ]
+        },
+        {
+          "key": "card2",
+          "from": -1,
+          "to": -1,
+          "picked": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ]
+        },
+        {
+          "key": "card1",
+          "from": -1,
+          "to": -1,
+          "picked": [
+            0,
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "key": "ga:custom",
+          "ga": "custom",
+          "ms": 300,
+          "dslTemplate": {
+            "click": "click:{from}",
+            "hold": "swipe:{from},{from},{ms}",
+            "swipe": "swipe:{from},{to},{ms}"
+          },
+          "dslPick": "act",
+          "act": "multi",
+          "pairs": [
+            [
+              "种植物_初始化_格子1_1",
+              "种植物_初始化_格子1_5"
+            ],
+            [
+              "种植物_初始化_格子2_1",
+              "种植物_初始化_格子2_5"
+            ],
+            [
+              "种植物_初始化_格子3_1",
+              "种植物_初始化_格子3_5"
+            ],
+            [
+              "种植物_初始化_格子4_1",
+              "种植物_初始化_格子4_5"
+            ],
+            [
+              "种植物_初始化_格子5_1",
+              "种植物_初始化_格子5_5"
+            ]
+          ]
+        },
+        {
+          "key": "ga:custom",
+          "ga": "custom",
+          "ms": 300,
+          "dslTemplate": {
+            "click": "click:{from}",
+            "hold": "swipe:{from},{from},{ms}",
+            "swipe": "swipe:{from},{to},{ms}"
+          },
+          "dslPick": "act",
+          "act": "multi",
+          "pairs": [
+            [
+              "种植物_初始化_格子1_1",
+              "种植物_初始化_格子1_5"
+            ],
+            [
+              "种植物_初始化_格子2_1",
+              "种植物_初始化_格子2_5"
+            ],
+            [
+              "种植物_初始化_格子3_1",
+              "种植物_初始化_格子3_5"
+            ],
+            [
+              "种植物_初始化_格子4_1",
+              "种植物_初始化_格子4_5"
+            ],
+            [
+              "种植物_初始化_格子5_1",
+              "种植物_初始化_格子5_5"
+            ]
+          ]
+        }
+      ],
+      "loopOrder": [
+        {
+          "key": "feed",
+          "from": 0,
+          "to": 1
+        },
+        {
+          "key": "ga:artifact",
+          "ga": "artifact",
+          "artName": "葫芦神器",
+          "artType": "special",
+          "artBody": "big",
+          "artDsl": "click:神器_初始化_神器位置;click:神器_初始化_葫芦大体型"
+        },
+        {
+          "key": "ga:wait",
+          "ga": "wait",
+          "ms": 3000
+        },
+        {
+          "key": "ga:wave",
+          "ga": "wave",
+          "times": 60,
+          "dsl": "click:下一波"
+        }
+      ],
+      "endOrder": [
+        {
+          "key": "ga:wave",
+          "ga": "wave",
+          "dsl": "click:下一波"
+        }
+      ],
+      "waitAfter": {},
+      "endType": "loops",
+      "endPostDelay": 15000,
+      "endLoopCount": 1,
+      "endAfterAction": "restart",
+      "endSettleMs": 15000,
+      "endSubAction": "loop",
+      "bossSlotModes": {},
+      "bossSlotOrder": [],
+      "bossLoopOrder": [],
+      "bossEndOrder": [],
+      "bossEndAfterAction": null,
+      "bossEndSubAction": null,
+      "bossEndSettleMs": null,
+      "autoWave": null,
+      "zombieSpeed": null,
+      "battleWaitMs": 0,
+      "battle_wait_ms": 0,
+      "bossWaitAfter": {},
+      "supplyPicks": [
+        {
+          "id": "all",
+          "img": "全部植物.png",
+          "name": "全部植物"
+        },
+        {
+          "id": "orange",
+          "img": "橙色植物.png",
+          "name": "橙色植物"
+        },
+        {
+          "id": "purple",
+          "img": "紫色植物.png",
+          "name": "紫色植物"
+        },
+        {
+          "id": "blue",
+          "img": "蓝色植物.png",
+          "name": "蓝色植物"
+        },
+        {
+          "id": "green",
+          "img": "绿色植物.png",
+          "name": "绿色植物"
+        }
+      ],
+      "boardEarly": [
+        [
+          [],
+          [
+            {
+              "col": 2,
+              "id": "card2",
+              "label": "瓷砖萝卜",
+              "mode": "once",
+              "ord": 2,
+              "plant": {
+                "img": "static/plant/powerplant.webp",
+                "name": "瓷砖萝卜",
+                "rare": 4
+              },
+              "row": 1,
+              "seq": 1,
+              "type": "plant"
+            }
+          ],
+          [],
+          [],
+          [
+            {
+              "col": 5,
+              "id": "feed",
+              "label": "喂豆",
+              "mode": "once",
+              "ord": 10,
+              "row": 1,
+              "seq": 1,
+              "type": "feed"
+            }
+          ],
+          [],
+          [],
+          [],
+          []
+        ],
+        [
+          [],
+          [],
+          [
+            {
+              "col": 3,
+              "id": "card2",
+              "label": "瓷砖萝卜",
+              "mode": "once",
+              "ord": 3,
+              "plant": {
+                "img": "static/plant/powerplant.webp",
+                "name": "瓷砖萝卜",
+                "rare": 4
+              },
+              "row": 2,
+              "seq": 2,
+              "type": "plant"
+            }
+          ],
+          [],
+          [],
+          [],
+          [],
+          [],
+          []
+        ],
+        [
+          [
+            {
+              "col": 1,
+              "id": "card2",
+              "label": "瓷砖萝卜",
+              "mode": "once",
+              "ord": 4,
+              "plant": {
+                "img": "static/plant/powerplant.webp",
+                "name": "瓷砖萝卜",
+                "rare": 4
+              },
+              "row": 3,
+              "seq": 3,
+              "type": "plant"
+            }
+          ],
+          [],
+          [],
+          [
+            {
+              "col": 4,
+              "id": "card2",
+              "label": "瓷砖萝卜",
+              "mode": "once",
+              "ord": 5,
+              "plant": {
+                "img": "static/plant/powerplant.webp",
+                "name": "瓷砖萝卜",
+                "rare": 4
+              },
+              "row": 3,
+              "seq": 4,
+              "type": "plant"
+            }
+          ],
+          [
+            {
+              "col": 5,
+              "id": "card2",
+              "label": "瓷砖萝卜",
+              "mode": "once",
+              "ord": 6,
+              "plant": {
+                "img": "static/plant/powerplant.webp",
+                "name": "瓷砖萝卜",
+                "rare": 4
+              },
+              "row": 3,
+              "seq": 5,
+              "type": "plant"
+            }
+          ],
+          [],
+          [],
+          [],
+          []
+        ],
+        [
+          [],
+          [],
+          [
+            {
+              "col": 3,
+              "id": "feed",
+              "label": "喂豆",
+              "mode": "loop",
+              "ord": 1,
+              "row": 4,
+              "seq": 2,
+              "type": "feed"
+            }
+          ],
+          [],
+          [
+            {
+              "col": 5,
+              "id": "feed",
+              "label": "喂豆",
+              "mode": "once",
+              "ord": 11,
+              "row": 4,
+              "seq": 2,
+              "type": "feed"
+            }
+          ],
+          [],
+          [],
+          [],
+          []
+        ],
+        [
+          [
+            {
+              "col": 1,
+              "id": "card1",
+              "label": "能量花",
+              "mode": "once",
+              "ord": 0,
+              "plant": {
+                "img": "static/plant/powerlily.webp",
+                "name": "能量花",
+                "rare": 2
+              },
+              "row": 5,
+              "seq": 1,
+              "type": "plant"
+            }
+          ],
+          [
+            {
+              "col": 2,
+              "id": "card1",
+              "label": "能量花",
+              "mode": "once",
+              "ord": 7,
+              "plant": {
+                "img": "static/plant/powerlily.webp",
+                "name": "能量花",
+                "rare": 2
+              },
+              "row": 5,
+              "seq": 2,
+              "type": "plant"
+            }
+          ],
+          [
+            {
+              "col": 3,
+              "id": "card1",
+              "label": "能量花",
+              "mode": "once",
+              "ord": 8,
+              "plant": {
+                "img": "static/plant/powerlily.webp",
+                "name": "能量花",
+                "rare": 2
+              },
+              "row": 5,
+              "seq": 3,
+              "type": "plant"
+            }
+          ],
+          [
+            {
+              "col": 4,
+              "id": "card1",
+              "label": "能量花",
+              "mode": "once",
+              "ord": 9,
+              "plant": {
+                "img": "static/plant/powerlily.webp",
+                "name": "能量花",
+                "rare": 2
+              },
+              "row": 5,
+              "seq": 4,
+              "type": "plant"
+            }
+          ],
+          [],
+          [],
+          [],
+          [],
+          []
+        ]
+      ],
+      "boardLate": [
+        [
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          []
+        ],
+        [
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          []
+        ],
+        [
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          []
+        ],
+        [
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          []
+        ],
+        [
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          []
+        ]
+      ],
+      "pre_battle": [],
+      "pick_favorite": false,
+      "pick_tiers": {},
+      "non_boss": {
+        "plant": [
+          {
+            "slot": "1",
+            "cells": [
+              "格子1_5",
+              "格子2_5",
+              "格子3_5",
+              "格子4_5"
+            ]
+          },
+          {
+            "slot": "2",
+            "cells": [
+              "格子2_1",
+              "格子3_2",
+              "格子1_3",
+              "格子4_3",
+              "格子5_3"
+            ]
+          }
+        ],
+        "feed": [
+          "格子5_1",
+          "格子3_4",
+          "格子5_4"
+        ],
+        "shovel": [],
+        "wave": false,
+        "auto_wave": null,
+        "zombie_speed": null,
+        "once_chain": [
+          {
+            "key": "feed",
+            "slot": null,
+            "type": "feed",
+            "label": "喂豆",
+            "mode": "once",
+            "cells": [
+              "格子5_1",
+              "格子5_4"
+            ],
+            "dslTemplate": "swipe:{src},{dst},{ms}"
+          },
+          {
+            "key": "card2",
+            "slot": 2,
+            "type": "plant",
+            "label": "瓷砖萝卜",
+            "mode": "once",
+            "cells": [
+              "格子2_1",
+              "格子3_2",
+              "格子1_3",
+              "格子4_3",
+              "格子5_3"
+            ]
+          },
+          {
+            "key": "card1",
+            "slot": 1,
+            "type": "plant",
+            "label": "能量花",
+            "mode": "once",
+            "cells": [
+              "格子1_5",
+              "格子2_5",
+              "格子3_5",
+              "格子4_5"
+            ]
+          },
+          {
+            "key": "ga:custom",
+            "slot": null,
+            "type": "action",
+            "action": "custom",
+            "label": "自定义动作",
+            "mode": "once",
+            "cells": [],
+            "act": "multi",
+            "pairs": [
+              [
+                "种植物_初始化_格子1_1",
+                "种植物_初始化_格子1_5"
+              ],
+              [
+                "种植物_初始化_格子2_1",
+                "种植物_初始化_格子2_5"
+              ],
+              [
+                "种植物_初始化_格子3_1",
+                "种植物_初始化_格子3_5"
+              ],
+              [
+                "种植物_初始化_格子4_1",
+                "种植物_初始化_格子4_5"
+              ],
+              [
+                "种植物_初始化_格子5_1",
+                "种植物_初始化_格子5_5"
+              ]
+            ],
+            "ms": 300,
+            "dslTemplate": {
+              "click": "click:{from}",
+              "hold": "swipe:{from},{from},{ms}",
+              "swipe": "swipe:{from},{to},{ms}"
+            },
+            "dslPick": "act"
+          },
+          {
+            "key": "ga:custom",
+            "slot": null,
+            "type": "action",
+            "action": "custom",
+            "label": "自定义动作",
+            "mode": "once",
+            "cells": [],
+            "act": "multi",
+            "pairs": [
+              [
+                "种植物_初始化_格子1_1",
+                "种植物_初始化_格子1_5"
+              ],
+              [
+                "种植物_初始化_格子2_1",
+                "种植物_初始化_格子2_5"
+              ],
+              [
+                "种植物_初始化_格子3_1",
+                "种植物_初始化_格子3_5"
+              ],
+              [
+                "种植物_初始化_格子4_1",
+                "种植物_初始化_格子4_5"
+              ],
+              [
+                "种植物_初始化_格子5_1",
+                "种植物_初始化_格子5_5"
+              ]
+            ],
+            "ms": 300,
+            "dslTemplate": {
+              "click": "click:{from}",
+              "hold": "swipe:{from},{from},{ms}",
+              "swipe": "swipe:{from},{to},{ms}"
+            },
+            "dslPick": "act"
+          }
+        ],
+        "loop_chain": [
+          {
+            "key": "feed",
+            "slot": null,
+            "type": "feed",
+            "label": "喂豆",
+            "mode": "loop",
+            "cells": [
+              "格子3_4"
+            ],
+            "dslTemplate": "swipe:{src},{dst},{ms}"
+          },
+          {
+            "key": "ga:artifact",
+            "slot": null,
+            "type": "action",
+            "action": "artifact",
+            "label": "使用神器",
+            "mode": "loop",
+            "cells": [],
+            "artName": "葫芦神器",
+            "artType": "special",
+            "artBody": "big",
+            "artDsl": "click:神器_初始化_神器位置;click:神器_初始化_葫芦大体型"
+          },
+          {
+            "key": "ga:wait",
+            "slot": null,
+            "type": "action",
+            "action": "wait",
+            "label": "等待",
+            "mode": "loop",
+            "cells": [],
+            "ms": 3000
+          },
+          {
+            "key": "ga:wave",
+            "slot": null,
+            "type": "action",
+            "action": "wave",
+            "label": "点波",
+            "mode": "loop",
+            "cells": [],
+            "dsl": "click:下一波",
+            "times": 60
+          }
+        ],
+        "end_chain": [
+          {
+            "key": "ga:wave",
+            "slot": null,
+            "type": "action",
+            "action": "wave",
+            "label": "点波",
+            "mode": "end",
+            "cells": [],
+            "dsl": "click:下一波"
+          }
+        ],
+        "sequence": [
+          {
+            "slot": null,
+            "order": 1,
+            "type": "feed",
+            "label": "喂豆",
+            "cell": "格子5_1",
+            "mode": "once"
+          },
+          {
+            "slot": null,
+            "order": 2,
+            "type": "feed",
+            "label": "喂豆",
+            "cell": "格子5_4",
+            "mode": "once"
+          },
+          {
+            "slot": 2,
+            "order": 1,
+            "type": "plant",
+            "label": "瓷砖萝卜",
+            "cell": "格子2_1",
+            "mode": "once"
+          },
+          {
+            "slot": 2,
+            "order": 2,
+            "type": "plant",
+            "label": "瓷砖萝卜",
+            "cell": "格子3_2",
+            "mode": "once"
+          },
+          {
+            "slot": 2,
+            "order": 3,
+            "type": "plant",
+            "label": "瓷砖萝卜",
+            "cell": "格子1_3",
+            "mode": "once"
+          },
+          {
+            "slot": 2,
+            "order": 4,
+            "type": "plant",
+            "label": "瓷砖萝卜",
+            "cell": "格子4_3",
+            "mode": "once"
+          },
+          {
+            "slot": 2,
+            "order": 5,
+            "type": "plant",
+            "label": "瓷砖萝卜",
+            "cell": "格子5_3",
+            "mode": "once"
+          },
+          {
+            "slot": 1,
+            "order": 1,
+            "type": "plant",
+            "label": "能量花",
+            "cell": "格子1_5",
+            "mode": "once"
+          },
+          {
+            "slot": 1,
+            "order": 2,
+            "type": "plant",
+            "label": "能量花",
+            "cell": "格子2_5",
+            "mode": "once"
+          },
+          {
+            "slot": 1,
+            "order": 3,
+            "type": "plant",
+            "label": "能量花",
+            "cell": "格子3_5",
+            "mode": "once"
+          },
+          {
+            "slot": 1,
+            "order": 4,
+            "type": "plant",
+            "label": "能量花",
+            "cell": "格子4_5",
+            "mode": "once"
+          },
+          {
+            "slot": null,
+            "order": 1,
+            "type": "feed",
+            "label": "喂豆",
+            "cell": "格子3_4",
+            "mode": "loop"
+          }
+        ]
+      },
+      "boss": {
+        "plant": [],
+        "feed": [],
+        "shovel": [],
+        "wave": false,
+        "once_chain": [],
+        "loop_chain": [],
+        "end_chain": [],
+        "sequence": []
+      }
+    },
+    {
+      "from_level": 4,
+      "to_level": 35,
+      "label": "",
+      "colorIdx": 2,
+      "iconMode": "auto",
+      "iconPlant": "",
+      "levels": [
+        4,
+        6,
+        7,
+        8,
+        9,
+        11,
+        12,
+        13,
+        14,
+        16,
+        17,
+        18,
+        19,
+        21,
+        22,
+        23,
+        24,
+        26,
+        27,
+        28,
+        29,
+        31,
+        32,
+        33,
+        34
+      ],
+      "cover": {
+        "picks": [
+          4,
+          6,
+          7,
+          8,
+          9,
+          11,
+          12,
+          13,
+          14,
+          16,
+          17,
+          18,
+          19,
+          21,
+          22,
+          23,
+          24,
+          26,
+          27,
+          28,
+          29,
+          31,
+          32,
+          33,
+          34
+        ]
+      },
+      "lineup": {
+        "plants": [
+          "能量花",
+          "瓷砖萝卜",
+          "黄金蓓蕾"
+        ],
+        "deck": null,
+        "artifact": "葫芦神器"
+      },
+      "boss_lineup": {
+        "plants": [
+          "能量花",
+          "瓷砖萝卜",
+          "黄金蓓蕾"
+        ],
+        "deck": null,
+        "artifact": "葫芦神器"
+      },
+      "slots": {
+        "1": "能量花",
+        "2": "瓷砖萝卜",
+        "3": "黄金蓓蕾",
+        "4": "",
+        "5": "",
+        "6": "",
+        "7": "",
+        "8": ""
+      },
+      "squad": null,
+      "boss_squad": null,
+      "bossLineupMode": "",
+      "bossDeckNo": 1,
+      "bossSlots": {},
+      "artifact": "葫芦神器",
+      "artifact_en": "artifact_calabash",
+      "artifact_body": "big",
+      "bossArtifact": null,
+      "boss_artifact_en": "artifact_calabash",
+      "boss_artifact_body": null,
+      "artifact_verify": [
+        "将全场指定体型僵尸吸入葫芦中秒杀"
+      ],
+      "boss_artifact_verify": [
+        "将全场指定体型僵尸吸入葫芦中秒杀"
+      ],
+      "fail_after": "stop",
+      "on_restart": {
+        "count": 0,
+        "to": 0
+      },
+      "slotModes": {
+        "artifactswipe": "once",
+        "card1": "once",
+        "card2": "once",
+        "card3": "once",
+        "card4": "once",
+        "card5": "once",
+        "card6": "once",
+        "card7": "once",
+        "card8": "once",
+        "feed": "once",
+        "shovel": "once",
+        "skill": "once",
+        "tapcell": "once"
+      },
+      "slotOrder": [
+        {
+          "key": "card2",
+          "from": -1,
+          "to": -1,
+          "picked": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ]
+        },
+        {
+          "key": "card1",
+          "from": 0,
+          "to": 1
+        },
+        {
+          "key": "card3",
+          "from": -1,
+          "to": -1,
+          "picked": [
+            0,
+            1,
+            2
+          ]
+        },
+        {
+          "key": "ga:custom",
+          "ga": "custom",
+          "ms": 300,
+          "dslTemplate": {
+            "click": "click:{from}",
+            "hold": "swipe:{from},{from},{ms}",
+            "swipe": "swipe:{from},{to},{ms}"
+          },
+          "dslPick": "act",
+          "act": "multi",
+          "pairs": [
+            [
+              "种植物_初始化_格子1_1",
+              "种植物_初始化_格子1_5"
+            ],
+            [
+              "种植物_初始化_格子2_1",
+              "种植物_初始化_格子2_5"
+            ],
+            [
+              "种植物_初始化_格子3_1",
+              "种植物_初始化_格子3_5"
+            ],
+            [
+              "种植物_初始化_格子4_1",
+              "种植物_初始化_格子4_5"
+            ],
+            [
+              "种植物_初始化_格子5_1",
+              "种植物_初始化_格子5_5"
+            ]
+          ]
+        },
+        {
+          "key": "ga:custom",
+          "ga": "custom",
+          "ms": 300,
+          "dslTemplate": {
+            "click": "click:{from}",
+            "hold": "swipe:{from},{from},{ms}",
+            "swipe": "swipe:{from},{to},{ms}"
+          },
+          "dslPick": "act",
+          "act": "multi",
+          "pairs": [
+            [
+              "种植物_初始化_格子1_1",
+              "种植物_初始化_格子1_5"
+            ],
+            [
+              "种植物_初始化_格子2_1",
+              "种植物_初始化_格子2_5"
+            ],
+            [
+              "种植物_初始化_格子3_1",
+              "种植物_初始化_格子3_5"
+            ],
+            [
+              "种植物_初始化_格子4_1",
+              "种植物_初始化_格子4_5"
+            ],
+            [
+              "种植物_初始化_格子5_1",
+              "种植物_初始化_格子5_5"
+            ]
+          ]
+        }
+      ],
+      "loopOrder": [
+        {
+          "key": "feed",
+          "from": 0,
+          "to": 1
+        },
+        {
+          "key": "ga:artifact",
+          "ga": "artifact",
+          "artName": "葫芦神器",
+          "artType": "special",
+          "artBody": "big",
+          "artDsl": "click:神器_初始化_神器位置;click:神器_初始化_葫芦大体型"
+        },
+        {
+          "key": "ga:wait",
+          "ga": "wait",
+          "ms": 3000
+        },
+        {
+          "key": "ga:wave",
+          "ga": "wave",
+          "times": 60,
+          "dsl": "click:下一波"
+        }
+      ],
+      "endOrder": [
+        {
+          "key": "ga:wave",
+          "ga": "wave",
+          "dsl": "click:下一波"
+        }
+      ],
+      "waitAfter": {},
+      "endType": "loops",
+      "endPostDelay": 15000,
+      "endLoopCount": 1,
+      "endAfterAction": "restart",
+      "endSettleMs": 15000,
+      "endSubAction": "loop",
+      "bossSlotModes": {},
+      "bossSlotOrder": [],
+      "bossLoopOrder": [],
+      "bossEndOrder": [],
+      "bossEndAfterAction": null,
+      "bossEndSubAction": null,
+      "bossEndSettleMs": null,
+      "autoWave": null,
+      "zombieSpeed": null,
+      "battleWaitMs": 0,
+      "battle_wait_ms": 0,
+      "bossWaitAfter": {},
+      "supplyPicks": [
+        {
+          "id": "all",
+          "img": "全部植物.png",
+          "name": "全部植物"
+        },
+        {
+          "id": "orange",
+          "img": "橙色植物.png",
+          "name": "橙色植物"
+        },
+        {
+          "id": "purple",
+          "img": "紫色植物.png",
+          "name": "紫色植物"
+        },
+        {
+          "id": "blue",
+          "img": "蓝色植物.png",
+          "name": "蓝色植物"
+        },
+        {
+          "id": "green",
+          "img": "绿色植物.png",
+          "name": "绿色植物"
+        }
+      ],
+      "boardEarly": [
+        [
+          [],
+          [
+            {
+              "col": 2,
+              "id": "card2",
+              "label": "瓷砖萝卜",
+              "mode": "once",
+              "ord": 2,
+              "plant": {
+                "img": "static/plant/powerplant.webp",
+                "name": "瓷砖萝卜",
+                "rare": 4
+              },
+              "row": 1,
+              "seq": 1,
+              "type": "plant"
+            }
+          ],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          []
+        ],
+        [
+          [],
+          [],
+          [
+            {
+              "col": 3,
+              "id": "card2",
+              "label": "瓷砖萝卜",
+              "mode": "once",
+              "ord": 3,
+              "plant": {
+                "img": "static/plant/powerplant.webp",
+                "name": "瓷砖萝卜",
+                "rare": 4
+              },
+              "row": 2,
+              "seq": 2,
+              "type": "plant"
+            }
+          ],
+          [],
+          [],
+          [],
+          [],
+          [],
+          []
+        ],
+        [
+          [
+            {
+              "col": 1,
+              "id": "card2",
+              "label": "瓷砖萝卜",
+              "mode": "once",
+              "ord": 4,
+              "plant": {
+                "img": "static/plant/powerplant.webp",
+                "name": "瓷砖萝卜",
+                "rare": 4
+              },
+              "row": 3,
+              "seq": 3,
+              "type": "plant"
+            }
+          ],
+          [],
+          [],
+          [
+            {
+              "col": 4,
+              "id": "card2",
+              "label": "瓷砖萝卜",
+              "mode": "once",
+              "ord": 5,
+              "plant": {
+                "img": "static/plant/powerplant.webp",
+                "name": "瓷砖萝卜",
+                "rare": 4
+              },
+              "row": 3,
+              "seq": 4,
+              "type": "plant"
+            }
+          ],
+          [
+            {
+              "col": 5,
+              "id": "card2",
+              "label": "瓷砖萝卜",
+              "mode": "once",
+              "ord": 6,
+              "plant": {
+                "img": "static/plant/powerplant.webp",
+                "name": "瓷砖萝卜",
+                "rare": 4
+              },
+              "row": 3,
+              "seq": 5,
+              "type": "plant"
+            }
+          ],
+          [],
+          [],
+          [],
+          []
+        ],
+        [
+          [],
+          [],
+          [
+            {
+              "col": 3,
+              "id": "feed",
+              "label": "喂豆",
+              "mode": "loop",
+              "ord": 1,
+              "row": 4,
+              "seq": 2,
+              "type": "feed"
+            }
+          ],
+          [],
+          [],
+          [],
+          [],
+          [],
+          []
+        ],
+        [
+          [
+            {
+              "col": 1,
+              "id": "card1",
+              "label": "能量花",
+              "mode": "once",
+              "ord": 0,
+              "plant": {
+                "img": "static/plant/powerlily.webp",
+                "name": "能量花",
+                "rare": 2
+              },
+              "row": 5,
+              "seq": 1,
+              "type": "plant"
+            }
+          ],
+          [
+            {
+              "col": 2,
+              "id": "card3",
+              "label": "黄金蓓蕾",
+              "mode": "once",
+              "ord": 7,
+              "plant": {
+                "img": "static/plant/goldbloom.webp",
+                "name": "黄金蓓蕾",
+                "rare": 0
+              },
+              "row": 5,
+              "seq": 1,
+              "type": "plant"
+            }
+          ],
+          [
+            {
+              "col": 3,
+              "id": "card3",
+              "label": "黄金蓓蕾",
+              "mode": "once",
+              "ord": 8,
+              "plant": {
+                "img": "static/plant/goldbloom.webp",
+                "name": "黄金蓓蕾",
+                "rare": 0
+              },
+              "row": 5,
+              "seq": 2,
+              "type": "plant"
+            }
+          ],
+          [
+            {
+              "col": 4,
+              "id": "card3",
+              "label": "黄金蓓蕾",
+              "mode": "once",
+              "ord": 9,
+              "plant": {
+                "img": "static/plant/goldbloom.webp",
+                "name": "黄金蓓蕾",
+                "rare": 0
+              },
+              "row": 5,
+              "seq": 3,
+              "type": "plant"
+            }
+          ],
+          [],
+          [],
+          [],
+          [],
+          []
+        ]
+      ],
+      "boardLate": [
+        [
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          []
+        ],
+        [
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          []
+        ],
+        [
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          []
+        ],
+        [
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          []
+        ],
+        [
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          []
+        ]
+      ],
+      "pre_battle": [],
+      "pick_favorite": false,
+      "pick_tiers": {},
+      "non_boss": {
+        "plant": [
+          {
+            "slot": "1",
+            "cells": [
+              "格子1_5"
+            ]
+          },
+          {
+            "slot": "2",
+            "cells": [
+              "格子2_1",
+              "格子3_2",
+              "格子1_3",
+              "格子4_3",
+              "格子5_3"
+            ]
+          },
+          {
+            "slot": "3",
+            "cells": [
+              "格子2_5",
+              "格子3_5",
+              "格子4_5"
+            ]
+          }
+        ],
+        "feed": [
+          "格子3_4"
+        ],
+        "shovel": [],
+        "wave": false,
+        "auto_wave": null,
+        "zombie_speed": null,
+        "once_chain": [
+          {
+            "key": "card2",
+            "slot": 2,
+            "type": "plant",
+            "label": "瓷砖萝卜",
+            "mode": "once",
+            "cells": [
+              "格子2_1",
+              "格子3_2",
+              "格子1_3",
+              "格子4_3",
+              "格子5_3"
+            ]
+          },
+          {
+            "key": "card1",
+            "slot": 1,
+            "type": "plant",
+            "label": "能量花",
+            "mode": "once",
+            "cells": [
+              "格子1_5"
+            ]
+          },
+          {
+            "key": "card3",
+            "slot": 3,
+            "type": "plant",
+            "label": "黄金蓓蕾",
+            "mode": "once",
+            "cells": [
+              "格子2_5",
+              "格子3_5",
+              "格子4_5"
+            ]
+          },
+          {
+            "key": "ga:custom",
+            "slot": null,
+            "type": "action",
+            "action": "custom",
+            "label": "自定义动作",
+            "mode": "once",
+            "cells": [],
+            "act": "multi",
+            "pairs": [
+              [
+                "种植物_初始化_格子1_1",
+                "种植物_初始化_格子1_5"
+              ],
+              [
+                "种植物_初始化_格子2_1",
+                "种植物_初始化_格子2_5"
+              ],
+              [
+                "种植物_初始化_格子3_1",
+                "种植物_初始化_格子3_5"
+              ],
+              [
+                "种植物_初始化_格子4_1",
+                "种植物_初始化_格子4_5"
+              ],
+              [
+                "种植物_初始化_格子5_1",
+                "种植物_初始化_格子5_5"
+              ]
+            ],
+            "ms": 300,
+            "dslTemplate": {
+              "click": "click:{from}",
+              "hold": "swipe:{from},{from},{ms}",
+              "swipe": "swipe:{from},{to},{ms}"
+            },
+            "dslPick": "act"
+          },
+          {
+            "key": "ga:custom",
+            "slot": null,
+            "type": "action",
+            "action": "custom",
+            "label": "自定义动作",
+            "mode": "once",
+            "cells": [],
+            "act": "multi",
+            "pairs": [
+              [
+                "种植物_初始化_格子1_1",
+                "种植物_初始化_格子1_5"
+              ],
+              [
+                "种植物_初始化_格子2_1",
+                "种植物_初始化_格子2_5"
+              ],
+              [
+                "种植物_初始化_格子3_1",
+                "种植物_初始化_格子3_5"
+              ],
+              [
+                "种植物_初始化_格子4_1",
+                "种植物_初始化_格子4_5"
+              ],
+              [
+                "种植物_初始化_格子5_1",
+                "种植物_初始化_格子5_5"
+              ]
+            ],
+            "ms": 300,
+            "dslTemplate": {
+              "click": "click:{from}",
+              "hold": "swipe:{from},{from},{ms}",
+              "swipe": "swipe:{from},{to},{ms}"
+            },
+            "dslPick": "act"
+          }
+        ],
+        "loop_chain": [
+          {
+            "key": "feed",
+            "slot": null,
+            "type": "feed",
+            "label": "喂豆",
+            "mode": "loop",
+            "cells": [
+              "格子3_4"
+            ],
+            "dslTemplate": "swipe:{src},{dst},{ms}"
+          },
+          {
+            "key": "ga:artifact",
+            "slot": null,
+            "type": "action",
+            "action": "artifact",
+            "label": "使用神器",
+            "mode": "loop",
+            "cells": [],
+            "artName": "葫芦神器",
+            "artType": "special",
+            "artBody": "big",
+            "artDsl": "click:神器_初始化_神器位置;click:神器_初始化_葫芦大体型"
+          },
+          {
+            "key": "ga:wait",
+            "slot": null,
+            "type": "action",
+            "action": "wait",
+            "label": "等待",
+            "mode": "loop",
+            "cells": [],
+            "ms": 3000
+          },
+          {
+            "key": "ga:wave",
+            "slot": null,
+            "type": "action",
+            "action": "wave",
+            "label": "点波",
+            "mode": "loop",
+            "cells": [],
+            "dsl": "click:下一波",
+            "times": 60
+          }
+        ],
+        "end_chain": [
+          {
+            "key": "ga:wave",
+            "slot": null,
+            "type": "action",
+            "action": "wave",
+            "label": "点波",
+            "mode": "end",
+            "cells": [],
+            "dsl": "click:下一波"
+          }
+        ],
+        "sequence": [
+          {
+            "slot": 2,
+            "order": 1,
+            "type": "plant",
+            "label": "瓷砖萝卜",
+            "cell": "格子2_1",
+            "mode": "once"
+          },
+          {
+            "slot": 2,
+            "order": 2,
+            "type": "plant",
+            "label": "瓷砖萝卜",
+            "cell": "格子3_2",
+            "mode": "once"
+          },
+          {
+            "slot": 2,
+            "order": 3,
+            "type": "plant",
+            "label": "瓷砖萝卜",
+            "cell": "格子1_3",
+            "mode": "once"
+          },
+          {
+            "slot": 2,
+            "order": 4,
+            "type": "plant",
+            "label": "瓷砖萝卜",
+            "cell": "格子4_3",
+            "mode": "once"
+          },
+          {
+            "slot": 2,
+            "order": 5,
+            "type": "plant",
+            "label": "瓷砖萝卜",
+            "cell": "格子5_3",
+            "mode": "once"
+          },
+          {
+            "slot": 1,
+            "order": 1,
+            "type": "plant",
+            "label": "能量花",
+            "cell": "格子1_5",
+            "mode": "once"
+          },
+          {
+            "slot": 3,
+            "order": 1,
+            "type": "plant",
+            "label": "黄金蓓蕾",
+            "cell": "格子2_5",
+            "mode": "once"
+          },
+          {
+            "slot": 3,
+            "order": 2,
+            "type": "plant",
+            "label": "黄金蓓蕾",
+            "cell": "格子3_5",
+            "mode": "once"
+          },
+          {
+            "slot": 3,
+            "order": 3,
+            "type": "plant",
+            "label": "黄金蓓蕾",
+            "cell": "格子4_5",
+            "mode": "once"
+          },
+          {
+            "slot": null,
+            "order": 1,
+            "type": "feed",
+            "label": "喂豆",
+            "cell": "格子3_4",
+            "mode": "loop"
+          }
+        ]
+      },
+      "boss": {
+        "plant": [],
+        "feed": [],
+        "shovel": [],
+        "wave": false,
+        "once_chain": [],
+        "loop_chain": [],
+        "end_chain": [],
+        "sequence": []
+      }
+    },
+    {
+      "from_level": 5,
+      "to_level": 146,
+      "label": "Boss",
+      "colorIdx": 3,
+      "iconMode": "auto",
+      "iconPlant": "",
+      "levels": [
+        5,
+        10,
+        15,
+        20,
+        25,
+        30,
+        35,
+        40,
+        45,
+        50,
+        55,
+        60,
+        65,
+        70,
+        75,
+        80,
+        85,
+        90,
+        95,
+        100,
+        105,
+        110,
+        115,
+        120,
+        125,
+        130,
+        135,
+        140,
+        145
+      ],
+      "cover": {
+        "picks": [
+          5,
+          10,
+          15,
+          20,
+          25,
+          30,
+          35,
+          40,
+          45,
+          50,
+          55,
+          60,
+          65,
+          70,
+          75,
+          80,
+          85,
+          90,
+          95,
+          100,
+          105,
+          110,
+          115,
+          120,
+          125,
+          130,
+          135,
+          140,
+          145
+        ]
+      },
+      "lineup": {
+        "plants": [
+          "能量花",
+          "瓷砖萝卜"
+        ],
+        "deck": null,
+        "artifact": null
+      },
+      "boss_lineup": {
+        "plants": [
+          "能量花",
+          "瓷砖萝卜"
+        ],
+        "deck": null,
+        "artifact": "魔豆神器"
+      },
+      "slots": {
+        "1": "能量花",
+        "2": "瓷砖萝卜",
+        "3": "",
+        "4": "",
+        "5": "",
+        "6": "",
+        "7": "",
+        "8": ""
+      },
+      "squad": null,
+      "boss_squad": null,
+      "bossLineupMode": "",
+      "bossDeckNo": 1,
+      "bossSlots": {
+        "1": "能量花"
+      },
+      "artifact": null,
+      "artifact_en": null,
+      "artifact_body": null,
+      "bossArtifact": "魔豆神器",
+      "boss_artifact_en": "artifact_magicbeans",
+      "boss_artifact_body": null,
+      "artifact_verify": [],
+      "boss_artifact_verify": [
+        "长出魔豆顶飞僵尸",
+        "掉落豆荚炸烂僵尸"
+      ],
+      "fail_after": "stop",
+      "on_restart": {
+        "count": 0,
+        "to": 0
+      },
+      "slotModes": {
+        "artifactswipe": "once",
+        "card1": "once",
+        "card2": "once",
+        "card3": "once",
+        "card4": "once",
+        "card5": "once",
+        "card6": "once",
+        "card7": "once",
+        "card8": "once",
+        "feed": "once",
+        "shovel": "once",
+        "skill": "once",
+        "tapcell": "once"
+      },
+      "slotOrder": [
+        {
+          "key": "card1",
+          "from": 0,
+          "to": 1
+        },
+        {
+          "key": "feed",
+          "from": 1,
+          "to": 2,
+          "ms": 150
+        },
+        {
+          "key": "card1",
+          "from": 1,
+          "to": 2
+        },
+        {
+          "key": "feed",
+          "from": 0,
+          "to": 1,
+          "ms": 150
+        },
+        {
+          "key": "card1",
+          "from": 2,
+          "to": 3
+        },
+        {
+          "key": "ga:bean",
+          "ga": "bean",
+          "ms": 300,
+          "dsl": "multi:(1阳光起始点,1阳光终点,100;2阳光起始点,2阳光终点,100;3阳光起始点,3阳光终点,100;4阳光起始点,4阳光终点,100;5阳光起始点,5阳光终点,100)"
+        }
+      ],
+      "loopOrder": [
+        {
+          "key": "ga:bean",
+          "ga": "bean",
+          "ms": 300,
+          "dsl": "multi:(1阳光起始点,1阳光终点,100;2阳光起始点,2阳光终点,100;3阳光起始点,3阳光终点,100;4阳光起始点,4阳光终点,100;5阳光起始点,5阳光终点,100)"
+        },
+        {
+          "key": "feed",
+          "from": 0,
+          "to": null
+        }
+      ],
+      "endOrder": [],
+      "waitAfter": {},
+      "endType": "loops",
+      "endPostDelay": 15000,
+      "endLoopCount": 1,
+      "endAfterAction": "restart",
+      "endSettleMs": 15000,
+      "endSubAction": "loop",
+      "bossSlotModes": {
+        "feed": "once"
+      },
+      "bossSlotOrder": [
+        {
+          "key": "feed",
+          "from": 0,
+          "to": 1
+        },
+        {
+          "key": "card1",
+          "from": 0,
+          "to": 1
+        },
+        {
+          "key": "ga:bean",
+          "ga": "bean",
+          "ms": 300,
+          "dsl": "multi:(1阳光起始点,1阳光终点,100;2阳光起始点,2阳光终点,100;3阳光起始点,3阳光终点,100;4阳光起始点,4阳光终点,100;5阳光起始点,5阳光终点,100)"
+        },
+        {
+          "key": "card1",
+          "from": 1,
+          "to": 2
+        },
+        {
+          "key": "feed",
+          "from": 1,
+          "to": 2
+        },
+        {
+          "key": "ga:bean",
+          "ga": "bean",
+          "ms": 300,
+          "dsl": "multi:(1阳光起始点,1阳光终点,100;2阳光起始点,2阳光终点,100;3阳光起始点,3阳光终点,100;4阳光起始点,4阳光终点,100;5阳光起始点,5阳光终点,100)"
+        },
+        {
+          "key": "card1",
+          "from": 2,
+          "to": 3
+        },
+        {
+          "key": "ga:bean",
+          "ga": "bean",
+          "ms": 300,
+          "dsl": "multi:(1阳光起始点,1阳光终点,100;2阳光起始点,2阳光终点,100;3阳光起始点,3阳光终点,100;4阳光起始点,4阳光终点,100;5阳光起始点,5阳光终点,100)"
+        },
+        {
+          "key": "ga:wait",
+          "ga": "wait",
+          "ms": 5000
+        }
+      ],
+      "bossLoopOrder": [
+        {
+          "key": "feed",
+          "from": 0,
+          "to": 1
+        },
+        {
+          "key": "ga:wait",
+          "ga": "wait",
+          "ms": 6000
+        }
+      ],
+      "bossEndOrder": [],
+      "bossEndAfterAction": null,
+      "bossEndSubAction": null,
+      "bossEndSettleMs": null,
+      "autoWave": null,
+      "zombieSpeed": null,
+      "battleWaitMs": 0,
+      "battle_wait_ms": 0,
+      "bossWaitAfter": {},
+      "supplyPicks": [
+        {
+          "id": "all",
+          "img": "全部植物.png",
+          "name": "全部植物"
+        },
+        {
+          "id": "orange",
+          "img": "橙色植物.png",
+          "name": "橙色植物"
+        },
+        {
+          "id": "purple",
+          "img": "紫色植物.png",
+          "name": "紫色植物"
+        },
+        {
+          "id": "blue",
+          "img": "蓝色植物.png",
+          "name": "蓝色植物"
+        },
+        {
+          "id": "green",
+          "img": "绿色植物.png",
+          "name": "绿色植物"
+        }
+      ],
+      "boardEarly": [
+        [
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          []
+        ],
+        [
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          []
+        ],
+        [
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          []
+        ],
+        [
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          []
+        ],
+        [
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          []
+        ]
+      ],
+      "boardLate": [
+        [
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          []
+        ],
+        [
+          [],
+          [],
+          [],
+          [
+            {
+              "col": 4,
+              "id": "feed",
+              "label": "喂豆",
+              "mode": "once",
+              "ord": 3,
+              "row": 2,
+              "seq": 1,
+              "type": "feed"
+            },
+            {
+              "col": 4,
+              "id": "feed",
+              "label": "喂豆",
+              "mode": "loop",
+              "ord": 4,
+              "row": 2,
+              "seq": 1,
+              "type": "feed"
+            }
+          ],
+          [],
+          [],
+          [],
+          [],
+          []
+        ],
+        [
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          []
+        ],
+        [
+          [],
+          [
+            {
+              "id": "feed",
+              "label": "喂豆",
+              "type": "feed",
+              "mode": "once",
+              "col": 2,
+              "row": 4,
+              "seq": 2,
+              "ord": 5
+            }
+          ],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          []
+        ],
+        [
+          [
+            {
+              "col": 1,
+              "id": "card1",
+              "label": "能量花",
+              "mode": "once",
+              "ord": 0,
+              "plant": {
+                "img": "static/plant/powerlily.webp",
+                "name": "能量花",
+                "rare": 2
+              },
+              "row": 5,
+              "seq": 1,
+              "type": "plant"
+            }
+          ],
+          [
+            {
+              "col": 2,
+              "id": "card1",
+              "label": "能量花",
+              "mode": "once",
+              "ord": 1,
+              "plant": {
+                "img": "static/plant/powerlily.webp",
+                "name": "能量花",
+                "rare": 2
+              },
+              "row": 5,
+              "seq": 2,
+              "type": "plant"
+            }
+          ],
+          [
+            {
+              "col": 3,
+              "id": "card1",
+              "label": "能量花",
+              "mode": "once",
+              "ord": 2,
+              "plant": {
+                "img": "static/plant/powerlily.webp",
+                "name": "能量花",
+                "rare": 2
+              },
+              "row": 5,
+              "seq": 3,
+              "type": "plant"
+            }
+          ],
+          [],
+          [],
+          [],
+          [],
+          [],
+          []
+        ]
+      ],
+      "pre_battle": [],
+      "pick_favorite": false,
+      "pick_tiers": {},
+      "non_boss": {
+        "plant": [],
+        "feed": [],
+        "shovel": [],
+        "wave": false,
+        "auto_wave": null,
+        "zombie_speed": null,
+        "once_chain": [
+          {
+            "key": "ga:bean",
+            "slot": null,
+            "type": "action",
+            "action": "bean",
+            "label": "捡豆",
+            "mode": "once",
+            "cells": [],
+            "ms": 300,
+            "dsl": "multi:(1阳光起始点,1阳光终点,100;2阳光起始点,2阳光终点,100;3阳光起始点,3阳光终点,100;4阳光起始点,4阳光终点,100;5阳光起始点,5阳光终点,100)"
+          }
+        ],
+        "loop_chain": [
+          {
+            "key": "ga:bean",
+            "slot": null,
+            "type": "action",
+            "action": "bean",
+            "label": "捡豆",
+            "mode": "loop",
+            "cells": [],
+            "ms": 300,
+            "dsl": "multi:(1阳光起始点,1阳光终点,100;2阳光起始点,2阳光终点,100;3阳光起始点,3阳光终点,100;4阳光起始点,4阳光终点,100;5阳光起始点,5阳光终点,100)"
+          }
+        ],
+        "end_chain": [],
+        "sequence": []
+      },
+      "boss": {
+        "plant": [
+          {
+            "slot": "1",
+            "cells": [
+              "格子1_5",
+              "格子2_5",
+              "格子3_5"
+            ]
+          }
+        ],
+        "feed": [
+          "格子4_2",
+          "格子4_2",
+          "格子2_4"
+        ],
+        "shovel": [],
+        "wave": false,
+        "once_chain": [
+          {
+            "key": "feed",
+            "slot": null,
+            "type": "feed",
+            "label": "喂豆",
+            "mode": "once",
+            "cells": [
+              "格子4_2"
+            ],
+            "dslTemplate": "swipe:{src},{dst},{ms}"
+          },
+          {
+            "key": "card1",
+            "slot": 1,
+            "type": "plant",
+            "label": "能量花",
+            "mode": "once",
+            "cells": [
+              "格子1_5"
+            ]
+          },
+          {
+            "key": "ga:bean",
+            "slot": null,
+            "type": "action",
+            "action": "bean",
+            "label": "捡豆",
+            "mode": "once",
+            "cells": [],
+            "ms": 300,
+            "dsl": "multi:(1阳光起始点,1阳光终点,100;2阳光起始点,2阳光终点,100;3阳光起始点,3阳光终点,100;4阳光起始点,4阳光终点,100;5阳光起始点,5阳光终点,100)"
+          },
+          {
+            "key": "card1",
+            "slot": 1,
+            "type": "plant",
+            "label": "能量花",
+            "mode": "once",
+            "cells": [
+              "格子2_5"
+            ]
+          },
+          {
+            "key": "feed",
+            "slot": null,
+            "type": "feed",
+            "label": "喂豆",
+            "mode": "once",
+            "cells": [
+              "格子2_4"
+            ],
+            "dslTemplate": "swipe:{src},{dst},{ms}"
+          },
+          {
+            "key": "ga:bean",
+            "slot": null,
+            "type": "action",
+            "action": "bean",
+            "label": "捡豆",
+            "mode": "once",
+            "cells": [],
+            "ms": 300,
+            "dsl": "multi:(1阳光起始点,1阳光终点,100;2阳光起始点,2阳光终点,100;3阳光起始点,3阳光终点,100;4阳光起始点,4阳光终点,100;5阳光起始点,5阳光终点,100)"
+          },
+          {
+            "key": "card1",
+            "slot": 1,
+            "type": "plant",
+            "label": "能量花",
+            "mode": "once",
+            "cells": [
+              "格子3_5"
+            ]
+          },
+          {
+            "key": "ga:bean",
+            "slot": null,
+            "type": "action",
+            "action": "bean",
+            "label": "捡豆",
+            "mode": "once",
+            "cells": [],
+            "ms": 300,
+            "dsl": "multi:(1阳光起始点,1阳光终点,100;2阳光起始点,2阳光终点,100;3阳光起始点,3阳光终点,100;4阳光起始点,4阳光终点,100;5阳光起始点,5阳光终点,100)"
+          },
+          {
+            "key": "ga:wait",
+            "slot": null,
+            "type": "action",
+            "action": "wait",
+            "label": "等待",
+            "mode": "once",
+            "cells": [],
+            "ms": 5000
+          }
+        ],
+        "loop_chain": [
+          {
+            "key": "feed",
+            "slot": null,
+            "type": "feed",
+            "label": "喂豆",
+            "mode": "loop",
+            "cells": [
+              "格子4_2"
+            ],
+            "dslTemplate": "swipe:{src},{dst},{ms}"
+          },
+          {
+            "key": "ga:wait",
+            "slot": null,
+            "type": "action",
+            "action": "wait",
+            "label": "等待",
+            "mode": "loop",
+            "cells": [],
+            "ms": 6000
+          }
+        ],
+        "end_chain": [],
+        "sequence": [
+          {
+            "slot": null,
+            "order": 1,
+            "type": "feed",
+            "label": "喂豆",
+            "cell": "格子4_2",
+            "mode": "once"
+          },
+          {
+            "slot": 1,
+            "order": 1,
+            "type": "plant",
+            "label": "能量花",
+            "cell": "格子1_5",
+            "mode": "once"
+          },
+          {
+            "slot": 1,
+            "order": 1,
+            "type": "plant",
+            "label": "能量花",
+            "cell": "格子2_5",
+            "mode": "once"
+          },
+          {
+            "slot": null,
+            "order": 1,
+            "type": "feed",
+            "label": "喂豆",
+            "cell": "格子2_4",
+            "mode": "once"
+          },
+          {
+            "slot": 1,
+            "order": 1,
+            "type": "plant",
+            "label": "能量花",
+            "cell": "格子3_5",
+            "mode": "once"
+          },
+          {
+            "slot": null,
+            "order": 1,
+            "type": "feed",
+            "label": "喂豆",
+            "cell": "格子4_2",
+            "mode": "loop"
+          }
+        ]
+      }
+    },
+    {
+      "from_level": 36,
+      "to_level": 60,
+      "label": "",
+      "colorIdx": 4,
+      "iconMode": "auto",
+      "iconPlant": "",
+      "levels": [
+        36,
+        37,
+        38,
+        39,
+        41,
+        42,
+        43,
+        44,
+        46,
+        47,
+        48,
+        49,
+        51,
+        52,
+        53,
+        54,
+        56,
+        57,
+        58,
+        59
+      ],
+      "cover": {
+        "picks": [
+          36,
+          37,
+          38,
+          39,
+          41,
+          42,
+          43,
+          44,
+          46,
+          47,
+          48,
+          49,
+          51,
+          52,
+          53,
+          54,
+          56,
+          57,
+          58,
+          59
+        ]
+      },
+      "lineup": {
+        "plants": [
+          "瓷砖萝卜",
+          "伏僵塔黄",
+          "能量花",
+          "黄金蓓蕾"
+        ],
+        "deck": null,
+        "artifact": "葫芦神器"
+      },
+      "boss_lineup": {
+        "plants": [
+          "瓷砖萝卜",
+          "伏僵塔黄",
+          "能量花",
+          "黄金蓓蕾"
+        ],
+        "deck": null,
+        "artifact": "葫芦神器"
+      },
+      "slots": {
+        "1": "瓷砖萝卜",
+        "2": "伏僵塔黄",
+        "3": "能量花",
+        "4": "黄金蓓蕾",
+        "5": "",
+        "6": "",
+        "7": "",
+        "8": ""
+      },
+      "squad": null,
+      "boss_squad": null,
+      "bossLineupMode": "",
+      "bossDeckNo": 1,
+      "bossSlots": {},
+      "artifact": "葫芦神器",
+      "artifact_en": "artifact_calabash",
+      "artifact_body": "mid",
+      "bossArtifact": null,
+      "boss_artifact_en": "artifact_calabash",
+      "boss_artifact_body": null,
+      "artifact_verify": [
+        "将全场指定体型僵尸吸入葫芦中秒杀"
+      ],
+      "boss_artifact_verify": [
+        "将全场指定体型僵尸吸入葫芦中秒杀"
+      ],
+      "fail_after": "stop",
+      "on_restart": {
+        "count": 0,
+        "to": 0
+      },
+      "slotModes": {
+        "artifactswipe": "once",
+        "card1": "once",
+        "card2": "once",
+        "card3": "once",
+        "card4": "once",
+        "card5": "once",
+        "card6": "once",
+        "card7": "once",
+        "card8": "once",
+        "feed": "once",
+        "shovel": "once",
+        "skill": "once",
+        "tapcell": "once"
+      },
+      "slotOrder": [
+        {
+          "key": "card1",
+          "from": -1,
+          "to": -1,
+          "picked": [
+            0,
+            1
+          ]
+        },
+        {
+          "key": "card3",
+          "from": 0,
+          "to": 1
+        },
+        {
+          "key": "card4",
+          "from": -1,
+          "to": -1,
+          "picked": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ]
+        },
+        {
+          "key": "ga:custom",
+          "ga": "custom",
+          "ms": 300,
+          "dslTemplate": {
+            "click": "click:{from}",
+            "hold": "swipe:{from},{from},{ms}",
+            "swipe": "swipe:{from},{to},{ms}"
+          },
+          "dslPick": "act",
+          "act": "multi",
+          "pairs": [
+            [
+              "种植物_初始化_格子1_1",
+              "种植物_初始化_格子1_5"
+            ],
+            [
+              "种植物_初始化_格子2_1",
+              "种植物_初始化_格子2_5"
+            ],
+            [
+              "种植物_初始化_格子3_1",
+              "种植物_初始化_格子3_5"
+            ],
+            [
+              "种植物_初始化_格子4_1",
+              "种植物_初始化_格子4_5"
+            ],
+            [
+              "种植物_初始化_格子5_1",
+              "种植物_初始化_格子5_5"
+            ]
+          ]
+        }
+      ],
+      "loopOrder": [
+        {
+          "key": "feed",
+          "from": 0,
+          "to": 1
+        },
+        {
+          "key": "ga:artifact",
+          "ga": "artifact",
+          "artName": "葫芦神器",
+          "artType": "special",
+          "artBody": "big",
+          "artDsl": "click:神器_初始化_神器位置;click:神器_初始化_葫芦大体型"
+        },
+        {
+          "key": "ga:wait",
+          "ga": "wait",
+          "ms": 2000
+        },
+        {
+          "key": "ga:wave",
+          "ga": "wave",
+          "times": 50,
+          "dsl": "click:下一波"
+        }
+      ],
+      "endOrder": [],
+      "waitAfter": {},
+      "endType": "loops",
+      "endPostDelay": 15000,
+      "endLoopCount": 1,
+      "endAfterAction": "restart",
+      "endSettleMs": 15000,
+      "endSubAction": "loop",
+      "bossSlotModes": {},
+      "bossSlotOrder": [],
+      "bossLoopOrder": [],
+      "bossEndOrder": [],
+      "bossEndAfterAction": null,
+      "bossEndSubAction": null,
+      "bossEndSettleMs": null,
+      "autoWave": null,
+      "zombieSpeed": null,
+      "battleWaitMs": 0,
+      "battle_wait_ms": 0,
+      "bossWaitAfter": {},
+      "supplyPicks": [
+        {
+          "id": "all",
+          "img": "全部植物.png",
+          "name": "全部植物"
+        },
+        {
+          "id": "orange",
+          "img": "橙色植物.png",
+          "name": "橙色植物"
+        },
+        {
+          "id": "purple",
+          "img": "紫色植物.png",
+          "name": "紫色植物"
+        },
+        {
+          "id": "blue",
+          "img": "蓝色植物.png",
+          "name": "蓝色植物"
+        },
+        {
+          "id": "green",
+          "img": "绿色植物.png",
+          "name": "绿色植物"
+        }
+      ],
+      "boardEarly": [
+        [
+          [],
+          [],
+          [
+            {
+              "col": 3,
+              "id": "card1",
+              "label": "瓷砖萝卜",
+              "mode": "once",
+              "ord": 0,
+              "plant": {
+                "img": "static/plant/powerplant.webp",
+                "name": "瓷砖萝卜",
+                "rare": 4
+              },
+              "row": 1,
+              "seq": 1,
+              "type": "plant"
+            }
+          ],
+          [
+            {
+              "col": 4,
+              "id": "card1",
+              "label": "瓷砖萝卜",
+              "mode": "once",
+              "ord": 1,
+              "plant": {
+                "img": "static/plant/powerplant.webp",
+                "name": "瓷砖萝卜",
+                "rare": 4
+              },
+              "row": 1,
+              "seq": 2,
+              "type": "plant"
+            }
+          ],
+          [],
+          [],
+          [],
+          [],
+          []
+        ],
+        [
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          []
+        ],
+        [
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          []
+        ],
+        [
+          [],
+          [],
+          [
+            {
+              "col": 3,
+              "id": "feed",
+              "label": "喂豆",
+              "mode": "loop",
+              "ord": 3,
+              "row": 4,
+              "seq": 2,
+              "type": "feed"
+            }
+          ],
+          [
+            {
+              "col": 4,
+              "id": "card4",
+              "label": "黄金蓓蕾",
+              "mode": "once",
+              "ord": 7,
+              "plant": {
+                "img": "static/plant/goldbloom.webp",
+                "name": "黄金蓓蕾",
+                "rare": 0
+              },
+              "row": 4,
+              "seq": 4,
+              "type": "plant"
+            }
+          ],
+          [],
+          [],
+          [],
+          [],
+          []
+        ],
+        [
+          [
+            {
+              "col": 1,
+              "id": "card3",
+              "label": "能量花",
+              "mode": "once",
+              "ord": 2,
+              "plant": {
+                "img": "static/plant/powerlily.webp",
+                "name": "能量花",
+                "rare": 2
+              },
+              "row": 5,
+              "seq": 1,
+              "type": "plant"
+            },
+            {
+              "col": 1,
+              "id": "card4",
+              "label": "黄金蓓蕾",
+              "mode": "once",
+              "ord": 8,
+              "plant": {
+                "img": "static/plant/goldbloom.webp",
+                "name": "黄金蓓蕾",
+                "rare": 0
+              },
+              "row": 5,
+              "seq": 5,
+              "type": "plant"
+            }
+          ],
+          [
+            {
+              "col": 2,
+              "id": "card4",
+              "label": "黄金蓓蕾",
+              "mode": "once",
+              "ord": 4,
+              "plant": {
+                "img": "static/plant/goldbloom.webp",
+                "name": "黄金蓓蕾",
+                "rare": 0
+              },
+              "row": 5,
+              "seq": 1,
+              "type": "plant"
+            }
+          ],
+          [
+            {
+              "col": 3,
+              "id": "card4",
+              "label": "黄金蓓蕾",
+              "mode": "once",
+              "ord": 5,
+              "plant": {
+                "img": "static/plant/goldbloom.webp",
+                "name": "黄金蓓蕾",
+                "rare": 0
+              },
+              "row": 5,
+              "seq": 2,
+              "type": "plant"
+            }
+          ],
+          [
+            {
+              "col": 4,
+              "id": "card4",
+              "label": "黄金蓓蕾",
+              "mode": "once",
+              "ord": 6,
+              "plant": {
+                "img": "static/plant/goldbloom.webp",
+                "name": "黄金蓓蕾",
+                "rare": 0
+              },
+              "row": 5,
+              "seq": 3,
+              "type": "plant"
+            }
+          ],
+          [],
+          [],
+          [],
+          [],
+          []
+        ]
+      ],
+      "boardLate": [
+        [
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          []
+        ],
+        [
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          []
+        ],
+        [
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          []
+        ],
+        [
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          []
+        ],
+        [
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          []
+        ]
+      ],
+      "pre_battle": [],
+      "pick_favorite": false,
+      "pick_tiers": {},
+      "non_boss": {
+        "plant": [
+          {
+            "slot": "1",
+            "cells": [
+              "格子3_1",
+              "格子4_1"
+            ]
+          },
+          {
+            "slot": "3",
+            "cells": [
+              "格子1_5"
+            ]
+          },
+          {
+            "slot": "4",
+            "cells": [
+              "格子4_4",
+              "格子1_5",
+              "格子2_5",
+              "格子3_5",
+              "格子4_5"
+            ]
+          }
+        ],
+        "feed": [
+          "格子3_4"
+        ],
+        "shovel": [],
+        "wave": false,
+        "auto_wave": null,
+        "zombie_speed": null,
+        "once_chain": [
+          {
+            "key": "card1",
+            "slot": 1,
+            "type": "plant",
+            "label": "瓷砖萝卜",
+            "mode": "once",
+            "cells": [
+              "格子3_1",
+              "格子4_1"
+            ]
+          },
+          {
+            "key": "card3",
+            "slot": 3,
+            "type": "plant",
+            "label": "能量花",
+            "mode": "once",
+            "cells": [
+              "格子1_5"
+            ]
+          },
+          {
+            "key": "card4",
+            "slot": 4,
+            "type": "plant",
+            "label": "黄金蓓蕾",
+            "mode": "once",
+            "cells": [
+              "格子2_5",
+              "格子3_5",
+              "格子4_5",
+              "格子4_4",
+              "格子1_5"
+            ]
+          },
+          {
+            "key": "ga:custom",
+            "slot": null,
+            "type": "action",
+            "action": "custom",
+            "label": "自定义动作",
+            "mode": "once",
+            "cells": [],
+            "act": "multi",
+            "pairs": [
+              [
+                "种植物_初始化_格子1_1",
+                "种植物_初始化_格子1_5"
+              ],
+              [
+                "种植物_初始化_格子2_1",
+                "种植物_初始化_格子2_5"
+              ],
+              [
+                "种植物_初始化_格子3_1",
+                "种植物_初始化_格子3_5"
+              ],
+              [
+                "种植物_初始化_格子4_1",
+                "种植物_初始化_格子4_5"
+              ],
+              [
+                "种植物_初始化_格子5_1",
+                "种植物_初始化_格子5_5"
+              ]
+            ],
+            "ms": 300,
+            "dslTemplate": {
+              "click": "click:{from}",
+              "hold": "swipe:{from},{from},{ms}",
+              "swipe": "swipe:{from},{to},{ms}"
+            },
+            "dslPick": "act"
+          }
+        ],
+        "loop_chain": [
+          {
+            "key": "feed",
+            "slot": null,
+            "type": "feed",
+            "label": "喂豆",
+            "mode": "loop",
+            "cells": [
+              "格子3_4"
+            ],
+            "dslTemplate": "swipe:{src},{dst},{ms}"
+          },
+          {
+            "key": "ga:artifact",
+            "slot": null,
+            "type": "action",
+            "action": "artifact",
+            "label": "使用神器",
+            "mode": "loop",
+            "cells": [],
+            "artName": "葫芦神器",
+            "artType": "special",
+            "artBody": "big",
+            "artDsl": "click:神器_初始化_神器位置;click:神器_初始化_葫芦大体型"
+          },
+          {
+            "key": "ga:wait",
+            "slot": null,
+            "type": "action",
+            "action": "wait",
+            "label": "等待",
+            "mode": "loop",
+            "cells": [],
+            "ms": 2000
+          },
+          {
+            "key": "ga:wave",
+            "slot": null,
+            "type": "action",
+            "action": "wave",
+            "label": "点波",
+            "mode": "loop",
+            "cells": [],
+            "dsl": "click:下一波",
+            "times": 50
+          }
+        ],
+        "end_chain": [],
+        "sequence": [
+          {
+            "slot": 1,
+            "order": 1,
+            "type": "plant",
+            "label": "瓷砖萝卜",
+            "cell": "格子3_1",
+            "mode": "once"
+          },
+          {
+            "slot": 1,
+            "order": 2,
+            "type": "plant",
+            "label": "瓷砖萝卜",
+            "cell": "格子4_1",
+            "mode": "once"
+          },
+          {
+            "slot": 3,
+            "order": 1,
+            "type": "plant",
+            "label": "能量花",
+            "cell": "格子1_5",
+            "mode": "once"
+          },
+          {
+            "slot": 4,
+            "order": 1,
+            "type": "plant",
+            "label": "黄金蓓蕾",
+            "cell": "格子2_5",
+            "mode": "once"
+          },
+          {
+            "slot": 4,
+            "order": 2,
+            "type": "plant",
+            "label": "黄金蓓蕾",
+            "cell": "格子3_5",
+            "mode": "once"
+          },
+          {
+            "slot": 4,
+            "order": 3,
+            "type": "plant",
+            "label": "黄金蓓蕾",
+            "cell": "格子4_5",
+            "mode": "once"
+          },
+          {
+            "slot": 4,
+            "order": 4,
+            "type": "plant",
+            "label": "黄金蓓蕾",
+            "cell": "格子4_4",
+            "mode": "once"
+          },
+          {
+            "slot": 4,
+            "order": 5,
+            "type": "plant",
+            "label": "黄金蓓蕾",
+            "cell": "格子1_5",
+            "mode": "once"
+          },
+          {
+            "slot": null,
+            "order": 1,
+            "type": "feed",
+            "label": "喂豆",
+            "cell": "格子3_4",
+            "mode": "loop"
+          }
+        ]
+      },
+      "boss": {
+        "plant": [],
+        "feed": [],
+        "shovel": [],
+        "wave": false,
+        "once_chain": [],
+        "loop_chain": [],
+        "end_chain": [],
+        "sequence": []
+      }
+    },
+    {
+      "from_level": 61,
+      "to_level": 62,
+      "label": "",
+      "colorIdx": 5,
+      "iconMode": "auto",
+      "iconPlant": "",
+      "levels": [
+        61
+      ],
+      "cover": {
+        "picks": [
+          61
+        ]
+      },
+      "lineup": {
+        "plants": [
+          "伏僵塔黄",
+          "能量花"
+        ],
+        "deck": null,
+        "artifact": "葫芦神器"
+      },
+      "boss_lineup": {
+        "plants": [
+          "伏僵塔黄",
+          "能量花"
+        ],
+        "deck": null,
+        "artifact": "葫芦神器"
+      },
+      "slots": {
+        "1": "伏僵塔黄",
+        "2": "能量花",
+        "3": "",
+        "4": "",
+        "5": "",
+        "6": "",
+        "7": "",
+        "8": ""
+      },
+      "squad": null,
+      "boss_squad": null,
+      "bossLineupMode": "",
+      "bossDeckNo": 1,
+      "bossSlots": {},
+      "artifact": "葫芦神器",
+      "artifact_en": "artifact_calabash",
+      "artifact_body": "big",
+      "bossArtifact": null,
+      "boss_artifact_en": "artifact_calabash",
+      "boss_artifact_body": null,
+      "artifact_verify": [
+        "将全场指定体型僵尸吸入葫芦中秒杀"
+      ],
+      "boss_artifact_verify": [
+        "将全场指定体型僵尸吸入葫芦中秒杀"
+      ],
+      "fail_after": "stop",
+      "on_restart": {
+        "count": 0,
+        "to": 0
+      },
+      "slotModes": {
+        "artifactswipe": "once",
+        "card1": "once",
+        "card2": "once",
+        "card3": "once",
+        "card4": "once",
+        "card5": "once",
+        "card6": "once",
+        "card7": "once",
+        "card8": "once",
+        "feed": "once",
+        "shovel": "once",
+        "skill": "once",
+        "tapcell": "once"
+      },
+      "slotOrder": [
+        {
+          "key": "card1",
+          "from": -1,
+          "to": -1,
+          "picked": [
+            0,
+            1
+          ]
+        },
+        {
+          "key": "card2",
+          "from": 0,
+          "to": 1
+        },
+        {
+          "key": "ga:custom",
+          "ga": "custom",
+          "ms": 300,
+          "dslTemplate": {
+            "click": "click:{from}",
+            "hold": "swipe:{from},{from},{ms}",
+            "swipe": "swipe:{from},{to},{ms}"
+          },
+          "dslPick": "act",
+          "act": "multi",
+          "pairs": [
+            [
+              "种植物_初始化_格子1_1",
+              "种植物_初始化_格子1_5"
+            ],
+            [
+              "种植物_初始化_格子2_1",
+              "种植物_初始化_格子2_5"
+            ],
+            [
+              "种植物_初始化_格子3_1",
+              "种植物_初始化_格子3_5"
+            ]
+          ]
+        },
+        {
+          "key": "feed",
+          "from": 0,
+          "to": null
+        }
+      ],
+      "loopOrder": [
+        {
+          "key": "feed",
+          "from": 0,
+          "to": 1
+        },
+        {
+          "key": "ga:artifact",
+          "ga": "artifact",
+          "artName": "葫芦神器",
+          "artType": "special",
+          "artBody": "big",
+          "artDsl": "click:神器_初始化_神器位置;click:神器_初始化_葫芦大体型"
+        },
+        {
+          "key": "ga:wait",
+          "ga": "wait",
+          "ms": 2000
+        },
+        {
+          "key": "ga:wave",
+          "ga": "wave",
+          "times": 65,
+          "dsl": "click:下一波"
+        }
+      ],
+      "endOrder": [],
+      "waitAfter": {},
+      "endType": "loops",
+      "endPostDelay": 15000,
+      "endLoopCount": 1,
+      "endAfterAction": "restart",
+      "endSettleMs": 15000,
+      "endSubAction": "loop",
+      "bossSlotModes": {},
+      "bossSlotOrder": null,
+      "bossLoopOrder": null,
+      "bossEndOrder": null,
+      "bossEndAfterAction": null,
+      "bossEndSubAction": null,
+      "bossEndSettleMs": null,
+      "autoWave": null,
+      "zombieSpeed": null,
+      "battleWaitMs": 0,
+      "battle_wait_ms": 0,
+      "bossWaitAfter": {},
+      "supplyPicks": [
+        {
+          "id": "all",
+          "img": "全部植物.png",
+          "name": "全部植物"
+        },
+        {
+          "id": "orange",
+          "img": "橙色植物.png",
+          "name": "橙色植物"
+        },
+        {
+          "id": "purple",
+          "img": "紫色植物.png",
+          "name": "紫色植物"
+        },
+        {
+          "id": "blue",
+          "img": "蓝色植物.png",
+          "name": "蓝色植物"
+        },
+        {
+          "id": "green",
+          "img": "绿色植物.png",
+          "name": "绿色植物"
+        }
+      ],
+      "boardEarly": [
+        [
+          [],
+          [],
+          [
+            {
+              "col": 3,
+              "id": "card1",
+              "label": "伏僵塔黄",
+              "mode": "once",
+              "ord": 0,
+              "plant": {
+                "img": "static/plant/rheumnobile.webp",
+                "name": "伏僵塔黄",
+                "rare": 4
+              },
+              "row": 1,
+              "seq": 1,
+              "type": "plant"
+            }
+          ],
+          [
+            {
+              "col": 4,
+              "id": "card1",
+              "label": "伏僵塔黄",
+              "mode": "once",
+              "ord": 1,
+              "plant": {
+                "img": "static/plant/rheumnobile.webp",
+                "name": "伏僵塔黄",
+                "rare": 4
+              },
+              "row": 1,
+              "seq": 2,
+              "type": "plant"
+            }
+          ],
+          [
+            {
+              "col": 5,
+              "id": "feed",
+              "label": "喂豆",
+              "mode": "once",
+              "ord": 4,
+              "row": 1,
+              "seq": 1,
+              "type": "feed"
+            }
+          ],
+          [],
+          [],
+          [],
+          []
+        ],
+        [
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          []
+        ],
+        [
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          []
+        ],
+        [
+          [],
+          [],
+          [
+            {
+              "col": 3,
+              "id": "feed",
+              "label": "喂豆",
+              "mode": "loop",
+              "ord": 3,
+              "row": 4,
+              "seq": 2,
+              "type": "feed"
+            }
+          ],
+          [],
+          [
+            {
+              "col": 5,
+              "id": "feed",
+              "label": "喂豆",
+              "mode": "once",
+              "ord": 5,
+              "row": 4,
+              "seq": 2,
+              "type": "feed"
+            }
+          ],
+          [],
+          [],
+          [],
+          []
+        ],
+        [
+          [
+            {
+              "col": 1,
+              "id": "card2",
+              "label": "能量花",
+              "mode": "once",
+              "ord": 2,
+              "plant": {
+                "img": "static/plant/powerlily.webp",
+                "name": "能量花",
+                "rare": 2
+              },
+              "row": 5,
+              "seq": 1,
+              "type": "plant"
+            }
+          ],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          []
+        ]
+      ],
+      "boardLate": [
+        [
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          []
+        ],
+        [
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          []
+        ],
+        [
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          []
+        ],
+        [
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          []
+        ],
+        [
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          []
+        ]
+      ],
+      "pre_battle": [],
+      "pick_favorite": false,
+      "pick_tiers": {},
+      "non_boss": {
+        "plant": [
+          {
+            "slot": "1",
+            "cells": [
+              "格子3_1",
+              "格子4_1"
+            ]
+          },
+          {
+            "slot": "2",
+            "cells": [
+              "格子1_5"
+            ]
+          }
+        ],
+        "feed": [
+          "格子5_1",
+          "格子3_4",
+          "格子5_4"
+        ],
+        "shovel": [],
+        "wave": false,
+        "auto_wave": null,
+        "zombie_speed": null,
+        "once_chain": [
+          {
+            "key": "card1",
+            "slot": 1,
+            "type": "plant",
+            "label": "伏僵塔黄",
+            "mode": "once",
+            "cells": [
+              "格子3_1",
+              "格子4_1"
+            ]
+          },
+          {
+            "key": "card2",
+            "slot": 2,
+            "type": "plant",
+            "label": "能量花",
+            "mode": "once",
+            "cells": [
+              "格子1_5"
+            ]
+          },
+          {
+            "key": "ga:custom",
+            "slot": null,
+            "type": "action",
+            "action": "custom",
+            "label": "自定义动作",
+            "mode": "once",
+            "cells": [],
+            "act": "multi",
+            "pairs": [
+              [
+                "种植物_初始化_格子1_1",
+                "种植物_初始化_格子1_5"
+              ],
+              [
+                "种植物_初始化_格子2_1",
+                "种植物_初始化_格子2_5"
+              ],
+              [
+                "种植物_初始化_格子3_1",
+                "种植物_初始化_格子3_5"
+              ]
+            ],
+            "ms": 300,
+            "dslTemplate": {
+              "click": "click:{from}",
+              "hold": "swipe:{from},{from},{ms}",
+              "swipe": "swipe:{from},{to},{ms}"
+            },
+            "dslPick": "act"
+          },
+          {
+            "key": "feed",
+            "slot": null,
+            "type": "feed",
+            "label": "喂豆",
+            "mode": "once",
+            "cells": [
+              "格子5_1",
+              "格子5_4"
+            ],
+            "dslTemplate": "swipe:{src},{dst},{ms}"
+          }
+        ],
+        "loop_chain": [
+          {
+            "key": "feed",
+            "slot": null,
+            "type": "feed",
+            "label": "喂豆",
+            "mode": "loop",
+            "cells": [
+              "格子3_4"
+            ],
+            "dslTemplate": "swipe:{src},{dst},{ms}"
+          },
+          {
+            "key": "ga:artifact",
+            "slot": null,
+            "type": "action",
+            "action": "artifact",
+            "label": "使用神器",
+            "mode": "loop",
+            "cells": [],
+            "artName": "葫芦神器",
+            "artType": "special",
+            "artBody": "big",
+            "artDsl": "click:神器_初始化_神器位置;click:神器_初始化_葫芦大体型"
+          },
+          {
+            "key": "ga:wait",
+            "slot": null,
+            "type": "action",
+            "action": "wait",
+            "label": "等待",
+            "mode": "loop",
+            "cells": [],
+            "ms": 2000
+          },
+          {
+            "key": "ga:wave",
+            "slot": null,
+            "type": "action",
+            "action": "wave",
+            "label": "点波",
+            "mode": "loop",
+            "cells": [],
+            "dsl": "click:下一波",
+            "times": 65
+          }
+        ],
+        "end_chain": [],
+        "sequence": [
+          {
+            "slot": 1,
+            "order": 1,
+            "type": "plant",
+            "label": "伏僵塔黄",
+            "cell": "格子3_1",
+            "mode": "once"
+          },
+          {
+            "slot": 1,
+            "order": 2,
+            "type": "plant",
+            "label": "伏僵塔黄",
+            "cell": "格子4_1",
+            "mode": "once"
+          },
+          {
+            "slot": 2,
+            "order": 1,
+            "type": "plant",
+            "label": "能量花",
+            "cell": "格子1_5",
+            "mode": "once"
+          },
+          {
+            "slot": null,
+            "order": 1,
+            "type": "feed",
+            "label": "喂豆",
+            "cell": "格子5_1",
+            "mode": "once"
+          },
+          {
+            "slot": null,
+            "order": 2,
+            "type": "feed",
+            "label": "喂豆",
+            "cell": "格子5_4",
+            "mode": "once"
+          },
+          {
+            "slot": null,
+            "order": 1,
+            "type": "feed",
+            "label": "喂豆",
+            "cell": "格子3_4",
+            "mode": "loop"
+          }
+        ]
+      },
+      "boss": {
+        "plant": [],
+        "feed": [],
+        "shovel": [],
+        "wave": false,
+        "once_chain": [],
+        "loop_chain": [],
+        "end_chain": [],
+        "sequence": []
+      }
+    },
+    {
+      "from_level": 62,
+      "to_level": 150,
+      "label": "",
+      "colorIdx": 6,
+      "iconMode": "auto",
+      "iconPlant": "",
+      "levels": [
+        62,
+        63,
+        64,
+        66,
+        67,
+        68,
+        69,
+        71,
+        72,
+        73,
+        74,
+        76,
+        77,
+        78,
+        79,
+        81,
+        82,
+        83,
+        84,
+        86,
+        87,
+        88,
+        89,
+        91,
+        92,
+        93,
+        94,
+        96,
+        97,
+        98,
+        99,
+        101,
+        102,
+        103,
+        104,
+        106,
+        107,
+        108,
+        109,
+        111,
+        112,
+        113,
+        114,
+        116,
+        117,
+        118,
+        119,
+        121,
+        122,
+        123,
+        124,
+        126,
+        127,
+        128,
+        129,
+        131,
+        132,
+        133,
+        134,
+        136,
+        137,
+        138,
+        139,
+        141,
+        142,
+        143,
+        144,
+        146,
+        147,
+        148,
+        149
+      ],
+      "cover": {
+        "picks": [
+          62,
+          63,
+          64,
+          66,
+          67,
+          68,
+          69,
+          71,
+          72,
+          73,
+          74,
+          76,
+          77,
+          78,
+          79,
+          81,
+          82,
+          83,
+          84,
+          86,
+          87,
+          88,
+          89,
+          91,
+          92,
+          93,
+          94,
+          96,
+          97,
+          98,
+          99,
+          101,
+          102,
+          103,
+          104,
+          106,
+          107,
+          108,
+          109,
+          111,
+          112,
+          113,
+          114,
+          116,
+          117,
+          118,
+          119,
+          121,
+          122,
+          123,
+          124,
+          126,
+          127,
+          128,
+          129,
+          131,
+          132,
+          133,
+          134,
+          136,
+          137,
+          138,
+          139,
+          141,
+          142,
+          143,
+          144,
+          146,
+          147,
+          148,
+          149
+        ]
+      },
+      "lineup": {
+        "plants": [
+          "能量花"
+        ],
+        "deck": null,
+        "artifact": "葫芦神器"
+      },
+      "boss_lineup": {
+        "plants": [
+          "能量花"
+        ],
+        "deck": null,
+        "artifact": "葫芦神器"
+      },
+      "slots": {
+        "1": "能量花",
+        "2": "",
+        "3": "",
+        "4": "",
+        "5": "",
+        "6": "",
+        "7": "",
+        "8": ""
+      },
+      "squad": null,
+      "boss_squad": null,
+      "bossLineupMode": "",
+      "bossDeckNo": 1,
+      "bossSlots": {},
+      "artifact": "葫芦神器",
+      "artifact_en": "artifact_calabash",
+      "artifact_body": "big",
+      "bossArtifact": null,
+      "boss_artifact_en": "artifact_calabash",
+      "boss_artifact_body": null,
+      "artifact_verify": [
+        "将全场指定体型僵尸吸入葫芦中秒杀"
+      ],
+      "boss_artifact_verify": [
+        "将全场指定体型僵尸吸入葫芦中秒杀"
+      ],
+      "fail_after": "stop",
+      "on_restart": {
+        "count": 0,
+        "to": 0
+      },
+      "slotModes": {
+        "artifactswipe": "once",
+        "card1": "once",
+        "feed": "once",
+        "shovel": "once",
+        "skill": "once",
+        "tapcell": "once",
+        "card2": "once",
+        "card3": "once",
+        "card4": "once",
+        "card5": "once",
+        "card6": "once",
+        "card7": "once",
+        "card8": "once"
+      },
+      "slotOrder": [
+        {
+          "key": "card1",
+          "from": 0,
+          "to": 1
+        },
+        {
+          "key": "ga:custom",
+          "ga": "custom",
+          "blockRef": "e6c6d564-19b2-40fc-9957-6aa61646a5c0",
+          "ms": 300,
+          "dslTemplate": {
+            "click": "click:{from}",
+            "hold": "swipe:{from},{from},{ms}",
+            "swipe": "swipe:{from},{to},{ms}"
+          },
+          "dslPick": "act",
+          "act": "multi",
+          "pairs": [
+            [
+              "种植物_初始化_格子1_1",
+              "种植物_初始化_格子1_5"
+            ],
+            [
+              "种植物_初始化_格子2_1",
+              "种植物_初始化_格子2_5"
+            ],
+            [
+              "种植物_初始化_格子3_1",
+              "种植物_初始化_格子3_5"
+            ]
+          ]
+        }
+      ],
+      "loopOrder": [
+        {
+          "key": "feed",
+          "from": 0,
+          "to": 1
+        },
+        {
+          "key": "ga:artifact",
+          "ga": "artifact",
+          "blockRef": "251c24c0-3af1-416b-8a25-e8f9f41489c7",
+          "artName": "葫芦神器",
+          "artType": "special",
+          "artBody": "big",
+          "artDsl": "click:神器_初始化_神器位置;click:神器_初始化_葫芦大体型"
+        },
+        {
+          "key": "ga:wait",
+          "ga": "wait",
+          "blockRef": "a9d465a5-2039-444d-bcc6-fe82519a33a4",
+          "ms": 2200
+        },
+        {
+          "key": "ga:wave",
+          "ga": "wave",
+          "blockRef": "8ad06036-9c41-4acf-8a08-9ac4b0c63044",
+          "times": 65,
+          "dsl": "click:下一波"
+        }
+      ],
+      "endOrder": [
+        {
+          "key": "ga:wave",
+          "ga": "wave",
+          "blockRef": "1ec4e238-a662-4438-aba8-922f9650108e",
+          "dsl": "click:下一波"
+        }
+      ],
+      "waitAfter": {},
+      "blockPlan": {
+        "version": 1,
+        "blocks": [
+          {
+            "id": "once",
+            "name": "单次链",
+            "enabled": true,
+            "loop": false,
+            "rule": "count",
+            "count": 3,
+            "seconds": 7,
+            "clock": "local",
+            "cut": "round",
+            "gap": 0,
+            "actions": [
+              {
+                "ref": "f9b15aed-ac2f-42b4-968c-1f90fe64fb3f",
+                "freq": "all",
+                "every": 1
+              },
+              {
+                "ref": "e6c6d564-19b2-40fc-9957-6aa61646a5c0",
+                "freq": "all",
+                "every": 1
+              }
+            ]
+          },
+          {
+            "id": "loop",
+            "name": "循环链",
+            "enabled": true,
+            "loop": true,
+            "rule": "count",
+            "count": 1,
+            "seconds": 7,
+            "clock": "local",
+            "cut": "round",
+            "gap": 0,
+            "actions": [
+              {
+                "ref": "0f0c9ab0-5239-4f7c-ae90-47c55bde27dc",
+                "freq": "all",
+                "every": 1
+              },
+              {
+                "ref": "251c24c0-3af1-416b-8a25-e8f9f41489c7",
+                "freq": "all",
+                "every": 1
+              },
+              {
+                "ref": "a9d465a5-2039-444d-bcc6-fe82519a33a4",
+                "freq": "all",
+                "every": 1
+              },
+              {
+                "ref": "8ad06036-9c41-4acf-8a08-9ac4b0c63044",
+                "freq": "all",
+                "every": 1
+              }
+            ]
+          },
+          {
+            "id": "block-4",
+            "name": "板块 03",
+            "enabled": true,
+            "loop": false,
+            "rule": "count",
+            "count": 3,
+            "seconds": 30,
+            "clock": "local",
+            "cut": "round",
+            "gap": 0,
+            "actions": [
+              {
+                "ref": "0f0c9ab0-5239-4f7c-ae90-47c55bde27dc",
+                "freq": "all",
+                "every": 1
+              },
+              {
+                "ref": "8ad06036-9c41-4acf-8a08-9ac4b0c63044",
+                "freq": "all",
+                "every": 1
+              }
+            ]
+          },
+          {
+            "id": "end",
+            "name": "收尾链",
+            "enabled": true,
+            "loop": false,
+            "rule": "count",
+            "count": 3,
+            "seconds": 7,
+            "clock": "local",
+            "cut": "round",
+            "gap": 0,
+            "actions": [
+              {
+                "ref": "1ec4e238-a662-4438-aba8-922f9650108e",
+                "freq": "all",
+                "every": 1
+              }
+            ]
+          }
+        ],
+        "end": {
+          "before": 0,
+          "wait": 15,
+          "type": "restart",
+          "to": "loop"
+        }
+      },
+      "endType": "loops",
+      "endPostDelay": 15000,
+      "endLoopCount": 1,
+      "endAfterAction": "restart",
+      "endSettleMs": 15000,
+      "endSubAction": "loop",
+      "bossSlotModes": {},
+      "bossSlotOrder": [],
+      "bossLoopOrder": [],
+      "bossEndOrder": [],
+      "bossEndAfterAction": null,
+      "bossEndSubAction": null,
+      "bossEndSettleMs": null,
+      "autoWave": null,
+      "zombieSpeed": null,
+      "battleWaitMs": 0,
+      "battle_wait_ms": 0,
+      "bossWaitAfter": {},
+      "supplyPicks": [
+        {
+          "id": "all",
+          "img": "全部植物.png",
+          "name": "全部植物"
+        },
+        {
+          "id": "orange",
+          "img": "橙色植物.png",
+          "name": "橙色植物"
+        },
+        {
+          "id": "purple",
+          "img": "紫色植物.png",
+          "name": "紫色植物"
+        },
+        {
+          "id": "blue",
+          "img": "蓝色植物.png",
+          "name": "蓝色植物"
+        },
+        {
+          "id": "green",
+          "img": "绿色植物.png",
+          "name": "绿色植物"
+        }
+      ],
+      "boardEarly": [
+        [
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          []
+        ],
+        [
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          []
+        ],
+        [
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          []
+        ],
+        [
+          [],
+          [],
+          [
+            {
+              "blockRef": "0f0c9ab0-5239-4f7c-ae90-47c55bde27dc",
+              "col": 3,
+              "id": "feed",
+              "label": "喂豆",
+              "mode": "loop",
+              "ord": 3,
+              "row": 4,
+              "seq": 2,
+              "type": "feed"
+            }
+          ],
+          [],
+          [],
+          [],
+          [],
+          [],
+          []
+        ],
+        [
+          [
+            {
+              "blockRef": "f9b15aed-ac2f-42b4-968c-1f90fe64fb3f",
+              "col": 1,
+              "id": "card1",
+              "label": "能量花",
+              "mode": "once",
+              "ord": 2,
+              "plant": {
+                "img": "static/plant/powerlily.webp",
+                "name": "能量花",
+                "rare": 2
+              },
+              "row": 5,
+              "seq": 1,
+              "type": "plant"
+            }
+          ],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          []
+        ]
+      ],
+      "boardLate": [
+        [
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          []
+        ],
+        [
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          []
+        ],
+        [
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          []
+        ],
+        [
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          []
+        ],
+        [
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          []
+        ]
+      ],
+      "pre_battle": [],
+      "pick_favorite": false,
+      "pick_tiers": {},
+      "non_boss": {
+        "plant": [
+          {
+            "slot": "1",
+            "cells": [
+              "格子1_5"
+            ]
+          }
+        ],
+        "feed": [
+          "格子3_4"
+        ],
+        "shovel": [],
+        "wave": false,
+        "auto_wave": null,
+        "zombie_speed": null,
+        "once_chain": [
+          {
+            "key": "card1",
+            "slot": 1,
+            "type": "plant",
+            "label": "能量花",
+            "mode": "once",
+            "cells": [
+              "格子1_5"
+            ]
+          },
+          {
+            "key": "ga:custom",
+            "slot": null,
+            "type": "action",
+            "action": "custom",
+            "label": "自定义动作",
+            "mode": "once",
+            "cells": [],
+            "act": "multi",
+            "pairs": [
+              [
+                "种植物_初始化_格子1_1",
+                "种植物_初始化_格子1_5"
+              ],
+              [
+                "种植物_初始化_格子2_1",
+                "种植物_初始化_格子2_5"
+              ],
+              [
+                "种植物_初始化_格子3_1",
+                "种植物_初始化_格子3_5"
+              ]
+            ],
+            "ms": 300,
+            "dslTemplate": {
+              "click": "click:{from}",
+              "hold": "swipe:{from},{from},{ms}",
+              "swipe": "swipe:{from},{to},{ms}"
+            },
+            "dslPick": "act"
+          }
+        ],
+        "loop_chain": [
+          {
+            "key": "feed",
+            "slot": null,
+            "type": "feed",
+            "label": "喂豆",
+            "mode": "loop",
+            "cells": [
+              "格子3_4"
+            ],
+            "dslTemplate": "swipe:{src},{dst},{ms}"
+          },
+          {
+            "key": "ga:artifact",
+            "slot": null,
+            "type": "action",
+            "action": "artifact",
+            "label": "使用神器",
+            "mode": "loop",
+            "cells": [],
+            "artName": "葫芦神器",
+            "artType": "special",
+            "artBody": "big",
+            "artDsl": "click:神器_初始化_神器位置;click:神器_初始化_葫芦大体型"
+          },
+          {
+            "key": "ga:wait",
+            "slot": null,
+            "type": "action",
+            "action": "wait",
+            "label": "等待",
+            "mode": "loop",
+            "cells": [],
+            "ms": 2200
+          },
+          {
+            "key": "ga:wave",
+            "slot": null,
+            "type": "action",
+            "action": "wave",
+            "label": "点波",
+            "mode": "loop",
+            "cells": [],
+            "dsl": "click:下一波",
+            "times": 65
+          }
+        ],
+        "end_chain": [
+          {
+            "key": "ga:wave",
+            "slot": null,
+            "type": "action",
+            "action": "wave",
+            "label": "点波",
+            "mode": "end",
+            "cells": [],
+            "dsl": "click:下一波"
+          }
+        ],
+        "sequence": [
+          {
+            "slot": 1,
+            "order": 1,
+            "type": "plant",
+            "label": "能量花",
+            "cell": "格子1_5",
+            "mode": "once"
+          },
+          {
+            "slot": null,
+            "order": 1,
+            "type": "feed",
+            "label": "喂豆",
+            "cell": "格子3_4",
+            "mode": "loop"
+          }
+        ],
+        "chain_blocks": {
+          "version": 1,
+          "blocks": [
+            {
+              "id": "once",
+              "name": "单次链",
+              "enabled": true,
+              "loop": false,
+              "rule": "count",
+              "count": 3,
+              "seconds": 7,
+              "clock": "local",
+              "cut": "round",
+              "gap": 0,
+              "actions": [
+                {
+                  "key": "card1",
+                  "slot": 1,
+                  "type": "plant",
+                  "label": "能量花",
+                  "mode": "once",
+                  "cells": [
+                    "格子1_5"
+                  ],
+                  "waitAfter": 0,
+                  "freq": "all",
+                  "every": 1
+                },
+                {
+                  "key": "ga:custom",
+                  "slot": null,
+                  "type": "action",
+                  "action": "custom",
+                  "label": "自定义动作",
+                  "mode": "once",
+                  "cells": [],
+                  "act": "multi",
+                  "pairs": [
+                    [
+                      "种植物_初始化_格子1_1",
+                      "种植物_初始化_格子1_5"
+                    ],
+                    [
+                      "种植物_初始化_格子2_1",
+                      "种植物_初始化_格子2_5"
+                    ],
+                    [
+                      "种植物_初始化_格子3_1",
+                      "种植物_初始化_格子3_5"
+                    ]
+                  ],
+                  "ms": 300,
+                  "dslTemplate": {
+                    "click": "click:{from}",
+                    "hold": "swipe:{from},{from},{ms}",
+                    "swipe": "swipe:{from},{to},{ms}"
+                  },
+                  "dslPick": "act",
+                  "freq": "all",
+                  "every": 1
+                }
+              ]
+            },
+            {
+              "id": "loop",
+              "name": "循环链",
+              "enabled": true,
+              "loop": true,
+              "rule": "count",
+              "count": 1,
+              "seconds": 7,
+              "clock": "local",
+              "cut": "round",
+              "gap": 0,
+              "actions": [
+                {
+                  "key": "feed",
+                  "slot": null,
+                  "type": "feed",
+                  "label": "喂豆",
+                  "mode": "loop",
+                  "cells": [
+                    "格子3_4"
+                  ],
+                  "dslTemplate": "swipe:{src},{dst},{ms}",
+                  "waitAfter": 0,
+                  "freq": "all",
+                  "every": 1
+                },
+                {
+                  "key": "ga:artifact",
+                  "slot": null,
+                  "type": "action",
+                  "action": "artifact",
+                  "label": "使用神器",
+                  "mode": "loop",
+                  "cells": [],
+                  "artName": "葫芦神器",
+                  "artType": "special",
+                  "artBody": "big",
+                  "artDsl": "click:神器_初始化_神器位置;click:神器_初始化_葫芦大体型",
+                  "freq": "all",
+                  "every": 1
+                },
+                {
+                  "key": "ga:wait",
+                  "slot": null,
+                  "type": "action",
+                  "action": "wait",
+                  "label": "等待",
+                  "mode": "loop",
+                  "cells": [],
+                  "ms": 2200,
+                  "freq": "all",
+                  "every": 1
+                },
+                {
+                  "key": "ga:wave",
+                  "slot": null,
+                  "type": "action",
+                  "action": "wave",
+                  "label": "点波",
+                  "mode": "loop",
+                  "cells": [],
+                  "dsl": "click:下一波",
+                  "times": 65,
+                  "freq": "all",
+                  "every": 1
+                }
+              ]
+            },
+            {
+              "id": "block-4",
+              "name": "板块 03",
+              "enabled": true,
+              "loop": false,
+              "rule": "count",
+              "count": 3,
+              "seconds": 30,
+              "clock": "local",
+              "cut": "round",
+              "gap": 0,
+              "actions": [
+                {
+                  "key": "feed",
+                  "slot": null,
+                  "type": "feed",
+                  "label": "喂豆",
+                  "mode": "loop",
+                  "cells": [
+                    "格子3_4"
+                  ],
+                  "dslTemplate": "swipe:{src},{dst},{ms}",
+                  "waitAfter": 0,
+                  "freq": "all",
+                  "every": 1
+                },
+                {
+                  "key": "ga:wave",
+                  "slot": null,
+                  "type": "action",
+                  "action": "wave",
+                  "label": "点波",
+                  "mode": "loop",
+                  "cells": [],
+                  "dsl": "click:下一波",
+                  "times": 65,
+                  "freq": "all",
+                  "every": 1
+                }
+              ]
+            },
+            {
+              "id": "end",
+              "name": "收尾链",
+              "enabled": true,
+              "loop": false,
+              "rule": "count",
+              "count": 3,
+              "seconds": 7,
+              "clock": "local",
+              "cut": "round",
+              "gap": 0,
+              "actions": [
+                {
+                  "key": "ga:wave",
+                  "slot": null,
+                  "type": "action",
+                  "action": "wave",
+                  "label": "点波",
+                  "mode": "end",
+                  "cells": [],
+                  "dsl": "click:下一波",
+                  "freq": "all",
+                  "every": 1
+                }
+              ]
+            }
+          ],
+          "end": {
+            "before": 0,
+            "wait": 15,
+            "type": "restart",
+            "to": "loop"
+          }
+        }
+      },
+      "boss": {
+        "plant": [],
+        "feed": [],
+        "shovel": [],
+        "wave": false,
+        "once_chain": [],
+        "loop_chain": [],
+        "end_chain": [],
+        "sequence": []
+      }
+    }
+  ]
+}
